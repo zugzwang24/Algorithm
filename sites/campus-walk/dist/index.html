@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="고려대학교 세종캠퍼스에서 최단 거리와 계단을 고려한 보행 경로를 비교하세요.">
+  <meta name="theme-color" content="#ffffff">
+  <title>캠퍼스 길찾기 · 고려대학교 세종캠퍼스</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./network-data.js?v=10km"></script>
+  <script defer src="./router.js"></script>
+  <script defer src="./map.js?v=10km"></script>
+  <script defer src="./app.js?v=10km"></script>
+</head>
+<body>
+  <svg class="icon-bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h7a4 4 0 0 1 0 8H9a2 2 0 0 0 0 4h7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 19V5m-4 4 4-4 4 4m6-4v14m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-7 0h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 19h5v-5h5V9h6V5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="캠퍼스 길찾기 홈">
+      <span class="brand-mark"><svg class="icon"><use href="#i-route"/></svg></span>
+      <span><strong>캠퍼스 길찾기</strong><span>고려대학교 세종캠퍼스</span></span>
+    </a>
+    <button id="about-button" type="button" class="quiet-button"><svg class="icon"><use href="#i-info"/></svg> 데이터 안내</button>
+  </header>
+  <main class="workspace">
+    <section class="planner" aria-labelledby="planner-title">
+      <div class="planner-heading">
+        <h1 id="planner-title">보행 경로</h1>
+        <p>최단 거리와 계단을 줄이는 경로를 비교하세요.</p>
+      </div>
+      <div class="endpoint-form">
+        <div class="endpoint-stack">
+          <div class="endpoint">
+            <span class="endpoint-mark start" aria-hidden="true">A</span>
+            <div class="endpoint-entry">
+              <label for="source-input">출발</label>
+              <input id="source-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="source-list" placeholder="장소 이름 또는 좌표" autocomplete="off" spellcheck="false">
+              <div id="source-list" class="location-list" role="listbox" aria-label="출발점 후보" hidden></div>
+            </div>
+            <button type="button" class="bare-icon point-pick" data-pick="source" title="지도에서 출발점 선택" aria-label="지도에서 출발점 선택" aria-pressed="false"><svg class="icon"><use href="#i-focus"/></svg></button>
+          </div>
+          <div class="endpoint">
+            <span class="endpoint-mark finish" aria-hidden="true">B</span>
+            <div class="endpoint-entry">
+              <label for="target-input">도착</label>
+              <input id="target-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="target-list" placeholder="장소 이름 또는 좌표" autocomplete="off" spellcheck="false">
+              <div id="target-list" class="location-list" role="listbox" aria-label="도착점 후보" hidden></div>
+            </div>
+            <button type="button" class="bare-icon point-pick" data-pick="target" title="지도에서 도착점 선택" aria-label="지도에서 도착점 선택" aria-pressed="false"><svg class="icon"><use href="#i-focus"/></svg></button>
+          </div>
+        </div>
+        <button id="swap" type="button" class="bare-icon swap" title="출발·도착 바꾸기" aria-label="출발·도착 바꾸기"><svg class="icon"><use href="#i-swap"/></svg></button>
+      </div>
+      <div class="planner-actions">
+        <button id="search" type="button" class="primary-button"><svg class="icon"><use href="#i-search"/></svg> 경로 찾기</button>
+        <button id="example" type="button" class="example-button">예시 경로</button>
+      </div>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading"><h2 id="results-title">경로 비교</h2><span id="result-count" class="result-count" hidden></span></div>
+      <div id="route-tabs" class="route-tabs" aria-label="탐색 방식" hidden>
+        <button type="button" data-mode="pareto" aria-pressed="true">다목적 경로</button>
+        <button type="button" data-mode="shortest" aria-pressed="false">최단 거리</button>
+      </div>
+      <div id="route-options" class="route-options"></div>
+      <details id="analysis" class="analysis-box" hidden>
+        <summary>알고리즘 비교 <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div id="analysis-data"></div>
+      </details>
+      <p class="route-note" id="result-note" hidden>계단 구간은 OpenStreetMap에 등록된 정보로 계산합니다.</p>
+    </section>
+
+    <section class="map-panel" aria-label="고려대학교 세종캠퍼스 보행 지도">
+      <div id="route-map"></div>
+      <div class="map-top">
+        <div class="scope-select" role="group" aria-label="탐색 범위">
+          <svg class="icon"><use href="#i-layers"/></svg>
+          <button data-scope="campus" type="button" aria-pressed="true">교내</button>
+          <button data-scope="full" type="button" aria-pressed="false">주변 10 × 10 km</button>
+        </div>
+        <div id="pick-hint" class="pick-hint">지도를 눌러 지점 선택</div>
+      </div>
+      <div class="map-bottom">
+        <div class="map-legend" aria-label="지도 범례">
+          <span><i class="legend-line chosen"></i>선택 경로</span>
+          <span><i class="legend-line stairs-line"></i>계단</span>
+          <span><i class="legend-line shortest-line"></i>최단 거리</span>
+        </div>
+        <div class="map-controls" role="group" aria-label="지도 조작">
+          <button type="button" class="bare-icon" id="zoom-in" title="확대" aria-label="지도 확대"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <button type="button" class="bare-icon" id="zoom-out" title="축소" aria-label="지도 축소"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <button type="button" class="bare-icon" id="map-fit" title="경로 전체 보기" aria-label="선택 경로 전체 보기"><svg class="icon"><use href="#i-target"/></svg></button>
+        </div>
+      </div>
+      <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    </section>
+  </main>
+  <dialog class="about-dialog" id="about">
+    <div class="dialog-heading"><h2>데이터 안내</h2><form method="dialog"><button type="submit" class="bare-icon" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button></form></div>
+    <p>OpenStreetMap에서 수집한 보행망으로 경로를 계산합니다. 지도에 찍은 위치와 검색 장소는 가까운 보행망 정점에 연결됩니다.</p>
+    <dl>
+      <dt>최단 거리</dt><dd>구간 길이의 합을 최소화한 경로입니다.</dd>
+      <dt>다목적 경로</dt><dd>거리와 계단 길이에서 동시에 앞서는 다른 대안이 없는 경로를 보여줍니다. 비용이 같은 경로는 하나만 표시합니다.</dd>
+      <dt>계단 구간</dt><dd>지도에 계단으로 등록된 구간의 길이입니다. 현장 통행 여부와 턱·경사는 반영되지 않습니다.</dd>
+      <dt>예상 보행 시간</dt><dd>시속 4km의 일정한 속도로 환산한 값입니다. 계단 이동과 신호 대기 시간은 별도로 더하지 않습니다.</dd>
+    </dl>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 데이터 출처</a>
+  </dialog>
+</body>
+</html>

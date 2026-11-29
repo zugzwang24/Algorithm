@@ -1,0 +1,73 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "places": [
+    {
+      "name": "조치원역 광장",
+      "lon": 127.2966157,
+      "lat": 36.6012429,
+      "category": "station",
+      "aliases": ["조치원역"],
+      "source": "https://www.openstreetmap.org/way/697163621"
+    },
+    {
+      "name": "오송역 6번 출구",
+      "lon": 127.3276919,
+      "lat": 36.6192387,
+      "category": "station",
+      "aliases": ["오송역"],
+      "source": "https://www.openstreetmap.org/way/684378022"
+    },
+    {
+      "name": "세종전통시장",
+      "lon": 127.3004494,
+      "lat": 36.6002996,
+      "category": "market",
+      "aliases": ["조치원 전통시장"],
+      "source": "https://www.openstreetmap.org/way/777474570"
+    },
+    {
+      "name": "세종문화예술회관",
+      "lon": 127.2873694,
+      "lat": 36.5998367,
+      "category": "culture",
+      "source": "https://www.openstreetmap.org/way/662070368"
+    },
+    {
+      "name": "홍익대학교 세종캠퍼스",
+      "lon": 127.2851443,
+      "lat": 36.6214734,
+      "category": "university",
+      "aliases": ["홍익대", "홍익대 세종캠퍼스"],
+      "source": "https://www.openstreetmap.org/way/795312568"
+    },
+    {
+      "name": "조천연꽃공원",
+      "lon": 127.3010854,
+      "lat": 36.5842775,
+      "category": "park",
+      "source": "https://www.openstreetmap.org/way/827036412"
+    },
+    {
+      "name": "서창리",
+      "lon": 127.2919465,
+      "lat": 36.6098569,
+      "category": "district",
+      "source": "https://www.openstreetmap.org/node/415159657"
+    },
+    {
+      "name": "침산리",
+      "lon": 127.2907449,
+      "lat": 36.6013361,
+      "category": "district",
+      "source": "https://www.openstreetmap.org/node/415159655"
+    },
+    {
+      "name": "신안리",
+      "lon": 127.2860837,
+      "lat": 36.6198929,
+      "category": "district",
+      "source": "https://www.openstreetmap.org/node/415159658"
+    }
+  ]
+}
