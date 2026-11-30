@@ -1,0 +1,267 @@
+{
+  "primaryResult": "battery-sensitivity-landmarks.json",
+  "primarySha256": "d81f08fcc4b8188fc9d0c2083b597d40d0e96ef9665baf8531a84465f7971bb2",
+  "matchedComparisons": {
+    "reserveVsOriginal": {
+      "commonScenarios": 396,
+      "bothFeasible": 396,
+      "differentArrivalTimes": 38,
+      "medianDeltaSeconds": 0.0,
+      "largestAbsoluteDeltaSeconds": 1538.3947745173746,
+      "changedStationSequence": 36,
+      "changedStopCount": 20
+    },
+    "taperVsOriginal": {
+      "commonScenarios": 396,
+      "bothFeasible": 396,
+      "differentArrivalTimes": 276,
+      "medianDeltaSeconds": 131.51481081081081,
+      "largestAbsoluteDeltaSeconds": 652.957027027027,
+      "changedStationSequence": 114,
+      "changedStopCount": 68
+    },
+    "combinedVsOriginal": {
+      "commonScenarios": 396,
+      "bothFeasible": 396,
+      "differentArrivalTimes": 304,
+      "medianDeltaSeconds": 147.95416216216216,
+      "largestAbsoluteDeltaSeconds": 1538.3947745173746,
+      "changedStationSequence": 117,
+      "changedStopCount": 59
+    },
+    "halfPointVsWholePoint": {
+      "commonScenarios": 396,
+      "bothFeasible": 396,
+      "differentArrivalTimes": 272,
+      "medianDeltaSeconds": -25.344,
+      "largestAbsoluteDeltaSeconds": 76.71697297297297,
+      "changedStationSequence": 1,
+      "changedStopCount": 1
+    },
+    "lowestListedVsSource": {
+      "commonScenarios": 396,
+      "bothFeasible": 396,
+      "differentArrivalTimes": 2,
+      "medianDeltaSeconds": 0.0,
+      "largestAbsoluteDeltaSeconds": 152.25884594594595,
+      "changedStationSequence": 2,
+      "changedStopCount": 0
+    }
+  },
+  "combinedModelByNetwork": {
+    "east-coast": {
+      "scenarios": 198,
+      "feasible": 198,
+      "multiple": 198,
+      "exactAgreement": 198,
+      "fullPlanAgreement": 31,
+      "astar": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 0,
+        "totalSecondsMedian": 21082.81,
+        "generatedCandidates": 41237933,
+        "expandedStates": 49193
+      },
+      "incremental": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 0,
+        "totalSecondsMedian": 21082.81,
+        "generatedCandidates": 1016400,
+        "expandedStates": 112056
+      },
+      "timing": {
+        "all": {
+          "n": 198,
+          "astarMedianMs": 122.082525,
+          "incrementalMedianMs": 7.34865,
+          "incrementalFaster": 198,
+          "medianPairedSpeedup": 17.17156861991638
+        },
+        "multi": {
+          "n": 198,
+          "astarMedianMs": 122.082525,
+          "incrementalMedianMs": 7.34865,
+          "incrementalFaster": 198,
+          "medianPairedSpeedup": 17.17156861991638
+        }
+      }
+    },
+    "southwest": {
+      "scenarios": 198,
+      "feasible": 198,
+      "multiple": 79,
+      "exactAgreement": 198,
+      "fullPlanAgreement": 160,
+      "astar": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 11,
+        "totalSecondsMedian": 11015.95,
+        "generatedCandidates": 12638875,
+        "expandedStates": 8852
+      },
+      "incremental": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 11,
+        "totalSecondsMedian": 11015.95,
+        "generatedCandidates": 555874,
+        "expandedStates": 34865
+      },
+      "timing": {
+        "all": {
+          "n": 198,
+          "astarMedianMs": 12.179549999999999,
+          "incrementalMedianMs": 3.77645,
+          "incrementalFaster": 195,
+          "medianPairedSpeedup": 2.609313311765796
+        },
+        "multi": {
+          "n": 79,
+          "astarMedianMs": 81.8927,
+          "incrementalMedianMs": 5.61795,
+          "incrementalFaster": 79,
+          "medianPairedSpeedup": 14.234617475319574
+        }
+      }
+    }
+  },
+  "combinedModelByInitialSoc": {
+    "13": {
+      "scenarios": 132,
+      "feasible": 132,
+      "multiple": 99,
+      "exactAgreement": 132,
+      "fullPlanAgreement": 60,
+      "astar": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 7,
+        "totalSecondsMedian": 15230.564999999999,
+        "generatedCandidates": 19404029,
+        "expandedStates": 20481
+      },
+      "incremental": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 7,
+        "totalSecondsMedian": 15230.564999999999,
+        "generatedCandidates": 530240,
+        "expandedStates": 51237
+      },
+      "timing": {
+        "all": {
+          "n": 132,
+          "astarMedianMs": 87.905825,
+          "incrementalMedianMs": 5.47495,
+          "incrementalFaster": 130,
+          "medianPairedSpeedup": 14.909973366142491
+        },
+        "multi": {
+          "n": 99,
+          "astarMedianMs": 116.65715,
+          "incrementalMedianMs": 7.0476,
+          "incrementalFaster": 99,
+          "medianPairedSpeedup": 16.55318905301729
+        }
+      }
+    },
+    "25": {
+      "scenarios": 132,
+      "feasible": 132,
+      "multiple": 88,
+      "exactAgreement": 132,
+      "fullPlanAgreement": 68,
+      "astar": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 0,
+        "totalSecondsMedian": 14819.585,
+        "generatedCandidates": 17586604,
+        "expandedStates": 19122
+      },
+      "incremental": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 0,
+        "totalSecondsMedian": 14819.585,
+        "generatedCandidates": 505840,
+        "expandedStates": 48233
+      },
+      "timing": {
+        "all": {
+          "n": 132,
+          "astarMedianMs": 54.99385,
+          "incrementalMedianMs": 5.050275,
+          "incrementalFaster": 131,
+          "medianPairedSpeedup": 13.590692165956668
+        },
+        "multi": {
+          "n": 88,
+          "astarMedianMs": 113.9239,
+          "incrementalMedianMs": 6.982625,
+          "incrementalFaster": 88,
+          "medianPairedSpeedup": 16.74451565648741
+        }
+      }
+    },
+    "45": {
+      "scenarios": 132,
+      "feasible": 132,
+      "multiple": 90,
+      "exactAgreement": 132,
+      "fullPlanAgreement": 63,
+      "astar": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 4,
+        "totalSecondsMedian": 13997.27,
+        "generatedCandidates": 16886175,
+        "expandedStates": 18442
+      },
+      "incremental": {
+        "withZeroArrival": 0,
+        "withFullDeparture": 0,
+        "withSlowCharge": 4,
+        "totalSecondsMedian": 13997.27,
+        "generatedCandidates": 536194,
+        "expandedStates": 47451
+      },
+      "timing": {
+        "all": {
+          "n": 132,
+          "astarMedianMs": 54.685175,
+          "incrementalMedianMs": 5.229525000000001,
+          "incrementalFaster": 132,
+          "medianPairedSpeedup": 10.715014303817181
+        },
+        "multi": {
+          "n": 90,
+          "astarMedianMs": 96.2003,
+          "incrementalMedianMs": 6.71585,
+          "incrementalFaster": 90,
+          "medianPairedSpeedup": 15.043899456668356
+        }
+      }
+    }
+  },
+  "pythonAllocationProbes": [
+    {
+      "tripId": "southwest-daejeon-mokpo",
+      "socPercent": 13,
+      "seed": 4,
+      "astarPeakTracedPythonKiB": 1622.3505859375,
+      "incrementalPeakTracedPythonKiB": 630.6796875
+    },
+    {
+      "tripId": "east-coast-busan-gangneung",
+      "socPercent": 13,
+      "seed": 4,
+      "astarPeakTracedPythonKiB": 5031.9140625,
+      "incrementalPeakTracedPythonKiB": 614.43359375
+    }
+  ],
+  "measurement": "One separate tracemalloc pass for each method per listed route. Values are Python-traced peak allocations, not total process RSS or CPU utilization."
+}

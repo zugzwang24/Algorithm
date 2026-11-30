@@ -1,0 +1,2360 @@
+{
+  "networks": [
+    {
+      "id": "regional",
+      "stations": {
+        "2096": {
+          "name": "차량등록사업소",
+          "powerKw": 50.0,
+          "stationId": "2096"
+        },
+        "238": {
+          "name": "두류공원 테니스장",
+          "powerKw": 50.0,
+          "stationId": "238"
+        },
+        "241": {
+          "name": "화원명곡공원",
+          "powerKw": 50.0,
+          "stationId": "241"
+        },
+        "2436": {
+          "name": "홍제동 공영주차장",
+          "powerKw": 50.0,
+          "stationId": "2436"
+        },
+        "283": {
+          "name": "국립현대미술관 서울관",
+          "powerKw": 50.0,
+          "stationId": "283"
+        },
+        "3409": {
+          "name": "KBS 방송국",
+          "powerKw": 50.0,
+          "stationId": "3409"
+        },
+        "3726": {
+          "name": "수원월드컵경기장",
+          "powerKw": 50.0,
+          "stationId": "3726"
+        },
+        "4212": {
+          "name": "한국세라믹기술원 세라믹섬유융복합센터",
+          "powerKw": 100.0,
+          "stationId": "4212"
+        },
+        "446": {
+          "name": "대전광역시청 부설주차장",
+          "powerKw": 50.0,
+          "stationId": "446"
+        },
+        "4793": {
+          "name": "전국은행연합회",
+          "powerKw": 100.0,
+          "stationId": "4793"
+        },
+        "5011": {
+          "name": "노송천공영주차장",
+          "powerKw": 100.0,
+          "stationId": "5011"
+        },
+        "5261": {
+          "name": "북부산지사(공용)",
+          "powerKw": 50.0,
+          "stationId": "5261"
+        },
+        "5438": {
+          "name": "동천동 주민센터",
+          "powerKw": 100.0,
+          "stationId": "5438"
+        },
+        "5791": {
+          "name": "남선공원 공영주차장",
+          "powerKw": 200.0,
+          "stationId": "5791"
+        }
+      },
+      "legs": [
+        {
+          "from": "seoul",
+          "to": "4793",
+          "distanceKm": 1.524866555662149,
+          "driveSeconds": 112.65464670230007
+        },
+        {
+          "from": "4793",
+          "to": "seoul",
+          "distanceKm": 1.470672505046912,
+          "driveSeconds": 105.03345724372011
+        },
+        {
+          "from": "seoul",
+          "to": "283",
+          "distanceKm": 1.539198653350264,
+          "driveSeconds": 114.50945103137367
+        },
+        {
+          "from": "283",
+          "to": "seoul",
+          "distanceKm": 2.2588886445524903,
+          "driveSeconds": 165.75312699333165
+        },
+        {
+          "from": "4793",
+          "to": "283",
+          "distanceKm": 2.4659595534525733,
+          "driveSeconds": 175.7355134887333
+        },
+        {
+          "from": "283",
+          "to": "4793",
+          "distanceKm": 2.5714040916278167,
+          "driveSeconds": 202.11123463937648
+        },
+        {
+          "from": "suwon",
+          "to": "3726",
+          "distanceKm": 4.267604767330121,
+          "driveSeconds": 322.639144255975
+        },
+        {
+          "from": "3726",
+          "to": "suwon",
+          "distanceKm": 3.701260802986981,
+          "driveSeconds": 286.0540514174436
+        },
+        {
+          "from": "cheongju",
+          "to": "3409",
+          "distanceKm": 4.708629008039264,
+          "driveSeconds": 371.6514271867423
+        },
+        {
+          "from": "3409",
+          "to": "cheongju",
+          "distanceKm": 4.551204406851783,
+          "driveSeconds": 366.7791724355965
+        },
+        {
+          "from": "daejeon",
+          "to": "446",
+          "distanceKm": 0.15376371103422737,
+          "driveSeconds": 36.903290648214565
+        },
+        {
+          "from": "446",
+          "to": "daejeon",
+          "distanceKm": 0.15376371103422737,
+          "driveSeconds": 36.903290648214565
+        },
+        {
+          "from": "daejeon",
+          "to": "5791",
+          "distanceKm": 1.779962605135606,
+          "driveSeconds": 150.60606816147876
+        },
+        {
+          "from": "5791",
+          "to": "daejeon",
+          "distanceKm": 1.580482424969101,
+          "driveSeconds": 170.41972985029324
+        },
+        {
+          "from": "446",
+          "to": "5791",
+          "distanceKm": 1.5855553355603875,
+          "driveSeconds": 133.27958708297652
+        },
+        {
+          "from": "5791",
+          "to": "446",
+          "distanceKm": 1.4466339061962268,
+          "driveSeconds": 138.2960853448034
+        },
+        {
+          "from": "jeonju",
+          "to": "5011",
+          "distanceKm": 1.1004270142198775,
+          "driveSeconds": 104.9121313602794
+        },
+        {
+          "from": "5011",
+          "to": "jeonju",
+          "distanceKm": 0.7878974163958035,
+          "driveSeconds": 84.79279591110144
+        },
+        {
+          "from": "gwangju",
+          "to": "5438",
+          "distanceKm": 3.114719695517469,
+          "driveSeconds": 281.1447508265825
+        },
+        {
+          "from": "5438",
+          "to": "gwangju",
+          "distanceKm": 3.333634293502081,
+          "driveSeconds": 298.1840495956256
+        },
+        {
+          "from": "daegu",
+          "to": "238",
+          "distanceKm": 5.691236531479621,
+          "driveSeconds": 454.1627246561077
+        },
+        {
+          "from": "238",
+          "to": "daegu",
+          "distanceKm": 5.957149460427316,
+          "driveSeconds": 408.9319552974065
+        },
+        {
+          "from": "daegu",
+          "to": "241",
+          "distanceKm": 14.008606162387737,
+          "driveSeconds": 976.9680548492394
+        },
+        {
+          "from": "241",
+          "to": "daegu",
+          "distanceKm": 13.846908298047214,
+          "driveSeconds": 903.5831889624754
+        },
+        {
+          "from": "238",
+          "to": "241",
+          "distanceKm": 9.811433170370742,
+          "driveSeconds": 751.6798621437239
+        },
+        {
+          "from": "241",
+          "to": "238",
+          "distanceKm": 9.37627289266652,
+          "driveSeconds": 699.3297365846072
+        },
+        {
+          "from": "jinju",
+          "to": "4212",
+          "distanceKm": 3.046215342017073,
+          "driveSeconds": 256.6353089257201
+        },
+        {
+          "from": "4212",
+          "to": "jinju",
+          "distanceKm": 3.458188061288839,
+          "driveSeconds": 289.5931264674613
+        },
+        {
+          "from": "busan",
+          "to": "5261",
+          "distanceKm": 11.028933051380914,
+          "driveSeconds": 739.1801574685568
+        },
+        {
+          "from": "5261",
+          "to": "busan",
+          "distanceKm": 11.072476707377437,
+          "driveSeconds": 732.8746341633041
+        },
+        {
+          "from": "wonju",
+          "to": "2096",
+          "distanceKm": 0.8313739384286577,
+          "driveSeconds": 143.32980079851805
+        },
+        {
+          "from": "2096",
+          "to": "wonju",
+          "distanceKm": 0.7658059998131237,
+          "driveSeconds": 135.74562449265025
+        },
+        {
+          "from": "gangneung",
+          "to": "2436",
+          "distanceKm": 1.4107135727440148,
+          "driveSeconds": 233.39165281753426
+        },
+        {
+          "from": "2436",
+          "to": "gangneung",
+          "distanceKm": 1.1419322019986047,
+          "driveSeconds": 174.46962058040256
+        },
+        {
+          "from": "4793",
+          "to": "3726",
+          "distanceKm": 35.90715097936786,
+          "driveSeconds": 1652.801927151217
+        },
+        {
+          "from": "3726",
+          "to": "4793",
+          "distanceKm": 36.572820433651415,
+          "driveSeconds": 1838.9997560529312
+        },
+        {
+          "from": "283",
+          "to": "3726",
+          "distanceKm": 38.0016792147369,
+          "driveSeconds": 1814.3890120327258
+        },
+        {
+          "from": "3726",
+          "to": "283",
+          "distanceKm": 38.42023351996545,
+          "driveSeconds": 1950.9199183175215
+        },
+        {
+          "from": "4793",
+          "to": "3409",
+          "distanceKm": 132.97739955885118,
+          "driveSeconds": 5205.284179627336
+        },
+        {
+          "from": "3409",
+          "to": "4793",
+          "distanceKm": 140.36633683361984,
+          "driveSeconds": 5524.6418853436
+        },
+        {
+          "from": "283",
+          "to": "3409",
+          "distanceKm": 135.0719277942202,
+          "driveSeconds": 5366.8712645088435
+        },
+        {
+          "from": "3409",
+          "to": "283",
+          "distanceKm": 141.30042436941937,
+          "driveSeconds": 5579.346469076105
+        },
+        {
+          "from": "4793",
+          "to": "2096",
+          "distanceKm": 108.07609775118807,
+          "driveSeconds": 4652.867441595464
+        },
+        {
+          "from": "2096",
+          "to": "4793",
+          "distanceKm": 106.54322242499191,
+          "driveSeconds": 4640.533748910256
+        },
+        {
+          "from": "283",
+          "to": "2096",
+          "distanceKm": 108.77819774858187,
+          "driveSeconds": 4744.173070618185
+        },
+        {
+          "from": "2096",
+          "to": "283",
+          "distanceKm": 108.39063551130602,
+          "driveSeconds": 4752.4539111748445
+        },
+        {
+          "from": "3726",
+          "to": "2096",
+          "distanceKm": 92.66973101432798,
+          "driveSeconds": 3789.503649224784
+        },
+        {
+          "from": "2096",
+          "to": "3726",
+          "distanceKm": 96.81338375173036,
+          "driveSeconds": 4910.772637625146
+        },
+        {
+          "from": "3726",
+          "to": "3409",
+          "distanceKm": 104.21851046767223,
+          "driveSeconds": 4289.660285643747
+        },
+        {
+          "from": "3409",
+          "to": "3726",
+          "distanceKm": 117.60277287469252,
+          "driveSeconds": 4381.0006971501
+        },
+        {
+          "from": "3726",
+          "to": "446",
+          "distanceKm": 135.05030093434928,
+          "driveSeconds": 5337.44553142576
+        },
+        {
+          "from": "446",
+          "to": "3726",
+          "distanceKm": 130.1302525801722,
+          "driveSeconds": 5412.35267368428
+        },
+        {
+          "from": "3726",
+          "to": "5791",
+          "distanceKm": 136.48149520523427,
+          "driveSeconds": 5411.631651297702
+        },
+        {
+          "from": "5791",
+          "to": "3726",
+          "distanceKm": 131.4103251808045,
+          "driveSeconds": 5485.485569664208
+        },
+        {
+          "from": "3409",
+          "to": "446",
+          "distanceKm": 37.664491680091125,
+          "driveSeconds": 1863.1677972328725
+        },
+        {
+          "from": "446",
+          "to": "3409",
+          "distanceKm": 37.33560631477308,
+          "driveSeconds": 1868.2699664726174
+        },
+        {
+          "from": "3409",
+          "to": "5791",
+          "distanceKm": 40.74086238555141,
+          "driveSeconds": 1811.5173702505876
+        },
+        {
+          "from": "5791",
+          "to": "3409",
+          "distanceKm": 36.94421431558286,
+          "driveSeconds": 1862.8019739683461
+        },
+        {
+          "from": "3409",
+          "to": "5011",
+          "distanceKm": 117.03596435889656,
+          "driveSeconds": 5212.583147236783
+        },
+        {
+          "from": "5011",
+          "to": "3409",
+          "distanceKm": 113.75200267024803,
+          "driveSeconds": 4988.3592021153045
+        },
+        {
+          "from": "3409",
+          "to": "2096",
+          "distanceKm": 111.39792661453149,
+          "driveSeconds": 5464.330637235496
+        },
+        {
+          "from": "2096",
+          "to": "3409",
+          "distanceKm": 110.73555988250543,
+          "driveSeconds": 5316.298902391496
+        },
+        {
+          "from": "446",
+          "to": "5011",
+          "distanceKm": 79.64530343067635,
+          "driveSeconds": 3781.3702164122815
+        },
+        {
+          "from": "5011",
+          "to": "446",
+          "distanceKm": 86.0712285107259,
+          "driveSeconds": 3649.667773802409
+        },
+        {
+          "from": "5791",
+          "to": "5011",
+          "distanceKm": 80.22393178858002,
+          "driveSeconds": 3769.9115736211243
+        },
+        {
+          "from": "5011",
+          "to": "5791",
+          "distanceKm": 83.94163191527372,
+          "driveSeconds": 3706.52020139653
+        },
+        {
+          "from": "446",
+          "to": "238",
+          "distanceKm": 147.44766043265395,
+          "driveSeconds": 5758.914071729935
+        },
+        {
+          "from": "238",
+          "to": "446",
+          "distanceKm": 147.91588682427462,
+          "driveSeconds": 5801.109142265625
+        },
+        {
+          "from": "446",
+          "to": "241",
+          "distanceKm": 153.10609085183577,
+          "driveSeconds": 5905.352451127359
+        },
+        {
+          "from": "241",
+          "to": "446",
+          "distanceKm": 153.81884590202668,
+          "driveSeconds": 5901.130742099909
+        },
+        {
+          "from": "5791",
+          "to": "238",
+          "distanceKm": 146.60958336520216,
+          "driveSeconds": 5714.290798612152
+        },
+        {
+          "from": "238",
+          "to": "5791",
+          "distanceKm": 147.00100596004415,
+          "driveSeconds": 5746.851667159677
+        },
+        {
+          "from": "5791",
+          "to": "241",
+          "distanceKm": 152.26801378438398,
+          "driveSeconds": 5860.729178009576
+        },
+        {
+          "from": "241",
+          "to": "5791",
+          "distanceKm": 152.90396503779624,
+          "driveSeconds": 5846.873266993961
+        },
+        {
+          "from": "446",
+          "to": "2096",
+          "distanceKm": 154.83293190706158,
+          "driveSeconds": 6487.540545101728
+        },
+        {
+          "from": "2096",
+          "to": "446",
+          "distanceKm": 148.89171232769976,
+          "driveSeconds": 7206.583196992047
+        },
+        {
+          "from": "5791",
+          "to": "2096",
+          "distanceKm": 154.4415399078714,
+          "driveSeconds": 6482.072552597455
+        },
+        {
+          "from": "2096",
+          "to": "5791",
+          "distanceKm": 148.1981183453773,
+          "driveSeconds": 7185.81402856142
+        },
+        {
+          "from": "5011",
+          "to": "5438",
+          "distanceKm": 96.9171021873995,
+          "driveSeconds": 4720.214285211938
+        },
+        {
+          "from": "5438",
+          "to": "5011",
+          "distanceKm": 97.21830561579938,
+          "driveSeconds": 4078.5668347237565
+        },
+        {
+          "from": "5011",
+          "to": "238",
+          "distanceKm": 178.4237566121051,
+          "driveSeconds": 7138.972432182863
+        },
+        {
+          "from": "238",
+          "to": "5011",
+          "distanceKm": 178.62789497690062,
+          "driveSeconds": 7153.061364537027
+        },
+        {
+          "from": "5011",
+          "to": "241",
+          "distanceKm": 171.9968832333054,
+          "driveSeconds": 6814.446590790212
+        },
+        {
+          "from": "241",
+          "to": "5011",
+          "distanceKm": 171.6404024297986,
+          "driveSeconds": 6795.0569061788865
+        },
+        {
+          "from": "5011",
+          "to": "4212",
+          "distanceKm": 167.86575166316496,
+          "driveSeconds": 6785.0803892184795
+        },
+        {
+          "from": "4212",
+          "to": "5011",
+          "distanceKm": 146.75903535606395,
+          "driveSeconds": 6149.57196711303
+        },
+        {
+          "from": "5438",
+          "to": "4212",
+          "distanceKm": 158.05319693914757,
+          "driveSeconds": 6071.191825922412
+        },
+        {
+          "from": "4212",
+          "to": "5438",
+          "distanceKm": 162.73340392773116,
+          "driveSeconds": 6110.48100587597
+        },
+        {
+          "from": "238",
+          "to": "4212",
+          "distanceKm": 108.40573136498901,
+          "driveSeconds": 5138.72714451967
+        },
+        {
+          "from": "4212",
+          "to": "238",
+          "distanceKm": 108.8537718328929,
+          "driveSeconds": 5309.333510196009
+        },
+        {
+          "from": "241",
+          "to": "4212",
+          "distanceKm": 101.41823881788703,
+          "driveSeconds": 4780.722686161522
+        },
+        {
+          "from": "4212",
+          "to": "241",
+          "distanceKm": 98.34558945498819,
+          "driveSeconds": 4888.9062336737825
+        },
+        {
+          "from": "238",
+          "to": "5261",
+          "distanceKm": 105.75440028148324,
+          "driveSeconds": 4830.827080254125
+        },
+        {
+          "from": "5261",
+          "to": "238",
+          "distanceKm": 105.38882381358985,
+          "driveSeconds": 4368.11654500983
+        },
+        {
+          "from": "241",
+          "to": "5261",
+          "distanceKm": 126.60944958774208,
+          "driveSeconds": 5021.766203915109
+        },
+        {
+          "from": "5261",
+          "to": "241",
+          "distanceKm": 110.78523270163973,
+          "driveSeconds": 4561.062688337958
+        },
+        {
+          "from": "4212",
+          "to": "5261",
+          "distanceKm": 95.50020151574864,
+          "driveSeconds": 4609.710606869554
+        },
+        {
+          "from": "5261",
+          "to": "4212",
+          "distanceKm": 99.73769614063768,
+          "driveSeconds": 3958.9287189774573
+        },
+        {
+          "from": "2096",
+          "to": "2436",
+          "distanceKm": 120.5541508388486,
+          "driveSeconds": 4951.387222690738
+        },
+        {
+          "from": "2436",
+          "to": "2096",
+          "distanceKm": 120.63655658288928,
+          "driveSeconds": 5049.666946041603
+        },
+        {
+          "from": "4793",
+          "to": "suwon",
+          "distanceKm": 38.96071420992031,
+          "driveSeconds": 1872.836747097387
+        },
+        {
+          "from": "3726",
+          "to": "seoul",
+          "distanceKm": 37.38713132661257,
+          "driveSeconds": 1870.9149647225177
+        },
+        {
+          "from": "4793",
+          "to": "cheongju",
+          "distanceKm": 132.48183331555538,
+          "driveSeconds": 5401.046926597194
+        },
+        {
+          "from": "3409",
+          "to": "seoul",
+          "distanceKm": 141.21846287152815,
+          "driveSeconds": 5565.859991363177
+        },
+        {
+          "from": "4793",
+          "to": "wonju",
+          "distanceKm": 107.99631104337593,
+          "driveSeconds": 4696.173972135467
+        },
+        {
+          "from": "2096",
+          "to": "seoul",
+          "distanceKm": 107.23029045016189,
+          "driveSeconds": 4679.759618796275
+        },
+        {
+          "from": "3726",
+          "to": "wonju",
+          "distanceKm": 92.3624288086895,
+          "driveSeconds": 3814.6089399386806
+        },
+        {
+          "from": "2096",
+          "to": "suwon",
+          "distanceKm": 98.31304826702876,
+          "driveSeconds": 5034.262973304715
+        },
+        {
+          "from": "3726",
+          "to": "cheongju",
+          "distanceKm": 103.72294422437662,
+          "driveSeconds": 4485.4230326136
+        },
+        {
+          "from": "3409",
+          "to": "suwon",
+          "distanceKm": 109.45572082576705,
+          "driveSeconds": 4499.828194348209
+        },
+        {
+          "from": "3726",
+          "to": "daejeon",
+          "distanceKm": 134.89552649416794,
+          "driveSeconds": 5329.630929401793
+        },
+        {
+          "from": "446",
+          "to": "suwon",
+          "distanceKm": 126.53873957378208,
+          "driveSeconds": 5419.801863523254
+        },
+        {
+          "from": "3409",
+          "to": "daejeon",
+          "distanceKm": 37.50971723990979,
+          "driveSeconds": 1855.3531952089031
+        },
+        {
+          "from": "446",
+          "to": "cheongju",
+          "distanceKm": 41.71665919774104,
+          "driveSeconds": 2162.8058848306587
+        },
+        {
+          "from": "3409",
+          "to": "jeonju",
+          "distanceKm": 117.43966262905798,
+          "driveSeconds": 5241.791693866427
+        },
+        {
+          "from": "5011",
+          "to": "cheongju",
+          "distanceKm": 118.13305555321608,
+          "driveSeconds": 5282.895120473341
+        },
+        {
+          "from": "3409",
+          "to": "wonju",
+          "distanceKm": 111.31813990671934,
+          "driveSeconds": 5507.6371677755
+        },
+        {
+          "from": "2096",
+          "to": "cheongju",
+          "distanceKm": 106.72187013638504,
+          "driveSeconds": 5015.590930358398
+        },
+        {
+          "from": "446",
+          "to": "jeonju",
+          "distanceKm": 80.04900170083775,
+          "driveSeconds": 3810.5787630419277
+        },
+        {
+          "from": "5011",
+          "to": "daejeon",
+          "distanceKm": 85.91645407054459,
+          "driveSeconds": 3641.85317177844
+        },
+        {
+          "from": "446",
+          "to": "daegu",
+          "distanceKm": 148.61314141819645,
+          "driveSeconds": 5824.602289329256
+        },
+        {
+          "from": "238",
+          "to": "daejeon",
+          "distanceKm": 148.17317714128805,
+          "driveSeconds": 5813.229009420976
+        },
+        {
+          "from": "446",
+          "to": "wonju",
+          "distanceKm": 154.7531451992494,
+          "driveSeconds": 6530.847075641731
+        },
+        {
+          "from": "2096",
+          "to": "daejeon",
+          "distanceKm": 148.73693788751842,
+          "driveSeconds": 7198.76859496808
+        },
+        {
+          "from": "5011",
+          "to": "gwangju",
+          "distanceKm": 98.11918692775346,
+          "driveSeconds": 4845.982520316407
+        },
+        {
+          "from": "5438",
+          "to": "jeonju",
+          "distanceKm": 97.86163280210639,
+          "driveSeconds": 4126.94569464505
+        },
+        {
+          "from": "5011",
+          "to": "jinju",
+          "distanceKm": 160.59921000306144,
+          "driveSeconds": 6628.659289526086
+        },
+        {
+          "from": "4212",
+          "to": "jeonju",
+          "distanceKm": 147.16273362622536,
+          "driveSeconds": 6178.780513742674
+        },
+        {
+          "from": "5438",
+          "to": "jinju",
+          "distanceKm": 158.43505220373822,
+          "driveSeconds": 6105.985052350092
+        },
+        {
+          "from": "4212",
+          "to": "gwangju",
+          "distanceKm": 163.93548866808501,
+          "driveSeconds": 6236.249240980439
+        },
+        {
+          "from": "238",
+          "to": "jinju",
+          "distanceKm": 106.49820117180711,
+          "driveSeconds": 5047.036904516805
+        },
+        {
+          "from": "4212",
+          "to": "daegu",
+          "distanceKm": 126.16696707521841,
+          "driveSeconds": 5064.480168248032
+        },
+        {
+          "from": "238",
+          "to": "busan",
+          "distanceKm": 109.6940077167475,
+          "driveSeconds": 5052.153741152646
+        },
+        {
+          "from": "5261",
+          "to": "daegu",
+          "distanceKm": 101.03344197173026,
+          "driveSeconds": 4016.1254358036203
+        },
+        {
+          "from": "4212",
+          "to": "busan",
+          "distanceKm": 102.99187407442466,
+          "driveSeconds": 4052.0102305787336
+        },
+        {
+          "from": "5261",
+          "to": "jinju",
+          "distanceKm": 102.18423192603761,
+          "driveSeconds": 4146.816022249331
+        },
+        {
+          "from": "2096",
+          "to": "gangneung",
+          "distanceKm": 120.62843565460051,
+          "driveSeconds": 5005.265832920227
+        },
+        {
+          "from": "2436",
+          "to": "wonju",
+          "distanceKm": 121.11444016366514,
+          "driveSeconds": 5125.821135404154
+        }
+      ],
+      "trips": [
+        {
+          "id": "regional-seoul-suwon",
+          "origin": "seoul",
+          "destination": "suwon",
+          "originName": "서울시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-cheongju",
+          "origin": "seoul",
+          "destination": "cheongju",
+          "originName": "서울시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-daejeon",
+          "origin": "seoul",
+          "destination": "daejeon",
+          "originName": "서울시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-jeonju",
+          "origin": "seoul",
+          "destination": "jeonju",
+          "originName": "서울시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-gwangju",
+          "origin": "seoul",
+          "destination": "gwangju",
+          "originName": "서울시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-daegu",
+          "origin": "seoul",
+          "destination": "daegu",
+          "originName": "서울시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-jinju",
+          "origin": "seoul",
+          "destination": "jinju",
+          "originName": "서울시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-busan",
+          "origin": "seoul",
+          "destination": "busan",
+          "originName": "서울시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-wonju",
+          "origin": "seoul",
+          "destination": "wonju",
+          "originName": "서울시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-seoul-gangneung",
+          "origin": "seoul",
+          "destination": "gangneung",
+          "originName": "서울시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-seoul",
+          "origin": "suwon",
+          "destination": "seoul",
+          "originName": "수원시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-cheongju",
+          "origin": "suwon",
+          "destination": "cheongju",
+          "originName": "수원시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-daejeon",
+          "origin": "suwon",
+          "destination": "daejeon",
+          "originName": "수원시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-jeonju",
+          "origin": "suwon",
+          "destination": "jeonju",
+          "originName": "수원시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-gwangju",
+          "origin": "suwon",
+          "destination": "gwangju",
+          "originName": "수원시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-daegu",
+          "origin": "suwon",
+          "destination": "daegu",
+          "originName": "수원시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-jinju",
+          "origin": "suwon",
+          "destination": "jinju",
+          "originName": "수원시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-busan",
+          "origin": "suwon",
+          "destination": "busan",
+          "originName": "수원시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-wonju",
+          "origin": "suwon",
+          "destination": "wonju",
+          "originName": "수원시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-suwon-gangneung",
+          "origin": "suwon",
+          "destination": "gangneung",
+          "originName": "수원시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-seoul",
+          "origin": "cheongju",
+          "destination": "seoul",
+          "originName": "청주시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-suwon",
+          "origin": "cheongju",
+          "destination": "suwon",
+          "originName": "청주시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-daejeon",
+          "origin": "cheongju",
+          "destination": "daejeon",
+          "originName": "청주시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-jeonju",
+          "origin": "cheongju",
+          "destination": "jeonju",
+          "originName": "청주시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-gwangju",
+          "origin": "cheongju",
+          "destination": "gwangju",
+          "originName": "청주시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-daegu",
+          "origin": "cheongju",
+          "destination": "daegu",
+          "originName": "청주시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-jinju",
+          "origin": "cheongju",
+          "destination": "jinju",
+          "originName": "청주시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-busan",
+          "origin": "cheongju",
+          "destination": "busan",
+          "originName": "청주시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-wonju",
+          "origin": "cheongju",
+          "destination": "wonju",
+          "originName": "청주시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-cheongju-gangneung",
+          "origin": "cheongju",
+          "destination": "gangneung",
+          "originName": "청주시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-seoul",
+          "origin": "daejeon",
+          "destination": "seoul",
+          "originName": "대전시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-suwon",
+          "origin": "daejeon",
+          "destination": "suwon",
+          "originName": "대전시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-cheongju",
+          "origin": "daejeon",
+          "destination": "cheongju",
+          "originName": "대전시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-jeonju",
+          "origin": "daejeon",
+          "destination": "jeonju",
+          "originName": "대전시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-gwangju",
+          "origin": "daejeon",
+          "destination": "gwangju",
+          "originName": "대전시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-daegu",
+          "origin": "daejeon",
+          "destination": "daegu",
+          "originName": "대전시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-jinju",
+          "origin": "daejeon",
+          "destination": "jinju",
+          "originName": "대전시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-busan",
+          "origin": "daejeon",
+          "destination": "busan",
+          "originName": "대전시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-wonju",
+          "origin": "daejeon",
+          "destination": "wonju",
+          "originName": "대전시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daejeon-gangneung",
+          "origin": "daejeon",
+          "destination": "gangneung",
+          "originName": "대전시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-seoul",
+          "origin": "jeonju",
+          "destination": "seoul",
+          "originName": "전주시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-suwon",
+          "origin": "jeonju",
+          "destination": "suwon",
+          "originName": "전주시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-cheongju",
+          "origin": "jeonju",
+          "destination": "cheongju",
+          "originName": "전주시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-daejeon",
+          "origin": "jeonju",
+          "destination": "daejeon",
+          "originName": "전주시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-gwangju",
+          "origin": "jeonju",
+          "destination": "gwangju",
+          "originName": "전주시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-daegu",
+          "origin": "jeonju",
+          "destination": "daegu",
+          "originName": "전주시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-jinju",
+          "origin": "jeonju",
+          "destination": "jinju",
+          "originName": "전주시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-busan",
+          "origin": "jeonju",
+          "destination": "busan",
+          "originName": "전주시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-wonju",
+          "origin": "jeonju",
+          "destination": "wonju",
+          "originName": "전주시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jeonju-gangneung",
+          "origin": "jeonju",
+          "destination": "gangneung",
+          "originName": "전주시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-seoul",
+          "origin": "gwangju",
+          "destination": "seoul",
+          "originName": "광주시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-suwon",
+          "origin": "gwangju",
+          "destination": "suwon",
+          "originName": "광주시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-cheongju",
+          "origin": "gwangju",
+          "destination": "cheongju",
+          "originName": "광주시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-daejeon",
+          "origin": "gwangju",
+          "destination": "daejeon",
+          "originName": "광주시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-jeonju",
+          "origin": "gwangju",
+          "destination": "jeonju",
+          "originName": "광주시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-daegu",
+          "origin": "gwangju",
+          "destination": "daegu",
+          "originName": "광주시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-jinju",
+          "origin": "gwangju",
+          "destination": "jinju",
+          "originName": "광주시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-busan",
+          "origin": "gwangju",
+          "destination": "busan",
+          "originName": "광주시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-wonju",
+          "origin": "gwangju",
+          "destination": "wonju",
+          "originName": "광주시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gwangju-gangneung",
+          "origin": "gwangju",
+          "destination": "gangneung",
+          "originName": "광주시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-seoul",
+          "origin": "daegu",
+          "destination": "seoul",
+          "originName": "대구시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-suwon",
+          "origin": "daegu",
+          "destination": "suwon",
+          "originName": "대구시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-cheongju",
+          "origin": "daegu",
+          "destination": "cheongju",
+          "originName": "대구시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-daejeon",
+          "origin": "daegu",
+          "destination": "daejeon",
+          "originName": "대구시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-jeonju",
+          "origin": "daegu",
+          "destination": "jeonju",
+          "originName": "대구시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-gwangju",
+          "origin": "daegu",
+          "destination": "gwangju",
+          "originName": "대구시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-jinju",
+          "origin": "daegu",
+          "destination": "jinju",
+          "originName": "대구시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-busan",
+          "origin": "daegu",
+          "destination": "busan",
+          "originName": "대구시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-wonju",
+          "origin": "daegu",
+          "destination": "wonju",
+          "originName": "대구시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-daegu-gangneung",
+          "origin": "daegu",
+          "destination": "gangneung",
+          "originName": "대구시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-seoul",
+          "origin": "jinju",
+          "destination": "seoul",
+          "originName": "진주시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-suwon",
+          "origin": "jinju",
+          "destination": "suwon",
+          "originName": "진주시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-cheongju",
+          "origin": "jinju",
+          "destination": "cheongju",
+          "originName": "진주시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-daejeon",
+          "origin": "jinju",
+          "destination": "daejeon",
+          "originName": "진주시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-jeonju",
+          "origin": "jinju",
+          "destination": "jeonju",
+          "originName": "진주시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-gwangju",
+          "origin": "jinju",
+          "destination": "gwangju",
+          "originName": "진주시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-daegu",
+          "origin": "jinju",
+          "destination": "daegu",
+          "originName": "진주시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-busan",
+          "origin": "jinju",
+          "destination": "busan",
+          "originName": "진주시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-wonju",
+          "origin": "jinju",
+          "destination": "wonju",
+          "originName": "진주시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-jinju-gangneung",
+          "origin": "jinju",
+          "destination": "gangneung",
+          "originName": "진주시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-seoul",
+          "origin": "busan",
+          "destination": "seoul",
+          "originName": "부산시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-suwon",
+          "origin": "busan",
+          "destination": "suwon",
+          "originName": "부산시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-cheongju",
+          "origin": "busan",
+          "destination": "cheongju",
+          "originName": "부산시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-daejeon",
+          "origin": "busan",
+          "destination": "daejeon",
+          "originName": "부산시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-jeonju",
+          "origin": "busan",
+          "destination": "jeonju",
+          "originName": "부산시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-gwangju",
+          "origin": "busan",
+          "destination": "gwangju",
+          "originName": "부산시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-daegu",
+          "origin": "busan",
+          "destination": "daegu",
+          "originName": "부산시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-jinju",
+          "origin": "busan",
+          "destination": "jinju",
+          "originName": "부산시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-wonju",
+          "origin": "busan",
+          "destination": "wonju",
+          "originName": "부산시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-busan-gangneung",
+          "origin": "busan",
+          "destination": "gangneung",
+          "originName": "부산시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-seoul",
+          "origin": "wonju",
+          "destination": "seoul",
+          "originName": "원주시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-suwon",
+          "origin": "wonju",
+          "destination": "suwon",
+          "originName": "원주시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-cheongju",
+          "origin": "wonju",
+          "destination": "cheongju",
+          "originName": "원주시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-daejeon",
+          "origin": "wonju",
+          "destination": "daejeon",
+          "originName": "원주시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-jeonju",
+          "origin": "wonju",
+          "destination": "jeonju",
+          "originName": "원주시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-gwangju",
+          "origin": "wonju",
+          "destination": "gwangju",
+          "originName": "원주시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-daegu",
+          "origin": "wonju",
+          "destination": "daegu",
+          "originName": "원주시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-jinju",
+          "origin": "wonju",
+          "destination": "jinju",
+          "originName": "원주시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-busan",
+          "origin": "wonju",
+          "destination": "busan",
+          "originName": "원주시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-wonju-gangneung",
+          "origin": "wonju",
+          "destination": "gangneung",
+          "originName": "원주시청",
+          "destinationName": "강릉시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-seoul",
+          "origin": "gangneung",
+          "destination": "seoul",
+          "originName": "강릉시청",
+          "destinationName": "서울시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-suwon",
+          "origin": "gangneung",
+          "destination": "suwon",
+          "originName": "강릉시청",
+          "destinationName": "수원시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-cheongju",
+          "origin": "gangneung",
+          "destination": "cheongju",
+          "originName": "강릉시청",
+          "destinationName": "청주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-daejeon",
+          "origin": "gangneung",
+          "destination": "daejeon",
+          "originName": "강릉시청",
+          "destinationName": "대전시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-jeonju",
+          "origin": "gangneung",
+          "destination": "jeonju",
+          "originName": "강릉시청",
+          "destinationName": "전주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-gwangju",
+          "origin": "gangneung",
+          "destination": "gwangju",
+          "originName": "강릉시청",
+          "destinationName": "광주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-daegu",
+          "origin": "gangneung",
+          "destination": "daegu",
+          "originName": "강릉시청",
+          "destinationName": "대구시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-jinju",
+          "origin": "gangneung",
+          "destination": "jinju",
+          "originName": "강릉시청",
+          "destinationName": "진주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-busan",
+          "origin": "gangneung",
+          "destination": "busan",
+          "originName": "강릉시청",
+          "destinationName": "부산시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        },
+        {
+          "id": "regional-gangneung-wonju",
+          "origin": "gangneung",
+          "destination": "wonju",
+          "originName": "강릉시청",
+          "destinationName": "원주시청",
+          "category": "권역 연결",
+          "socLevels": [
+            13
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "roadLegMethod": "OSM 방향 그래프에서 실행 가능한 경로의 거리와 주행시간을 구간별로 산출. 시간 우선 실행 가능 탐색 다음에 거리 우선 실행 가능 탐색 적용.",
+        "stationAccess": "한전 매칭 데이터 중 주차장 회차가 허용되고 진입과 출차가 가능한 충전소",
+        "hubLinks": [
+          [
+            "seoul",
+            "suwon"
+          ],
+          [
+            "seoul",
+            "cheongju"
+          ],
+          [
+            "seoul",
+            "wonju"
+          ],
+          [
+            "suwon",
+            "wonju"
+          ],
+          [
+            "suwon",
+            "cheongju"
+          ],
+          [
+            "suwon",
+            "daejeon"
+          ],
+          [
+            "cheongju",
+            "daejeon"
+          ],
+          [
+            "cheongju",
+            "jeonju"
+          ],
+          [
+            "cheongju",
+            "wonju"
+          ],
+          [
+            "daejeon",
+            "jeonju"
+          ],
+          [
+            "daejeon",
+            "daegu"
+          ],
+          [
+            "daejeon",
+            "wonju"
+          ],
+          [
+            "jeonju",
+            "gwangju"
+          ],
+          [
+            "jeonju",
+            "daegu"
+          ],
+          [
+            "jeonju",
+            "jinju"
+          ],
+          [
+            "gwangju",
+            "jinju"
+          ],
+          [
+            "daegu",
+            "jinju"
+          ],
+          [
+            "daegu",
+            "busan"
+          ],
+          [
+            "jinju",
+            "busan"
+          ],
+          [
+            "wonju",
+            "gangneung"
+          ]
+        ],
+        "endpointCoordinates": {
+          "seoul": [
+            37.566295,
+            126.977945
+          ],
+          "suwon": [
+            37.263573,
+            127.028627
+          ],
+          "cheongju": [
+            36.64241,
+            127.489
+          ],
+          "daejeon": [
+            36.35044,
+            127.38455
+          ],
+          "jeonju": [
+            35.824194,
+            127.147953
+          ],
+          "gwangju": [
+            35.159545,
+            126.852601
+          ],
+          "daegu": [
+            35.871435,
+            128.601435
+          ],
+          "jinju": [
+            35.1803,
+            128.1076
+          ],
+          "busan": [
+            35.17982,
+            129.075087
+          ],
+          "wonju": [
+            37.3419675,
+            127.9196252
+          ],
+          "gangneung": [
+            37.7519368,
+            128.8758645
+          ]
+        },
+        "roadSearchCaps": [
+          220000,
+          130000
+        ],
+        "attemptedLegs": 140,
+        "reusedLegs": 7,
+        "validLegs": 138,
+        "excludedLegs": [
+          {
+            "from": "238",
+            "to": "jeonju",
+            "reason": "search_limit",
+            "expandedStates": 350000
+          },
+          {
+            "from": "5011",
+            "to": "daegu",
+            "reason": "search_limit",
+            "expandedStates": 350000
+          }
+        ],
+        "endpointSnappedCoordinates": {
+          "seoul": [
+            37.566296054828435,
+            126.97722949572908
+          ],
+          "suwon": [
+            37.2635012,
+            127.0282517
+          ],
+          "cheongju": [
+            36.64237251746754,
+            127.48842904009366
+          ],
+          "daejeon": [
+            36.350881663783724,
+            127.38455318145026
+          ],
+          "jeonju": [
+            35.82433205190228,
+            127.14778793636498
+          ],
+          "gwangju": [
+            35.1595703,
+            126.8529409
+          ],
+          "daegu": [
+            35.87117739152179,
+            128.60135510404785
+          ],
+          "jinju": [
+            35.180682585010786,
+            128.1075817218486
+          ],
+          "busan": [
+            35.1801871,
+            129.0744741
+          ],
+          "wonju": [
+            37.342140963033366,
+            127.91935193407608
+          ],
+          "gangneung": [
+            37.751950506518206,
+            128.8754908705086
+          ]
+        },
+        "endpointCoordinateMethod": "입력 좌표를 기존 자동차용 OSM 그래프에서 허용 접근 도로에 스냅",
+        "hubStations": {
+          "seoul": [
+            "4793",
+            "283"
+          ],
+          "suwon": [
+            "3726"
+          ],
+          "cheongju": [
+            "3409"
+          ],
+          "daejeon": [
+            "446",
+            "5791"
+          ],
+          "jeonju": [
+            "5011"
+          ],
+          "gwangju": [
+            "5438"
+          ],
+          "daegu": [
+            "238",
+            "241"
+          ],
+          "jinju": [
+            "4212"
+          ],
+          "busan": [
+            "5261"
+          ],
+          "wonju": [
+            "2096"
+          ],
+          "gangneung": [
+            "2436"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="전국 도로망과 실제 전기차 충전소 데이터를 활용한 충전 경로 비교 시뮬레이터">
+  <meta name="theme-color" content="#142238">
+  <title>충전 경로 비교 | EV ROUTING</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/batch-chart.css">
+  <link rel="stylesheet" href="/search-demo.css">
+  <link rel="stylesheet" href="/search-demo-journey.css">
+  <link rel="stylesheet" href="/algorithm-guide.css">
+  <link rel="stylesheet" href="/charge-guide.css">
+  <link rel="stylesheet" href="/queue-simulation.css">
+  <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/queue-study.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><span class="bolt"></span></span>EV ROUTING</div>
+      <a class="topbar-note" href="/landmarks.html">랜드마크 복수 충전 실험 ↗</a>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <div class="page-heading">
+      <div>
+        <h1 id="page-heading-title">충전 경로 비교</h1>
+        <p id="page-heading-description">같은 여정과 대기시간 시드에서 경로와 충전 계획을 비교합니다.</p>
+      </div>
+      <div class="comparison-switch" role="group" aria-label="비교 유형">
+        <button type="button" data-comparison-mode="algorithms" aria-pressed="true" aria-controls="route-comparison-panel">알고리즘 비교</button>
+        <button type="button" data-comparison-mode="routes" aria-pressed="false" aria-controls="route-comparison-panel">충전 전략 비교</button>
+        <button type="button" data-comparison-mode="demo" aria-pressed="false" aria-controls="search-demo-panel">탐색 시연</button>
+      </div>
+    </div>
+
+    <div id="route-comparison-panel">
+    <div class="workspace">
+      <section class="panel settings" aria-labelledby="settings-title">
+        <div class="panel-heading">
+          <h2 id="settings-title">여정 설정</h2>
+          <button class="text-button" type="button" id="demo-button" disabled>예시 불러오기</button>
+        </div>
+        <form id="route-form">
+          <div class="location-group">
+            <div class="location-row">
+              <span class="location-dot origin-dot" aria-hidden="true"></span>
+              <div class="place-field">
+                <label for="origin">출발지</label>
+                <input id="origin" name="origin" type="search" placeholder="장소 검색 또는 위도, 경도" autocomplete="off" aria-controls="origin-suggestions" aria-haspopup="listbox" role="combobox" aria-expanded="false">
+                <div id="origin-suggestions" class="suggestions" role="listbox" aria-label="출발지 검색 결과" hidden></div>
+              </div>
+              <button type="button" class="location-action" id="pick-origin" title="지도에서 출발지 선택" aria-label="지도에서 출발지 선택" aria-pressed="false"><span class="target-icon" aria-hidden="true"></span></button>
+            </div>
+            <div class="location-connector" aria-hidden="true"></div>
+            <button type="button" class="swap-button" id="swap-button" title="출발지와 도착지 바꾸기" aria-label="출발지와 도착지 바꾸기"><span aria-hidden="true">⇅</span></button>
+            <div class="location-row">
+              <span class="location-dot destination-dot" aria-hidden="true"></span>
+              <div class="place-field">
+                <label for="destination">도착지</label>
+                <input id="destination" name="destination" type="search" placeholder="장소 검색 또는 위도, 경도" autocomplete="off" aria-controls="destination-suggestions" aria-haspopup="listbox" role="combobox" aria-expanded="false">
+                <div id="destination-suggestions" class="suggestions" role="listbox" aria-label="도착지 검색 결과" hidden></div>
+              </div>
+              <button type="button" class="location-action" id="pick-destination" title="지도에서 도착지 선택" aria-label="지도에서 도착지 선택" aria-pressed="false"><span class="target-icon" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <fieldset class="form-section battery-section">
+            <legend>차량 및 배터리</legend>
+            <label class="unit-label" for="vehicle-profile">차량 설정</label>
+            <select class="vehicle-select" id="vehicle-profile" name="vehicleProfile" aria-describedby="vehicle-hint">
+              <option value="ray-ev">기아 레이 EV</option>
+              <option value="custom">배터리 직접 설정</option>
+            </select>
+            <p class="field-hint" id="vehicle-hint">복합 전비 5.1 km/kWh · 급속 충전 평균 약 37 kW 적용</p>
+            <div class="battery-fields">
+              <label class="unit-label" for="capacity">배터리 용량<span class="unit-field"><input id="capacity" name="capacity" type="number" min="1" max="300" step="0.1" value="35.2" required readonly><span>kWh</span></span></label>
+              <label class="unit-label" for="soc">현재 잔량<span class="unit-field"><input id="soc" name="soc" type="number" min="0" max="100" step="0.1" value="13" required><span>%</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section seed-section">
+            <legend>대기시간 시드</legend>
+            <p class="field-hint">같은 시드로 출발 전 대기와 주행 중 변화를 다시 재생할 수 있습니다.</p>
+            <div class="seeds" id="seed-options" role="radiogroup" aria-label="대기시간 시드"></div>
+          </fieldset>
+
+          <div class="form-footer">
+            <div class="form-actions">
+              <button class="primary-button" id="compare-button" type="submit" disabled><span class="button-loader" aria-hidden="true"></span><span>경로 비교</span></button>
+              <button class="secondary-button batch-button" id="batch-button" type="button" aria-controls="seed-comparison" disabled><span class="button-loader" aria-hidden="true"></span><span>시드 10개 비교</span></button>
+            </div>
+            <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+            <p class="form-message" id="batch-message" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="panel-heading map-heading">
+          <h2 id="map-title">경로 지도</h2>
+          <div class="map-actions">
+            <div class="objective-switch" id="map-objective-switch" role="group" aria-label="지도에 표시할 경로 기준" hidden>
+              <button type="button" data-objective="time" aria-pressed="true" aria-controls="map">시간 우선</button>
+              <button type="button" data-objective="cost" aria-pressed="false" aria-controls="map">충전비 우선</button>
+            </div>
+            <label class="marker-toggle"><input type="checkbox" id="station-toggle" checked><span>충전소 표시</span></label>
+            <button type="button" class="secondary-button" id="fit-button">여정 보기</button>
+          </div>
+        </div>
+        <div class="map-area">
+          <div id="map" role="region" aria-label="출발지, 도착지와 충전소를 보여주는 지도"></div>
+          <p class="map-message" id="map-message" role="status" hidden></p>
+          <div class="map-callout" id="map-callout" hidden><span id="map-callout-text"></span><button id="cancel-map-pick" type="button" aria-label="지도 선택 취소">×</button></div>
+          <div class="queue-map-live" id="queue-map-live" role="region" aria-label="주행 시뮬레이션 상태" hidden>
+            <p id="queue-map-live-text"></p>
+            <a id="queue-map-controls" href="#queue-auto">시뮬레이션 제어</a>
+            <p class="queue-map-network-time" id="queue-map-network-time"></p>
+          </div>
+        </div>
+        <div class="map-footer">
+          <div class="map-legend" id="map-legend" aria-label="지도 범례">
+            <span><i class="key-route key-dijkstra"></i>다익스트라</span>
+            <span><i class="key-route key-astar"></i>표준 A*</span>
+            <span><i class="key-route key-greedy"></i>Greedy Best-First</span>
+            <span><i class="key-charger"></i>충전소</span>
+          </div>
+          <div class="map-legend queue-map-legend" id="queue-map-legend" aria-label="주행 시뮬레이션 범례" hidden>
+            <span><i class="queue-map-position" aria-hidden="true"></i>모의 차량 위치</span>
+            <span id="queue-map-wait-key" hidden><i class="key-charger key-queue-wait" aria-hidden="true"></i>대기 있는 충전소</span>
+            <span id="queue-map-revision" hidden><i class="queue-map-path" aria-hidden="true"></i><span id="queue-map-path-label">재탐색 경로</span></span>
+          </div>
+          <span class="map-count" id="map-count"></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="comparison" id="comparison" aria-labelledby="comparison-title" aria-live="polite">
+      <div class="comparison-heading">
+        <h2 id="comparison-title">알고리즘 결과</h2>
+        <span id="comparison-seed" class="result-seed" hidden></span>
+      </div>
+      <p id="comparison-model" class="comparison-note">세 알고리즘이 같은 도로 경로와 충전소 후보를 사용합니다. 탐색 시간은 후보 그래프를 탐색한 시간입니다.</p>
+      <p id="comparison-note" class="comparison-note" hidden></p>
+      <div class="result-grid" id="route-results" data-mode="algorithms">
+        <article class="panel result-card dijkstra"><div class="result-title"><i class="key-route key-dijkstra"></i><h3>다익스트라</h3></div><p class="result-model">누적 소요시간(g)으로 탐색</p><p class="empty-result">경로 비교를 실행하면 결과가 표시됩니다.</p></article>
+        <article class="panel result-card astar"><div class="result-title"><i class="key-route key-astar"></i><h3>표준 A*</h3></div><p class="result-model">누적 소요시간과 남은 예상시간(g + h)으로 탐색</p><p class="empty-result">경로 비교를 실행하면 결과가 표시됩니다.</p></article>
+        <article class="panel result-card greedy"><div class="result-title"><i class="key-route key-greedy"></i><h3>Greedy Best-First</h3></div><p class="result-model">남은 예상시간(h)만으로 탐색</p><p class="empty-result">경로 비교를 실행하면 결과가 표시됩니다.</p></article>
+      </div>
+      <p class="comparison-note price-basis" id="comparison-pricing" hidden></p>
+    </section>
+
+    <section class="comparison panel queue-simulation" id="queue-simulation" aria-labelledby="queue-title" hidden>
+      <div class="comparison-heading"><h2 id="queue-title">주행 중 대기시간 변화</h2></div>
+      <p class="comparison-note" id="queue-intro"></p>
+      <div class="queue-plan-row" id="queue-plan-row" hidden>
+        <label>출발 계획<select id="queue-plan"></select></label>
+        <button id="queue-show-map" class="secondary-button" type="button" hidden>지도에서 보기</button>
+      </div>
+      <div class="queue-auto" id="queue-auto" tabindex="-1" hidden>
+        <label class="queue-model-label">대기 변화 모형
+          <select id="queue-model"><option value="persistent">대기열 누적 · 기존 대기 업무가 시간에 따라 감소</option><option value="independent">독립 추첨 · 매번 다시 추첨</option></select>
+        </label>
+        <div class="queue-auto-controls">
+          <div class="queue-auto-actions">
+            <button class="secondary-button queue-auto-primary" id="queue-auto-start" type="button">자동 주행 시작</button>
+            <button class="secondary-button" id="queue-auto-reset" type="button" disabled>처음으로</button>
+          </div>
+          <div class="queue-auto-track">
+            <p id="queue-auto-progress">출발 대기 · 0%</p>
+            <progress id="queue-auto-meter" max="100" value="0" aria-label="모의 여정 진행률"></progress>
+          </div>
+        </div>
+        <div class="queue-network-clock">
+          <p id="queue-network-time">대기 기준 · 출발 후 0분</p>
+          <p id="queue-auto-cadence"></p>
+        </div>
+        <p id="queue-auto-status" class="form-message" role="status"></p>
+        <p class="queue-network-change" id="queue-network-change" role="status" hidden></p>
+        <ol class="queue-event-log" id="queue-auto-log" aria-label="대기시간 변화 기록" tabindex="0" reversed hidden></ol>
+        <div class="queue-completed">
+          <h3>목적지 도착까지 두 정책 비교</h3>
+          <p class="comparison-note">같은 출발 계획으로 출발해 같은 시계의 충전소 대기를 봅니다. 시간 우선으로 주행하며, 충전소 도착 시점의 대기를 한 번 적용합니다.</p>
+          <button class="secondary-button" id="queue-finish-run" type="button">선택한 시드에서 끝까지 계산</button>
+          <button class="text-button" id="queue-finish-language" type="button" hidden>English results</button>
+          <p id="queue-finish-status" class="comparison-note" role="status"></p>
+          <div id="queue-finish-inputs" class="queue-finish-inputs" hidden></div>
+          <div id="queue-finish-results" class="queue-results" aria-live="polite" hidden></div>
+        </div>
+      </div>
+      <details class="queue-manual" id="queue-manual" hidden>
+        <summary>직접 대기시간 바꾸기</summary>
+        <form id="queue-form" hidden>
+          <div class="queue-controls">
+            <label class="queue-progress-label">
+              첫 충전소까지 주행한 거리 <output id="queue-progress-value" for="queue-progress"></output>
+              <input id="queue-progress" type="range" min="5" max="90" step="5" value="25">
+            </label>
+            <label>새 대기시간 (분)<input id="queue-wait" type="number" min="0" max="180" step="1" required></label>
+            <button id="queue-submit" class="secondary-button" type="submit">현재 위치에서 재탐색</button>
+          </div>
+          <p class="comparison-note queue-state" id="queue-state"></p>
+          <div id="queue-status" class="form-message" role="status" hidden></div>
+          <div class="queue-results" id="queue-results" aria-live="polite" hidden></div>
+        </form>
+      </details>
+    </section>
+
+    <section id="queue-study" class="comparison panel queue-simulation" aria-labelledby="queue-study-title">
+      <h2 id="queue-study-title">주행 중 재탐색이 실제 모의 도착을 앞당겼을까?</h2>
+      <p class="comparison-note">실제 도로에서 준비한 여정을 시드별로 두 번 주행했습니다. 같은 시드의 두 차량은 같은 위치·잔량에서 출발하고, 같은 시각의 충전소 대기를 관측합니다.</p>
+      <div class="queue-study-controls">
+        <label>여정<select id="queue-study-trip"></select></label>
+        <label>대기 변화 모형<select id="queue-study-model"><option value="persistent">누적 대기열</option><option value="independent">독립 추첨</option></select></label>
+      </div>
+      <p id="queue-study-summary" class="comparison-note" role="status">완주 기록을 불러오는 중입니다.</p>
+      <div class="batch-panel" tabindex="0" role="region" aria-label="시드별 도착까지의 결과">
+        <table class="batch-table queue-study-table">
+          <thead><tr><th>시드</th><th>처음 계획 유지</th><th>주행 중 재탐색</th><th>도착시간 차이</th><th>충전비 차이</th><th>충전소 변경</th></tr></thead>
+          <tbody id="queue-study-rows"></tbody>
+        </table>
+      </div>
+      <p class="comparison-note">한 번 충전하는 시간 우선 계획을 비교합니다. 충전소에 도착하면 그 시각에 남은 대기를 적용합니다. 충전비는 한전 회원 요금 추정치입니다.</p>
+    </section>
+    <section class="comparison seed-comparison" id="seed-comparison" aria-labelledby="seed-comparison-title" hidden>
+      <div class="comparison-heading">
+        <h2 id="seed-comparison-title" tabindex="-1">시드별 알고리즘 비교</h2>
+        <div class="objective-switch" id="batch-objective-switch" role="group" aria-label="시드 요약과 그래프의 비교 기준" hidden>
+          <button type="button" data-objective="time" aria-pressed="true" aria-controls="batch-summary batch-chart">시간 우선</button>
+          <button type="button" data-objective="cost" aria-pressed="false" aria-controls="batch-summary batch-chart">충전비 우선</button>
+        </div>
+      </div>
+      <p id="batch-journey" class="comparison-note"></p>
+      <p id="batch-note" class="comparison-note" hidden></p>
+      <p id="batch-pricing" class="comparison-note" hidden></p>
+      <dl id="batch-summary" class="batch-summary" aria-label="시드 비교 요약"></dl>
+      <div id="batch-chart"></div>
+      <div class="panel batch-panel" tabindex="0" role="region" aria-label="시드별 경로 결과 표">
+        <table class="batch-table" aria-labelledby="seed-comparison-title" aria-describedby="batch-journey">
+          <thead><tr>
+            <th scope="col">시드</th>
+            <th scope="col"><span class="batch-column"><i class="key-route key-dijkstra" aria-hidden="true"></i>다익스트라</span></th>
+            <th scope="col"><span class="batch-column"><i class="key-route key-astar" aria-hidden="true"></i>표준 A*</span></th>
+            <th scope="col"><span class="batch-column"><i class="key-route key-greedy" aria-hidden="true"></i>Greedy Best-First</span></th>
+          </tr></thead>
+          <tbody id="batch-results"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+
+    <section id="search-demo-panel" aria-label="충전 경로 알고리즘 탐색 시연" hidden></section>
+
+    <footer class="page-footer">
+      <span>도로망 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap 기여자</a> · 충전기 <a href="https://www.data.go.kr/data/15102458/fileData.do" target="_blank" rel="noreferrer">한국전력공사</a></span>
+      <span id="route-footer">후보 충전소 기준 · 최대 1회 충전 · 대기시간 시뮬레이션</span>
+      <span id="search-demo-footer" hidden>가상 도로망 · 충전 대기와 도로 통제 시뮬레이션</span>
+    </footer>
+  </main>
+</body>
+</html>

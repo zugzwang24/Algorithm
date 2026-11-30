@@ -1,0 +1,32 @@
+{
+  "origin": "daejeon",
+  "destination": "busan",
+  "originName": "대전시청",
+  "destinationName": "부산시청",
+  "initialSocPercent": 13,
+  "source": {
+    "osmExtract": "south-korea-261128.osm.pbf",
+    "originCoordinates": [36.35044, 127.38455],
+    "destinationCoordinates": [35.17982, 129.075087],
+    "roadLegMethod": "기존 OSM 방향 그래프의 실행 가능 경로 탐색으로 구간별 거리와 주행시간 산출",
+    "maxRoadExpansionsPerLeg": 460000,
+    "stationAccess": "두 방향에서 진입·출차와 주차장 회차가 허용된 한전 충전소 네 곳",
+    "routeCoverage": "출발 근처 충전소 두 곳과 대구 권역 충전소 두 곳을 조합한 실험 그래프"
+  },
+  "stations": {
+    "446": {"name": "대전광역시청 부설주차장", "powerKw": 50.0, "stationId": "446"},
+    "5791": {"name": "남선공원 공영주차장", "powerKw": 200.0, "stationId": "5791"},
+    "238": {"name": "두류공원 테니스장", "powerKw": 50.0, "stationId": "238"},
+    "241": {"name": "화원명곡공원", "powerKw": 50.0, "stationId": "241"}
+  },
+  "legs": [
+    {"from": "daejeon", "to": "446", "distanceKm": 0.15376371103422737, "driveSeconds": 36.903290648214565},
+    {"from": "daejeon", "to": "5791", "distanceKm": 1.779962605135606, "driveSeconds": 150.60606816147876},
+    {"from": "446", "to": "238", "distanceKm": 147.44766043265395, "driveSeconds": 5758.914071729935},
+    {"from": "446", "to": "241", "distanceKm": 153.10609085183577, "driveSeconds": 5905.352451127359},
+    {"from": "5791", "to": "238", "distanceKm": 146.60958336520216, "driveSeconds": 5714.290798612152},
+    {"from": "5791", "to": "241", "distanceKm": 152.26801378438398, "driveSeconds": 5860.729178009576},
+    {"from": "238", "to": "busan", "distanceKm": 109.6940077167475, "driveSeconds": 5052.153741152646},
+    {"from": "241", "to": "busan", "distanceKm": 136.07280576192608, "driveSeconds": 5446.216360219665}
+  ]
+}

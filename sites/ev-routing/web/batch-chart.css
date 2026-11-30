@@ -1,0 +1,167 @@
+.seed-chart {
+  margin: 0 0 14px;
+  padding: 15px clamp(12px, 2vw, 22px) 10px;
+  min-width: 0;
+}
+
+.seed-chart__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 14px;
+  margin-bottom: 14px;
+}
+
+.seed-chart__title {
+  color: var(--ink);
+  font-size: .98rem;
+  font-weight: 800;
+}
+
+.seed-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seed-chart__legend-entry {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: .83rem;
+  font-weight: 700;
+}
+
+.seed-chart__swatch {
+  width: 13px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.seed-chart__color--dijkstra { background: var(--blue); }
+.seed-chart__color--astar { background: var(--astar); }
+.seed-chart__color--greedy { background: repeating-linear-gradient(135deg, var(--rust) 0 4px, #c46b56 4px 6px); }
+
+.seed-chart__plot {
+  --seed-chart-height: 9rem;
+  --seed-chart-label-height: 1.65rem;
+  display: grid;
+  grid-template-columns: var(--seed-chart-tick-width, 3.55rem) minmax(0, 1fr);
+  grid-template-rows: var(--seed-chart-height) var(--seed-chart-label-height);
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.seed-chart[data-objective=cost] { --seed-chart-tick-width: 4rem; }
+
+.seed-chart__ticks, .seed-chart__guide { position: relative; grid-row: 1; }
+.seed-chart__ticks { grid-column: 1; }
+.seed-chart__guide { grid-column: 2; }
+
+.seed-chart__tick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.seed-chart__line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid #e5edef;
+}
+
+.seed-chart__line:last-child { border-color: #adbdc3; }
+
+.seed-chart__groups {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--seed-chart-count), minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.seed-chart__group {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--seed-chart-height) var(--seed-chart-label-height);
+  min-width: 0;
+  border-radius: 4px;
+}
+
+.seed-chart__group:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.seed-chart__bars {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(1px, .32vw, 5px);
+  padding-inline: 3px;
+  min-width: 0;
+}
+
+.seed-chart__bar {
+  width: 27%;
+  max-width: 30px;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+}
+
+.seed-chart__bar--missing {
+  padding-bottom: 1px;
+  color: var(--muted);
+  background: none;
+  text-align: center;
+  font-weight: 700;
+}
+
+.seed-chart__seed {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.seed-chart__tooltip {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  min-width: max-content;
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 5px 16px #16243734;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.seed-chart__tooltip-row { display: flex; justify-content: space-between; gap: 8px; }
+.seed-chart__group:hover .seed-chart__tooltip, .seed-chart__group:focus-visible .seed-chart__tooltip { display: block; }
+.seed-chart__group:nth-child(-n+2) .seed-chart__tooltip { left: 0; transform: none; }
+.seed-chart__group:nth-last-child(-n+2) .seed-chart__tooltip { left: auto; right: 0; transform: none; }
+.seed-chart__missing-note { margin-top: 2px; color: var(--muted); font-size: .84rem; }
+
+@media (max-width: 510px) {
+  .seed-chart__plot { --seed-chart-height: 8rem; grid-template-columns: var(--seed-chart-tick-width, 2.65rem) minmax(0, 1fr); column-gap: 5px; }
+  .seed-chart__bars { padding-inline: 1px; }
+  .seed-chart__group:nth-child(-n+3) .seed-chart__tooltip { left: 0; transform: none; }
+  .seed-chart__group:nth-last-child(-n+3) .seed-chart__tooltip { left: auto; right: 0; transform: none; }
+}

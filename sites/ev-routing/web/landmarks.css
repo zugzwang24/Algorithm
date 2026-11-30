@@ -1,0 +1,21 @@
+.study {padding-bottom: 48px}
+.study h1 {margin-bottom: 4px}
+.study > p {color: var(--muted)}
+.study h2 {margin: 24px 0 12px}
+.study form {display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; align-items: end; padding: 22px; margin-top: 20px}
+.study form label {display: grid; gap: 6px; font-weight: 650; font-size: .9rem; color: var(--ink)}
+.study .journey-field {grid-column: span 2}
+.study input,.study select {background: #f7faf8; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 9px; width: 100%; min-height: 41px; font: inherit}
+.study .primary-button {min-height: 41px}
+.study .table-scroll {overflow-x: auto}
+.study table {width: 100%; border-collapse: collapse; white-space: nowrap; font-variant-numeric: tabular-nums}
+.study th,.study td {text-align: left; padding: 12px; border-bottom: 1px solid var(--line)}
+.study th {color: var(--muted)}
+.study tbody tr:last-child td {border-bottom: none}
+.study .plans {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px}
+.study .plans article {padding: 17px 20px}
+.study .plans h3 {margin: 0 0 9px}
+.study .plans ol {padding-left: 1.65rem; margin-bottom: 0}
+.study .plans li {margin: 6px 0}
+.study .plans li small {display: block; color: var(--muted)}
+@media(max-width: 760px) {.study form {grid-template-columns: repeat(2,minmax(0,1fr))}.study .plans {grid-template-columns: minmax(0,1fr)}}

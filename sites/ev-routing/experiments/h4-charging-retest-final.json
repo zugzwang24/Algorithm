@@ -1,0 +1,1490 @@
+{
+  "settings": {
+    "batteryKwh": 60,
+    "socLevels": [
+      8,
+      13,
+      25,
+      45
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "zeroWaitSeed": null,
+    "maxChargingStops": 1,
+    "maxCandidates": 12,
+    "energyKwhPerKm": 0.18,
+    "arrivalReservePercent": 5.0,
+    "maxVehicleChargeKw": 150,
+    "roadExpansionLimit": 400000,
+    "planExpansionLimit": 1600000
+  },
+  "trips": [
+    {
+      "id": "H4",
+      "category": "고속도로",
+      "origin": [
+        "김천구미역",
+        36.1130256,
+        128.1806889
+      ],
+      "destination": [
+        "경주역",
+        35.7982689,
+        129.1389632
+      ],
+      "corridor": "경부고속도로"
+    }
+  ],
+  "summary": {
+    "overall": {
+      "zeroWait": {
+        "tripSocCount": 4,
+        "noRouteCount": 0,
+        "noRouteWithSearchLimitCount": 0,
+        "directCount": 1,
+        "chargeCount": 3,
+        "chargeWithMultipleStationsCount": 3,
+        "chargingScenarioCount": 3,
+        "nearestOptimalCount": 0,
+        "meanGapSeconds": 615.28,
+        "medianGapSeconds": 615.28,
+        "meanPositiveGapSeconds": 615.28,
+        "maxGapSeconds": 615.28
+      },
+      "seededWait": {
+        "tripSocCount": 4,
+        "noRouteCount": 0,
+        "noRouteWithSearchLimitCount": 0,
+        "directCount": 1,
+        "chargeCount": 3,
+        "chargeWithMultipleStationsCount": 3,
+        "chargingScenarioCount": 30,
+        "nearestOptimalCount": 0,
+        "meanGapSeconds": 1002.6,
+        "medianGapSeconds": 840.94,
+        "meanPositiveGapSeconds": 1002.6,
+        "maxGapSeconds": 2415.28
+      }
+    },
+    "byCategory": {
+      "고속도로": {
+        "zeroWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 3,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 615.28,
+          "medianGapSeconds": 615.28,
+          "meanPositiveGapSeconds": 615.28,
+          "maxGapSeconds": 615.28
+        },
+        "seededWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 30,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 1002.6,
+          "medianGapSeconds": 840.94,
+          "meanPositiveGapSeconds": 1002.6,
+          "maxGapSeconds": 2415.28
+        }
+      }
+    },
+    "bySoc": {
+      "8": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 1,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 615.28,
+          "medianGapSeconds": 615.28,
+          "meanPositiveGapSeconds": 615.28,
+          "maxGapSeconds": 615.28
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 10,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 982.41,
+          "medianGapSeconds": 840.94,
+          "meanPositiveGapSeconds": 982.41,
+          "maxGapSeconds": 2415.28
+        }
+      },
+      "13": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 1,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 615.28,
+          "medianGapSeconds": 615.28,
+          "meanPositiveGapSeconds": 615.28,
+          "maxGapSeconds": 615.28
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 10,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 993.21,
+          "medianGapSeconds": 840.94,
+          "meanPositiveGapSeconds": 993.21,
+          "maxGapSeconds": 2415.28
+        }
+      },
+      "25": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 1,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 615.28,
+          "medianGapSeconds": 615.28,
+          "meanPositiveGapSeconds": 615.28,
+          "maxGapSeconds": 615.28
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 10,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 1032.18,
+          "medianGapSeconds": 840.94,
+          "meanPositiveGapSeconds": 1032.18,
+          "maxGapSeconds": 2415.28
+        }
+      },
+      "45": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 8,
+      "outcome": "charge",
+      "candidateCount": 5,
+      "feasibleStationCount": 4,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 7267.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 19.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 701.42,
+            "totalSeconds": 6651.96
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 1800
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 9067.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 19.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 701.42,
+            "totalSeconds": 6651.96
+          },
+          "gapSeconds": 2415.28
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 8947.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 21.45,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 772.07,
+            "totalSeconds": 7220.63
+          },
+          "gapSeconds": 1726.61
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 7267.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.877,
+            "totalKm": 129.369,
+            "driveSeconds": 6493.01,
+            "chargeSeconds": 773.51,
+            "totalSeconds": 7266.52
+          },
+          "gapSeconds": 0.72
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 1440
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 8707.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 19.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 701.42,
+            "totalSeconds": 6651.96
+          },
+          "gapSeconds": 2055.28
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 7267.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 19.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 701.42,
+            "totalSeconds": 6651.96
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 7267.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.877,
+            "totalKm": 129.369,
+            "driveSeconds": 6493.01,
+            "chargeSeconds": 773.51,
+            "totalSeconds": 7266.52
+          },
+          "gapSeconds": 0.72
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 7267.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 21.45,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 772.07,
+            "totalSeconds": 7220.63
+          },
+          "gapSeconds": 46.61
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 1560
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 8827.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3124",
+              "name": "구미대학교",
+              "energyKwh": 21.31,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 14.003,
+            "totalKm": 128.371,
+            "driveSeconds": 6011.44,
+            "chargeSeconds": 1534.09,
+            "totalSeconds": 7545.53
+          },
+          "gapSeconds": 1281.71
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 7267.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 19.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 701.42,
+            "totalSeconds": 6651.96
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 21.49,
+              "waitSeconds": 1320
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 773.71,
+            "totalSeconds": 8587.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 21.45,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 772.07,
+            "totalSeconds": 7520.63
+          },
+          "gapSeconds": 1066.61
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 13,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 7,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 7159.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 16.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 593.42,
+            "totalSeconds": 6543.96
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 1800
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 8959.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 16.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 593.42,
+            "totalSeconds": 6543.96
+          },
+          "gapSeconds": 2415.28
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 8839.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 18.45,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 664.07,
+            "totalSeconds": 7112.63
+          },
+          "gapSeconds": 1726.61
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 7159.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.877,
+            "totalKm": 129.369,
+            "driveSeconds": 6493.01,
+            "chargeSeconds": 665.51,
+            "totalSeconds": 7158.52
+          },
+          "gapSeconds": 0.72
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 1440
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 8599.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 16.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 593.42,
+            "totalSeconds": 6543.96
+          },
+          "gapSeconds": 2055.28
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 7159.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 16.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 593.42,
+            "totalSeconds": 6543.96
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 7159.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.877,
+            "totalKm": 129.369,
+            "driveSeconds": 6493.01,
+            "chargeSeconds": 665.51,
+            "totalSeconds": 7158.52
+          },
+          "gapSeconds": 0.72
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 7159.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 18.45,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 664.07,
+            "totalSeconds": 7112.63
+          },
+          "gapSeconds": 46.61
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 1560
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 8719.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3124",
+              "name": "구미대학교",
+              "energyKwh": 18.31,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 14.003,
+            "totalKm": 128.371,
+            "driveSeconds": 6011.44,
+            "chargeSeconds": 1318.09,
+            "totalSeconds": 7329.53
+          },
+          "gapSeconds": 1389.71
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 7159.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 16.48,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 593.42,
+            "totalSeconds": 6543.96
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 18.49,
+              "waitSeconds": 1320
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 665.71,
+            "totalSeconds": 8479.24
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 18.45,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 664.07,
+            "totalSeconds": 7412.63
+          },
+          "gapSeconds": 1066.61
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 25,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 6,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 6900.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 9.28,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 334.22,
+            "totalSeconds": 6284.76
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 1800
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 8700.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 9.28,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 334.22,
+            "totalSeconds": 6284.76
+          },
+          "gapSeconds": 2415.28
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 8580.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3124",
+              "name": "구미대학교",
+              "energyKwh": 11.11,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 14.003,
+            "totalKm": 128.371,
+            "driveSeconds": 6011.44,
+            "chargeSeconds": 799.69,
+            "totalSeconds": 6811.13
+          },
+          "gapSeconds": 1768.91
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 6900.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3124",
+              "name": "구미대학교",
+              "energyKwh": 11.11,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 14.003,
+            "totalKm": 128.371,
+            "driveSeconds": 6011.44,
+            "chargeSeconds": 799.69,
+            "totalSeconds": 6811.13
+          },
+          "gapSeconds": 88.91
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 1440
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 8340.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 9.28,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 334.22,
+            "totalSeconds": 6284.76
+          },
+          "gapSeconds": 2055.28
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 6900.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 9.28,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 334.22,
+            "totalSeconds": 6284.76
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 6900.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.877,
+            "totalKm": 129.369,
+            "driveSeconds": 6493.01,
+            "chargeSeconds": 406.31,
+            "totalSeconds": 6899.32
+          },
+          "gapSeconds": 0.72
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 6900.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 11.25,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 404.87,
+            "totalSeconds": 6853.43
+          },
+          "gapSeconds": 46.61
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 1560
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 8460.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3124",
+              "name": "구미대학교",
+              "energyKwh": 11.11,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 14.003,
+            "totalKm": 128.371,
+            "driveSeconds": 6011.44,
+            "chargeSeconds": 799.69,
+            "totalSeconds": 6811.13
+          },
+          "gapSeconds": 1648.91
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 6900.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4362",
+              "name": "북삼읍 사무소",
+              "energyKwh": 9.28,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 17.783,
+            "totalKm": 118.245,
+            "driveSeconds": 5950.53,
+            "chargeSeconds": 334.22,
+            "totalSeconds": 6284.76
+          },
+          "gapSeconds": 615.28
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "5785",
+              "name": "양금동 행정복지센터",
+              "energyKwh": 11.29,
+              "waitSeconds": 1320
+            },
+            "firstLegKm": 7.636,
+            "totalKm": 129.4,
+            "driveSeconds": 6493.53,
+            "chargeSeconds": 406.51,
+            "totalSeconds": 8220.04
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5146",
+              "name": "구미경찰서",
+              "energyKwh": 11.25,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 21.999,
+            "totalKm": 129.146,
+            "driveSeconds": 6448.56,
+            "chargeSeconds": 404.87,
+            "totalSeconds": 7153.43
+          },
+          "gapSeconds": 1066.61
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 45,
+      "outcome": "direct",
+      "candidateCount": 0,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    }
+  ]
+}

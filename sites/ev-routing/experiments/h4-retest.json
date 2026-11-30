@@ -1,0 +1,374 @@
+{
+  "settings": {
+    "batteryKwh": 60,
+    "socLevels": [
+      45
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "zeroWaitSeed": null,
+    "maxChargingStops": 1,
+    "maxCandidates": 12,
+    "energyKwhPerKm": 0.18,
+    "arrivalReservePercent": 5.0,
+    "maxVehicleChargeKw": 150,
+    "roadExpansionLimit": 400000,
+    "planExpansionLimit": 1600000
+  },
+  "trips": [
+    {
+      "id": "H4",
+      "category": "고속도로",
+      "origin": [
+        "김천구미역",
+        36.1130256,
+        128.1806889
+      ],
+      "destination": [
+        "경주역",
+        35.7982689,
+        129.1389632
+      ],
+      "corridor": "경부고속도로"
+    }
+  ],
+  "summary": {
+    "overall": {
+      "zeroWait": {
+        "tripSocCount": 1,
+        "noRouteCount": 0,
+        "noRouteWithSearchLimitCount": 0,
+        "directCount": 1,
+        "chargeCount": 0,
+        "chargeWithMultipleStationsCount": 0,
+        "chargingScenarioCount": 0,
+        "nearestOptimalCount": 0,
+        "meanGapSeconds": null,
+        "medianGapSeconds": null,
+        "meanPositiveGapSeconds": null,
+        "maxGapSeconds": null
+      },
+      "seededWait": {
+        "tripSocCount": 1,
+        "noRouteCount": 0,
+        "noRouteWithSearchLimitCount": 0,
+        "directCount": 1,
+        "chargeCount": 0,
+        "chargeWithMultipleStationsCount": 0,
+        "chargingScenarioCount": 0,
+        "nearestOptimalCount": 0,
+        "meanGapSeconds": null,
+        "medianGapSeconds": null,
+        "meanPositiveGapSeconds": null,
+        "maxGapSeconds": null
+      }
+    },
+    "byCategory": {
+      "고속도로": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        }
+      }
+    },
+    "bySoc": {
+      "45": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 1,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 45,
+      "outcome": "direct",
+      "candidateCount": 0,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 116.751,
+            "totalKm": 116.751,
+            "driveSeconds": 5430.79,
+            "chargeSeconds": 0,
+            "totalSeconds": 5430.79
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    }
+  ]
+}

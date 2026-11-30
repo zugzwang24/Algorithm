@@ -1,0 +1,85 @@
+.tradeoff-controls { padding: 17px 21px 19px; }
+.tradeoff-controls .tradeoff-source { margin: 6px 0 13px; }
+.tradeoff-selects { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tradeoff-selects select { text-overflow: ellipsis; }
+.tradeoff-retry { margin-top: 9px; }
+.tradeoff-source-link { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
+
+.tradeoff-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+[data-policy=fastest] { --tradeoff-color: var(--green); }
+[data-policy=cheapest] { --tradeoff-color: var(--blue); }
+[data-policy=withinAllowance] { --tradeoff-color: var(--astar); }
+.tradeoff-card { border-top: 3px solid var(--tradeoff-color); }
+.tradeoff-swatch { color: var(--tradeoff-color); }
+.tradeoff-totals { display: flex; flex-wrap: wrap; gap: 6px 17px; margin: 14px 0 0; }
+.tradeoff-totals div { min-width: 0; }
+.tradeoff-totals dt { color: var(--muted); font-size: .79rem; font-weight: 700; }
+.tradeoff-totals dd {
+  margin: 3px 0 0;
+  color: var(--tradeoff-color);
+  font-size: clamp(1.05rem, 1.65vw, 1.55rem);
+  font-weight: 850;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.tradeoff-delta { min-height: 2rem; margin: 10px 0 12px; padding: 6px 8px; border-radius: 7px; background: var(--soft); color: var(--ink); font-size: .79rem; line-height: 1.45; font-weight: 700; }
+.tradeoff-baseline { color: var(--muted); }
+.tradeoff-times { margin: 0; }
+.tradeoff-journey-detail { margin-top: 8px; }
+.tradeoff-stops-title { margin: 14px 0 0; padding-top: 11px; border-top: 1px solid var(--line); font-size: .86rem; }
+.tradeoff-stops { margin: 6px 0 0; padding-left: 20px; }
+.tradeoff-stop { padding: 7px 0; font-size: .81rem; line-height: 1.5; overflow-wrap: anywhere; }
+.tradeoff-stop + .tradeoff-stop { border-top: 1px solid var(--line); }
+.tradeoff-stop::marker { color: var(--tradeoff-color); font-weight: 800; }
+.tradeoff-stop strong { color: var(--ink); font-size: .88rem; }
+.tradeoff-stop p { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.tradeoff-map-panel { margin-top: 18px; overflow: hidden; }
+.tradeoff-map-heading { padding: 13px 20px; }
+.tradeoff-map-heading .field-hint { margin-bottom: 0; }
+.tradeoff-map-heading label { width: min(36%, 165px); flex: none; }
+.tradeoff-map-heading select { min-height: 38px; }
+.tradeoff-map {
+  height: clamp(280px, 40vw, 430px);
+  background-color: #e2ecec;
+  background-image: linear-gradient(0deg, transparent 31px, #bfd3d354 31px 32px), linear-gradient(90deg, transparent 31px, #bfd3d354 31px 32px);
+  background-size: 32px 32px;
+  isolation: isolate;
+}
+.tradeoff-legend .tradeoff-swatch { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px); }
+.tradeoff-map-panel .map-footer .field-hint { margin: 0; }
+
+.tradeoff-seed-table th:first-child { width: 112px; }
+.tradeoff-seed-table tbody tr[data-selected=true] { background: #eaf6f1; }
+.tradeoff-seed-table td { font-size: .85rem; }
+.tradeoff-seed-button { padding: 5px 7px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--green); font-weight: 800; white-space: nowrap; }
+.tradeoff-seed-button:hover { background: #e0f5ec; }
+.tradeoff-seed-button[aria-pressed=true] { border-color: #9accbd; background: #f8fffb; }
+.tradeoff-seed-time, .tradeoff-seed-cost { display: block; font-variant-numeric: tabular-nums; }
+.tradeoff-seed-time { color: var(--tradeoff-color); }
+.tradeoff-seed-cost { margin-top: 4px; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .tradeoff-cards { gap: 10px; }
+  .tradeoff-card { padding-inline: 13px; }
+  .tradeoff-totals { gap: 6px 12px; }
+}
+
+@media (max-width: 760px) {
+  .tradeoff-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tradeoff-selects > :first-child { grid-column: 1 / -1; }
+  .tradeoff-cards { grid-template-columns: minmax(0, 1fr); }
+  .tradeoff-totals dd { font-size: 1.35rem; }
+}
+
+@media (max-width: 510px) {
+  .tradeoff-controls, .tradeoff-map-heading { padding-inline: 14px; }
+  .tradeoff-map-heading { align-items: flex-start; }
+  .tradeoff-map-heading select { text-overflow: ellipsis; }
+  .tradeoff-seed-table { min-width: 0; }
+  .tradeoff-seed-table th:first-child { width: 55px; }
+  .tradeoff-seed-table th, .tradeoff-seed-table td { padding: 8px 5px; }
+  .tradeoff-seed-table thead th, .tradeoff-seed-table td, .tradeoff-seed-button { font-size: .72rem; }
+  .tradeoff-seed-table thead th { word-break: keep-all; }
+  .tradeoff-seed-button { padding: 5px 2px; }
+}

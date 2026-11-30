@@ -1,0 +1,3048 @@
+{
+  "networks": [
+    {
+      "id": "legacy-U1",
+      "stations": {
+        "4793": {
+          "name": "전국은행연합회",
+          "powerKw": 100.0,
+          "stationId": "4793"
+        },
+        "283": {
+          "name": "국립현대미술관 서울관",
+          "powerKw": 50.0,
+          "stationId": "283"
+        },
+        "4042": {
+          "name": "서울남부출입국 외국인사무소",
+          "powerKw": 50.0,
+          "stationId": "4042"
+        },
+        "3995": {
+          "name": "서부수도사업소",
+          "powerKw": 100.0,
+          "stationId": "3995"
+        },
+        "217": {
+          "name": "고척근린공원 지하주차장",
+          "powerKw": 50.0,
+          "stationId": "217"
+        }
+      },
+      "legs": [
+        {
+          "from": "U1-origin",
+          "to": "U1-destination",
+          "distanceKm": 18.762126488224443,
+          "driveSeconds": 1187.7647730385756
+        },
+        {
+          "from": "U1-origin",
+          "to": "4793",
+          "distanceKm": 1.524866555662149,
+          "driveSeconds": 112.65464670230007
+        },
+        {
+          "from": "4793",
+          "to": "U1-destination",
+          "distanceKm": 19.201800769680812,
+          "driveSeconds": 1249.2928493834113
+        },
+        {
+          "from": "4793",
+          "to": "283",
+          "distanceKm": 2.4659595534525733,
+          "driveSeconds": 175.7355134887333
+        },
+        {
+          "from": "4793",
+          "to": "4042",
+          "distanceKm": 17.70212794812919,
+          "driveSeconds": 1100.342444733643
+        },
+        {
+          "from": "4793",
+          "to": "3995",
+          "distanceKm": 5.259481039730466,
+          "driveSeconds": 384.23427898077506
+        },
+        {
+          "from": "4793",
+          "to": "217",
+          "distanceKm": 15.915994779943626,
+          "driveSeconds": 1052.9173026830165
+        },
+        {
+          "from": "U1-origin",
+          "to": "283",
+          "distanceKm": 1.539198653350264,
+          "driveSeconds": 114.50945103137367
+        },
+        {
+          "from": "283",
+          "to": "U1-destination",
+          "distanceKm": 18.882837067768335,
+          "driveSeconds": 1257.7435365563044
+        },
+        {
+          "from": "283",
+          "to": "4793",
+          "distanceKm": 2.5714040916278167,
+          "driveSeconds": 202.11123463937648
+        },
+        {
+          "from": "283",
+          "to": "4042",
+          "distanceKm": 17.38316424621671,
+          "driveSeconds": 1108.7931319065362
+        },
+        {
+          "from": "283",
+          "to": "3995",
+          "distanceKm": 4.345457565642301,
+          "driveSeconds": 363.5312347050296
+        },
+        {
+          "from": "283",
+          "to": "217",
+          "distanceKm": 16.435095676468816,
+          "driveSeconds": 1090.7678688058302
+        },
+        {
+          "from": "U1-origin",
+          "to": "4042",
+          "distanceKm": 17.26245366667282,
+          "driveSeconds": 1038.8143683888075
+        },
+        {
+          "from": "4042",
+          "to": "U1-destination",
+          "distanceKm": 1.8081521871181472,
+          "driveSeconds": 211.21516057540944
+        },
+        {
+          "from": "4042",
+          "to": "4793",
+          "distanceKm": 18.535231918939004,
+          "driveSeconds": 1140.6755060344226
+        },
+        {
+          "from": "4042",
+          "to": "283",
+          "distanceKm": 17.351685722559992,
+          "driveSeconds": 1099.8132500136653
+        },
+        {
+          "from": "4042",
+          "to": "3995",
+          "distanceKm": 15.783465416133872,
+          "driveSeconds": 966.9926917438705
+        },
+        {
+          "from": "4042",
+          "to": "217",
+          "distanceKm": 8.340443469520679,
+          "driveSeconds": 552.1703912172107
+        },
+        {
+          "from": "U1-origin",
+          "to": "3995",
+          "distanceKm": 4.216538215755946,
+          "driveSeconds": 299.62104117968096
+        },
+        {
+          "from": "3995",
+          "to": "U1-destination",
+          "distanceKm": 16.887312676518462,
+          "driveSeconds": 1094.0264808810173
+        },
+        {
+          "from": "3995",
+          "to": "4793",
+          "distanceKm": 5.175617482935053,
+          "driveSeconds": 391.18380690658023
+        },
+        {
+          "from": "3995",
+          "to": "283",
+          "distanceKm": 3.9536698067117704,
+          "driveSeconds": 349.2810049743017
+        },
+        {
+          "from": "3995",
+          "to": "4042",
+          "distanceKm": 15.38763985496684,
+          "driveSeconds": 945.076076231249
+        },
+        {
+          "from": "3995",
+          "to": "217",
+          "distanceKm": 16.411769711618533,
+          "driveSeconds": 1018.5572296064904
+        },
+        {
+          "from": "U1-origin",
+          "to": "217",
+          "distanceKm": 15.333990108319865,
+          "driveSeconds": 995.5833705304956
+        },
+        {
+          "from": "217",
+          "to": "U1-destination",
+          "distanceKm": 8.807937858001583,
+          "driveSeconds": 625.9365435296093
+        },
+        {
+          "from": "217",
+          "to": "4793",
+          "distanceKm": 15.941954406184427,
+          "driveSeconds": 1059.8704500963802
+        },
+        {
+          "from": "217",
+          "to": "283",
+          "distanceKm": 16.013355760529784,
+          "driveSeconds": 1049.9392724099494
+        },
+        {
+          "from": "217",
+          "to": "4042",
+          "distanceKm": 8.184146524342342,
+          "driveSeconds": 549.0807948202206
+        },
+        {
+          "from": "217",
+          "to": "3995",
+          "distanceKm": 16.524434188638054,
+          "driveSeconds": 1022.4288825636576
+        }
+      ],
+      "trips": [
+        {
+          "id": "U1",
+          "origin": "U1-origin",
+          "destination": "U1-destination",
+          "originName": "서울시청",
+          "destinationName": "김포공항역",
+          "category": "도심",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 35,
+          "cappedQueries": 2,
+          "routedPairs": 31,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          37.566296054828435,
+          126.97722949572908
+        ],
+        "destinationCoordinates": [
+          37.56241740881402,
+          126.80197409579209
+        ]
+      }
+    },
+    {
+      "id": "legacy-U2",
+      "stations": {
+        "4817": {
+          "name": "부산과학체험관",
+          "powerKw": 100.0,
+          "stationId": "4817"
+        },
+        "4888": {
+          "name": "만남의광장",
+          "powerKw": 100.0,
+          "stationId": "4888"
+        },
+        "2206": {
+          "name": "태종대공원입구 주차장",
+          "powerKw": 50.0,
+          "stationId": "2206"
+        },
+        "5261": {
+          "name": "북부산지사(공용)",
+          "powerKw": 50.0,
+          "stationId": "5261"
+        }
+      },
+      "legs": [
+        {
+          "from": "U2-origin",
+          "to": "U2-destination",
+          "distanceKm": 21.2407592199527,
+          "driveSeconds": 1406.720416562249
+        },
+        {
+          "from": "U2-origin",
+          "to": "4817",
+          "distanceKm": 8.068863103935993,
+          "driveSeconds": 530.5131403332445
+        },
+        {
+          "from": "4817",
+          "to": "U2-destination",
+          "distanceKm": 14.002933420704952,
+          "driveSeconds": 1008.9248468520601
+        },
+        {
+          "from": "4817",
+          "to": "4888",
+          "distanceKm": 16.172256360645985,
+          "driveSeconds": 1059.5020985152564
+        },
+        {
+          "from": "4817",
+          "to": "2206",
+          "distanceKm": 10.632286169120649,
+          "driveSeconds": 821.3239307356397
+        },
+        {
+          "from": "4817",
+          "to": "5261",
+          "distanceKm": 11.602754838574548,
+          "driveSeconds": 847.7916050114645
+        },
+        {
+          "from": "U2-origin",
+          "to": "4888",
+          "distanceKm": 8.495819704137617,
+          "driveSeconds": 577.1352749747269
+        },
+        {
+          "from": "4888",
+          "to": "U2-destination",
+          "distanceKm": 33.14484039093658,
+          "driveSeconds": 1855.2608013478946
+        },
+        {
+          "from": "4888",
+          "to": "4817",
+          "distanceKm": 20.128420390903365,
+          "driveSeconds": 1061.285316882157
+        },
+        {
+          "from": "4888",
+          "to": "2206",
+          "distanceKm": 28.60274860706079,
+          "driveSeconds": 1639.9427668844776
+        },
+        {
+          "from": "4888",
+          "to": "5261",
+          "distanceKm": 17.690662097343928,
+          "driveSeconds": 1142.504811506436
+        },
+        {
+          "from": "U2-origin",
+          "to": "2206",
+          "distanceKm": 17.87011196836839,
+          "driveSeconds": 1219.119500445827
+        },
+        {
+          "from": "2206",
+          "to": "U2-destination",
+          "distanceKm": 19.88758411748221,
+          "driveSeconds": 1199.0811005947494
+        },
+        {
+          "from": "2206",
+          "to": "4817",
+          "distanceKm": 10.321912216334486,
+          "driveSeconds": 778.9125252701292
+        },
+        {
+          "from": "2206",
+          "to": "4888",
+          "distanceKm": 29.356437037197153,
+          "driveSeconds": 1684.9450660242812
+        },
+        {
+          "from": "2206",
+          "to": "5261",
+          "distanceKm": 19.095159392870638,
+          "driveSeconds": 1422.0376554857226
+        },
+        {
+          "from": "U2-origin",
+          "to": "5261",
+          "distanceKm": 11.028933051380914,
+          "driveSeconds": 739.1801574685568
+        },
+        {
+          "from": "U2-origin",
+          "to": "5261",
+          "distanceKm": 10.767265911636988,
+          "driveSeconds": 837.7022108556592
+        },
+        {
+          "from": "5261",
+          "to": "U2-destination",
+          "distanceKm": 15.841594421211195,
+          "driveSeconds": 1082.4170693007877
+        },
+        {
+          "from": "5261",
+          "to": "4817",
+          "distanceKm": 10.879337751071587,
+          "driveSeconds": 735.9395896713316
+        },
+        {
+          "from": "5261",
+          "to": "4888",
+          "distanceKm": 19.02528445603611,
+          "driveSeconds": 1066.3967768928262
+        },
+        {
+          "from": "5261",
+          "to": "2206",
+          "distanceKm": 18.96488662787315,
+          "driveSeconds": 1420.792037936705
+        }
+      ],
+      "trips": [
+        {
+          "id": "U2",
+          "origin": "U2-origin",
+          "destination": "U2-destination",
+          "originName": "부산시청",
+          "destinationName": "다대포해수욕장역",
+          "category": "도심",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 21,
+          "aerialSkipped": 0,
+          "queries": 25,
+          "cappedQueries": 2,
+          "routedPairs": 21,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 1
+        },
+        "originCoordinates": [
+          35.1801871,
+          129.0744741
+        ],
+        "destinationCoordinates": [
+          35.04816281286094,
+          128.9660049963963
+        ]
+      }
+    },
+    {
+      "id": "legacy-U3",
+      "stations": {
+        "61": {
+          "name": "대구직할(공용)",
+          "powerKw": 50.0,
+          "stationId": "61"
+        },
+        "5644": {
+          "name": "동대구지사(공용)",
+          "powerKw": 50.0,
+          "stationId": "5644"
+        },
+        "241": {
+          "name": "화원명곡공원",
+          "powerKw": 50.0,
+          "stationId": "241"
+        },
+        "238": {
+          "name": "두류공원 테니스장",
+          "powerKw": 50.0,
+          "stationId": "238"
+        },
+        "4412": {
+          "name": "산업용재관",
+          "powerKw": 50.0,
+          "stationId": "4412"
+        }
+      },
+      "legs": [
+        {
+          "from": "U3-origin",
+          "to": "U3-destination",
+          "distanceKm": 14.216691201749182,
+          "driveSeconds": 911.2710342819522
+        },
+        {
+          "from": "U3-origin",
+          "to": "61",
+          "distanceKm": 3.3768196393949936,
+          "driveSeconds": 264.11869346156107
+        },
+        {
+          "from": "61",
+          "to": "U3-destination",
+          "distanceKm": 14.59756590285719,
+          "driveSeconds": 955.3970447641681
+        },
+        {
+          "from": "61",
+          "to": "5644",
+          "distanceKm": 7.618608329987784,
+          "driveSeconds": 520.0041698240809
+        },
+        {
+          "from": "61",
+          "to": "241",
+          "distanceKm": 14.389480863495747,
+          "driveSeconds": 1021.0940653314552
+        },
+        {
+          "from": "61",
+          "to": "238",
+          "distanceKm": 6.378451420456482,
+          "driveSeconds": 492.1889334061311
+        },
+        {
+          "from": "61",
+          "to": "4412",
+          "distanceKm": 4.08821470905078,
+          "driveSeconds": 355.0394642615166
+        },
+        {
+          "from": "U3-origin",
+          "to": "5644",
+          "distanceKm": 4.321829354710599,
+          "driveSeconds": 320.1124080042382
+        },
+        {
+          "from": "5644",
+          "to": "U3-destination",
+          "distanceKm": 18.978709169658654,
+          "driveSeconds": 1080.0657558620976
+        },
+        {
+          "from": "5644",
+          "to": "61",
+          "distanceKm": 7.160208747580943,
+          "driveSeconds": 512.406838153177
+        },
+        {
+          "from": "5644",
+          "to": "241",
+          "distanceKm": 18.7706241302972,
+          "driveSeconds": 1145.762776429384
+        },
+        {
+          "from": "5644",
+          "to": "238",
+          "distanceKm": 9.619843413690205,
+          "driveSeconds": 736.2420672818588
+        },
+        {
+          "from": "5644",
+          "to": "4412",
+          "distanceKm": 5.572928153437126,
+          "driveSeconds": 452.94950789102586
+        },
+        {
+          "from": "U3-origin",
+          "to": "241",
+          "distanceKm": 14.008606162387737,
+          "driveSeconds": 976.9680548492394
+        },
+        {
+          "from": "241",
+          "to": "U3-destination",
+          "distanceKm": 1.78934765619874,
+          "driveSeconds": 161.92180344329552
+        },
+        {
+          "from": "241",
+          "to": "61",
+          "distanceKm": 13.962674398188204,
+          "driveSeconds": 953.1642409991347
+        },
+        {
+          "from": "241",
+          "to": "5644",
+          "distanceKm": 18.79401717942296,
+          "driveSeconds": 1129.8797608627074
+        },
+        {
+          "from": "241",
+          "to": "238",
+          "distanceKm": 9.37627289266652,
+          "driveSeconds": 699.3297365846072
+        },
+        {
+          "from": "241",
+          "to": "4412",
+          "distanceKm": 20.163577803170096,
+          "driveSeconds": 1175.229714350425
+        },
+        {
+          "from": "U3-origin",
+          "to": "238",
+          "distanceKm": 5.691236531479621,
+          "driveSeconds": 454.1627246561077
+        },
+        {
+          "from": "238",
+          "to": "U3-destination",
+          "distanceKm": 10.019518209732187,
+          "driveSeconds": 685.9828415764368
+        },
+        {
+          "from": "238",
+          "to": "61",
+          "distanceKm": 6.072915560568305,
+          "driveSeconds": 458.51300733406606
+        },
+        {
+          "from": "238",
+          "to": "5644",
+          "distanceKm": 9.791110901681245,
+          "driveSeconds": 687.8792179032534
+        },
+        {
+          "from": "238",
+          "to": "241",
+          "distanceKm": 9.811433170370742,
+          "driveSeconds": 751.6798621437239
+        },
+        {
+          "from": "238",
+          "to": "4412",
+          "distanceKm": 9.949327512573795,
+          "driveSeconds": 716.6904695301268
+        },
+        {
+          "from": "U3-origin",
+          "to": "4412",
+          "distanceKm": 4.669864264328997,
+          "driveSeconds": 428.5464686034607
+        },
+        {
+          "from": "4412",
+          "to": "U3-destination",
+          "distanceKm": 20.426518500906617,
+          "driveSeconds": 1200.8905075966559
+        },
+        {
+          "from": "4412",
+          "to": "61",
+          "distanceKm": 4.101100175308546,
+          "driveSeconds": 358.5082986123224
+        },
+        {
+          "from": "4412",
+          "to": "5644",
+          "distanceKm": 5.687415559359848,
+          "driveSeconds": 441.8332073911684
+        },
+        {
+          "from": "4412",
+          "to": "241",
+          "distanceKm": 23.463481690276243,
+          "driveSeconds": 1267.898200454832
+        },
+        {
+          "from": "4412",
+          "to": "238",
+          "distanceKm": 9.96221297883156,
+          "driveSeconds": 720.1593038809331
+        }
+      ],
+      "trips": [
+        {
+          "id": "U3",
+          "origin": "U3-origin",
+          "destination": "U3-destination",
+          "originName": "대구시청",
+          "destinationName": "설화명곡역",
+          "category": "도심",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 34,
+          "cappedQueries": 0,
+          "routedPairs": 31,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          35.87117739152179,
+          128.60135510404785
+        ],
+        "destinationCoordinates": [
+          35.79869232940068,
+          128.4893308886565
+        ]
+      }
+    },
+    {
+      "id": "legacy-U4",
+      "stations": {
+        "5905": {
+          "name": "우산동 노상 공영주차장3",
+          "powerKw": 14.0,
+          "stationId": "5905"
+        },
+        "5907": {
+          "name": "우산동 노상 공영주차장5",
+          "powerKw": 14.0,
+          "stationId": "5907"
+        },
+        "352": {
+          "name": "궁동공영주차장",
+          "powerKw": 50.0,
+          "stationId": "352"
+        },
+        "319": {
+          "name": "광주전남전력관리처(공용)",
+          "powerKw": 50.0,
+          "stationId": "319"
+        },
+        "244": {
+          "name": "풍암호수공원 공영주차장",
+          "powerKw": 50.0,
+          "stationId": "244"
+        }
+      },
+      "legs": [
+        {
+          "from": "U4-origin",
+          "to": "U4-destination",
+          "distanceKm": 13.043860923289591,
+          "driveSeconds": 877.8913407817867
+        },
+        {
+          "from": "U4-origin",
+          "to": "5905",
+          "distanceKm": 3.883497649018276,
+          "driveSeconds": 330.99049735266857
+        },
+        {
+          "from": "5905",
+          "to": "U4-destination",
+          "distanceKm": 11.86560005884039,
+          "driveSeconds": 748.274744178529
+        },
+        {
+          "from": "5905",
+          "to": "5907",
+          "distanceKm": 0.8182093902393773,
+          "driveSeconds": 143.82713898134426
+        },
+        {
+          "from": "5905",
+          "to": "352",
+          "distanceKm": 11.756695870331326,
+          "driveSeconds": 745.4305888298762
+        },
+        {
+          "from": "5905",
+          "to": "319",
+          "distanceKm": 9.266222974545407,
+          "driveSeconds": 552.5803936708899
+        },
+        {
+          "from": "5905",
+          "to": "244",
+          "distanceKm": 10.275067261832271,
+          "driveSeconds": 560.1501310926038
+        },
+        {
+          "from": "U4-origin",
+          "to": "5907",
+          "distanceKm": 3.5676591709058694,
+          "driveSeconds": 307.7323772817974
+        },
+        {
+          "from": "5907",
+          "to": "U4-destination",
+          "distanceKm": 11.549761580727983,
+          "driveSeconds": 725.0166241076577
+        },
+        {
+          "from": "5907",
+          "to": "5905",
+          "distanceKm": 0.8182093902393777,
+          "driveSeconds": 143.82713898134426
+        },
+        {
+          "from": "5907",
+          "to": "352",
+          "distanceKm": 11.44085739221892,
+          "driveSeconds": 722.1724687590048
+        },
+        {
+          "from": "5907",
+          "to": "319",
+          "distanceKm": 8.950384496432996,
+          "driveSeconds": 529.3222736000188
+        },
+        {
+          "from": "5907",
+          "to": "244",
+          "distanceKm": 9.959228783719865,
+          "driveSeconds": 536.8920110217325
+        },
+        {
+          "from": "U4-origin",
+          "to": "352",
+          "distanceKm": 12.934956734780528,
+          "driveSeconds": 875.0471854331339
+        },
+        {
+          "from": "352",
+          "to": "U4-destination",
+          "distanceKm": 0.7146277676993938,
+          "driveSeconds": 63.03840114802391
+        },
+        {
+          "from": "352",
+          "to": "5905",
+          "distanceKm": 12.012857726046677,
+          "driveSeconds": 771.121762416994
+        },
+        {
+          "from": "352",
+          "to": "5907",
+          "distanceKm": 11.568916349376329,
+          "driveSeconds": 753.8906026071555
+        },
+        {
+          "from": "352",
+          "to": "319",
+          "distanceKm": 4.1269015439806385,
+          "driveSeconds": 357.241407168789
+        },
+        {
+          "from": "352",
+          "to": "244",
+          "distanceKm": 6.099845965778603,
+          "driveSeconds": 449.9855520427965
+        },
+        {
+          "from": "U4-origin",
+          "to": "319",
+          "distanceKm": 9.090234336611077,
+          "driveSeconds": 581.4234246661659
+        },
+        {
+          "from": "319",
+          "to": "U4-destination",
+          "distanceKm": 4.167370015818104,
+          "driveSeconds": 351.8593443051556
+        },
+        {
+          "from": "319",
+          "to": "5905",
+          "distanceKm": 9.497588771484782,
+          "driveSeconds": 574.8369425304907
+        },
+        {
+          "from": "319",
+          "to": "5907",
+          "distanceKm": 9.053647394814435,
+          "driveSeconds": 557.605782720652
+        },
+        {
+          "from": "319",
+          "to": "352",
+          "distanceKm": 4.058465827309038,
+          "driveSeconds": 349.0151889565024
+        },
+        {
+          "from": "319",
+          "to": "244",
+          "distanceKm": 5.100146621150184,
+          "driveSeconds": 384.2213000437288
+        },
+        {
+          "from": "U4-origin",
+          "to": "244",
+          "distanceKm": 8.943120141834736,
+          "driveSeconds": 524.5414198820094
+        },
+        {
+          "from": "244",
+          "to": "U4-destination",
+          "distanceKm": 5.939993671887182,
+          "driveSeconds": 438.0945619652626
+        },
+        {
+          "from": "244",
+          "to": "5905",
+          "distanceKm": 9.262542699848382,
+          "driveSeconds": 596.1292675616849
+        },
+        {
+          "from": "244",
+          "to": "5907",
+          "distanceKm": 8.946704221735969,
+          "driveSeconds": 572.8711474908135
+        },
+        {
+          "from": "244",
+          "to": "352",
+          "distanceKm": 6.099845965778602,
+          "driveSeconds": 449.9855520427964
+        },
+        {
+          "from": "244",
+          "to": "319",
+          "distanceKm": 4.861521982044818,
+          "driveSeconds": 381.21128592249323
+        }
+      ],
+      "trips": [
+        {
+          "id": "U4",
+          "origin": "U4-origin",
+          "destination": "U4-destination",
+          "originName": "광주송정역",
+          "destinationName": "문화전당역",
+          "category": "도심",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 35,
+          "cappedQueries": 0,
+          "routedPairs": 31,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          35.1380801,
+          126.7911267
+        ],
+        "destinationCoordinates": [
+          35.147058,
+          126.9188781
+        ]
+      }
+    },
+    {
+      "id": "legacy-I1",
+      "stations": {
+        "446": {
+          "name": "대전광역시청 부설주차장",
+          "powerKw": 50.0,
+          "stationId": "446"
+        },
+        "448": {
+          "name": "대전 서구청 부설주차장",
+          "powerKw": 50.0,
+          "stationId": "448"
+        },
+        "3409": {
+          "name": "KBS 방송국",
+          "powerKw": 50.0,
+          "stationId": "3409"
+        },
+        "5224": {
+          "name": "한국가스기술공사 본사",
+          "powerKw": 100.0,
+          "stationId": "5224"
+        },
+        "54": {
+          "name": "충북직할(공용)",
+          "powerKw": 50.0,
+          "stationId": "54"
+        }
+      },
+      "legs": [
+        {
+          "from": "I1-origin",
+          "to": "I1-destination",
+          "distanceKm": 41.911066467316246,
+          "driveSeconds": 2180.1323659091604
+        },
+        {
+          "from": "I1-origin",
+          "to": "I1-destination",
+          "distanceKm": 40.60067111608236,
+          "driveSeconds": 2852.0485726733127
+        },
+        {
+          "from": "I1-origin",
+          "to": "446",
+          "distanceKm": 0.15376371103422737,
+          "driveSeconds": 36.903290648214565
+        },
+        {
+          "from": "446",
+          "to": "I1-destination",
+          "distanceKm": 41.71665919774104,
+          "driveSeconds": 2162.8058848306587
+        },
+        {
+          "from": "446",
+          "to": "448",
+          "distanceKm": 0.9774636013208676,
+          "driveSeconds": 84.81053198737206
+        },
+        {
+          "from": "446",
+          "to": "3409",
+          "distanceKm": 37.33560631477308,
+          "driveSeconds": 1868.2699664726174
+        },
+        {
+          "from": "446",
+          "to": "5224",
+          "distanceKm": 11.277697564241485,
+          "driveSeconds": 714.9761254601389
+        },
+        {
+          "from": "446",
+          "to": "54",
+          "distanceKm": 37.031388091443695,
+          "driveSeconds": 1857.4229026817236
+        },
+        {
+          "from": "I1-origin",
+          "to": "448",
+          "distanceKm": 1.1718708708960868,
+          "driveSeconds": 102.13701306587429
+        },
+        {
+          "from": "448",
+          "to": "I1-destination",
+          "distanceKm": 41.59005314470591,
+          "driveSeconds": 2147.8662617941454
+        },
+        {
+          "from": "448",
+          "to": "446",
+          "distanceKm": 0.6627084266034524,
+          "driveSeconds": 71.01463975113579
+        },
+        {
+          "from": "448",
+          "to": "3409",
+          "distanceKm": 37.209000261737955,
+          "driveSeconds": 1853.3303434361044
+        },
+        {
+          "from": "448",
+          "to": "5224",
+          "distanceKm": 10.52249559720117,
+          "driveSeconds": 685.7495715696392
+        },
+        {
+          "from": "448",
+          "to": "54",
+          "distanceKm": 36.90478203840857,
+          "driveSeconds": 1842.4832796452106
+        },
+        {
+          "from": "I1-origin",
+          "to": "3409",
+          "distanceKm": 37.530013584348296,
+          "driveSeconds": 1885.5964475511196
+        },
+        {
+          "from": "3409",
+          "to": "I1-destination",
+          "distanceKm": 4.551204406851783,
+          "driveSeconds": 366.7791724355965
+        },
+        {
+          "from": "3409",
+          "to": "446",
+          "distanceKm": 37.664491680091125,
+          "driveSeconds": 1863.1677972328725
+        },
+        {
+          "from": "3409",
+          "to": "448",
+          "distanceKm": 37.08223506415664,
+          "driveSeconds": 1816.148231313421
+        },
+        {
+          "from": "3409",
+          "to": "5224",
+          "distanceKm": 28.91343667329058,
+          "driveSeconds": 1433.4789025374323
+        },
+        {
+          "from": "3409",
+          "to": "54",
+          "distanceKm": 1.0967198360094983,
+          "driveSeconds": 111.00857926870015
+        },
+        {
+          "from": "I1-origin",
+          "to": "5224",
+          "distanceKm": 11.472104833816706,
+          "driveSeconds": 732.3026065386413
+        },
+        {
+          "from": "5224",
+          "to": "I1-destination",
+          "distanceKm": 29.176551905678544,
+          "driveSeconds": 1787.073542305208
+        },
+        {
+          "from": "5224",
+          "to": "446",
+          "distanceKm": 10.934330032915547,
+          "driveSeconds": 706.9794148970469
+        },
+        {
+          "from": "5224",
+          "to": "448",
+          "distanceKm": 10.352073416981064,
+          "driveSeconds": 659.9598489775963
+        },
+        {
+          "from": "5224",
+          "to": "3409",
+          "distanceKm": 29.511306729723263,
+          "driveSeconds": 1483.3871874285635
+        },
+        {
+          "from": "5224",
+          "to": "54",
+          "distanceKm": 29.207088506393877,
+          "driveSeconds": 1472.5401236376697
+        },
+        {
+          "from": "I1-origin",
+          "to": "54",
+          "distanceKm": 37.22579536101891,
+          "driveSeconds": 1874.7493837602258
+        },
+        {
+          "from": "54",
+          "to": "I1-destination",
+          "distanceKm": 5.509224065058639,
+          "driveSeconds": 449.82018581423546
+        },
+        {
+          "from": "54",
+          "to": "446",
+          "distanceKm": 37.36027345676174,
+          "driveSeconds": 1852.3207334419785
+        },
+        {
+          "from": "54",
+          "to": "448",
+          "distanceKm": 36.778016840827256,
+          "driveSeconds": 1805.301167522527
+        },
+        {
+          "from": "54",
+          "to": "3409",
+          "distanceKm": 1.073209016832733,
+          "driveSeconds": 110.68645944884919
+        },
+        {
+          "from": "54",
+          "to": "5224",
+          "distanceKm": 28.609218449961194,
+          "driveSeconds": 1422.6318387465383
+        }
+      ],
+      "trips": [
+        {
+          "id": "I1",
+          "origin": "I1-origin",
+          "destination": "I1-destination",
+          "originName": "대전시청",
+          "destinationName": "청주시청",
+          "category": "도시간",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 35,
+          "cappedQueries": 2,
+          "routedPairs": 31,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 1
+        },
+        "originCoordinates": [
+          36.350881663783724,
+          127.38455318145026
+        ],
+        "destinationCoordinates": [
+          36.64237251746754,
+          127.48842904009366
+        ]
+      }
+    },
+    {
+      "id": "legacy-I2",
+      "stations": {
+        "2245": {
+          "name": "소양강 공영주차장",
+          "powerKw": 50.0,
+          "stationId": "2245"
+        },
+        "2082": {
+          "name": "공지천 공영주차장",
+          "powerKw": 50.0,
+          "stationId": "2082"
+        },
+        "5485": {
+          "name": "(고속도로)춘천휴게소 부산방향",
+          "powerKw": 100.0,
+          "stationId": "5485"
+        },
+        "5508": {
+          "name": "동면행정복지센터",
+          "powerKw": 100.0,
+          "stationId": "5508"
+        }
+      },
+      "legs": [
+        {
+          "from": "I2-origin",
+          "to": "I2-destination",
+          "distanceKm": 37.37888007531364,
+          "driveSeconds": 1877.6569798247515
+        },
+        {
+          "from": "I2-origin",
+          "to": "I2-destination",
+          "distanceKm": 33.93515578582456,
+          "driveSeconds": 2448.9058208945266
+        },
+        {
+          "from": "I2-origin",
+          "to": "2245",
+          "distanceKm": 1.8910955647103795,
+          "driveSeconds": 173.16716731791348
+        },
+        {
+          "from": "I2-origin",
+          "to": "2245",
+          "distanceKm": 1.7885182131423454,
+          "driveSeconds": 274.6234290465155
+        },
+        {
+          "from": "2245",
+          "to": "I2-destination",
+          "distanceKm": 38.84500975110467,
+          "driveSeconds": 1990.552137787559
+        },
+        {
+          "from": "2245",
+          "to": "2082",
+          "distanceKm": 2.075408750602632,
+          "driveSeconds": 186.629607881206
+        },
+        {
+          "from": "2245",
+          "to": "5485",
+          "distanceKm": 12.9683556924941,
+          "driveSeconds": 926.8949502095245
+        },
+        {
+          "from": "2245",
+          "to": "5508",
+          "distanceKm": 6.710193171704942,
+          "driveSeconds": 580.7940837291698
+        },
+        {
+          "from": "I2-origin",
+          "to": "2082",
+          "distanceKm": 1.9640364177678926,
+          "driveSeconds": 172.93395405185984
+        },
+        {
+          "from": "2082",
+          "to": "I2-destination",
+          "distanceKm": 37.182969693312494,
+          "driveSeconds": 1857.6664879822656
+        },
+        {
+          "from": "2082",
+          "to": "2245",
+          "distanceKm": 2.0754087506026315,
+          "driveSeconds": 186.62960788120594
+        },
+        {
+          "from": "2082",
+          "to": "5485",
+          "distanceKm": 11.306315634701935,
+          "driveSeconds": 794.0093004042305
+        },
+        {
+          "from": "2082",
+          "to": "5508",
+          "distanceKm": 8.153726032277946,
+          "driveSeconds": 675.8396123652312
+        },
+        {
+          "from": "I2-origin",
+          "to": "5485",
+          "distanceKm": 11.502226016703078,
+          "driveSeconds": 813.9997922467168
+        },
+        {
+          "from": "5485",
+          "to": "I2-destination",
+          "distanceKm": 26.11289090579012,
+          "driveSeconds": 1155.5854176661308
+        },
+        {
+          "from": "5485",
+          "to": "2245",
+          "distanceKm": 36.231668689486185,
+          "driveSeconds": 1986.6565976213992
+        },
+        {
+          "from": "5485",
+          "to": "2082",
+          "distanceKm": 34.28012131263003,
+          "driveSeconds": 1837.6411441161852
+        },
+        {
+          "from": "5485",
+          "to": "5508",
+          "distanceKm": 45.035290608882576,
+          "driveSeconds": 2182.94489056438
+        },
+        {
+          "from": "I2-origin",
+          "to": "5508",
+          "distanceKm": 6.533572026093586,
+          "driveSeconds": 544.586393770561
+        },
+        {
+          "from": "5508",
+          "to": "I2-destination",
+          "distanceKm": 39.62920159700092,
+          "driveSeconds": 1932.4371228255973
+        },
+        {
+          "from": "5508",
+          "to": "2245",
+          "distanceKm": 6.714719947898627,
+          "driveSeconds": 581.1562258246648
+        },
+        {
+          "from": "5508",
+          "to": "2082",
+          "distanceKm": 8.338671163589156,
+          "driveSeconds": 690.6352228701279
+        },
+        {
+          "from": "5508",
+          "to": "5485",
+          "distanceKm": 13.752547538390363,
+          "driveSeconds": 868.7799352475628
+        }
+      ],
+      "trips": [
+        {
+          "id": "I2",
+          "origin": "I2-origin",
+          "destination": "I2-destination",
+          "originName": "춘천시청",
+          "destinationName": "홍천군청",
+          "category": "도시간",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 21,
+          "aerialSkipped": 0,
+          "queries": 25,
+          "cappedQueries": 1,
+          "routedPairs": 21,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 2
+        },
+        "originCoordinates": [
+          37.88164159064793,
+          127.72962068731846
+        ],
+        "destinationCoordinates": [
+          37.6966456,
+          127.8888201
+        ]
+      }
+    },
+    {
+      "id": "legacy-I3",
+      "stations": {
+        "5011": {
+          "name": "노송천공영주차장",
+          "powerKw": 100.0,
+          "stationId": "5011"
+        },
+        "5012": {
+          "name": "한옥마을 공영주차장",
+          "powerKw": 100.0,
+          "stationId": "5012"
+        },
+        "5606": {
+          "name": "전북개발공사",
+          "powerKw": 100.0,
+          "stationId": "5606"
+        },
+        "5004": {
+          "name": "완산수영장",
+          "powerKw": 100.0,
+          "stationId": "5004"
+        },
+        "4664": {
+          "name": "한국산업인력공단",
+          "powerKw": 50.0,
+          "stationId": "4664"
+        }
+      },
+      "legs": [
+        {
+          "from": "I3-origin",
+          "to": "I3-destination",
+          "distanceKm": 25.170377990453595,
+          "driveSeconds": 1868.0047039599242
+        },
+        {
+          "from": "I3-origin",
+          "to": "5011",
+          "distanceKm": 1.1004270142198775,
+          "driveSeconds": 104.9121313602794
+        },
+        {
+          "from": "5011",
+          "to": "I3-destination",
+          "distanceKm": 24.31155160170679,
+          "driveSeconds": 1802.3859078434448
+        },
+        {
+          "from": "5011",
+          "to": "5012",
+          "distanceKm": 1.7142699172378177,
+          "driveSeconds": 161.85975134114514
+        },
+        {
+          "from": "5011",
+          "to": "5606",
+          "distanceKm": 9.901427263637837,
+          "driveSeconds": 760.1219627904079
+        },
+        {
+          "from": "5011",
+          "to": "5004",
+          "distanceKm": 5.923271343971677,
+          "driveSeconds": 471.81045228249826
+        },
+        {
+          "from": "5011",
+          "to": "4664",
+          "distanceKm": 7.3579445549249884,
+          "driveSeconds": 642.1746627310633
+        },
+        {
+          "from": "I3-origin",
+          "to": "5012",
+          "distanceKm": 1.0125640960884066,
+          "driveSeconds": 97.75293828917772
+        },
+        {
+          "from": "5012",
+          "to": "I3-destination",
+          "distanceKm": 25.926810215094385,
+          "driveSeconds": 1932.1036167625232
+        },
+        {
+          "from": "5012",
+          "to": "5011",
+          "distanceKm": 1.7587958627267586,
+          "driveSeconds": 171.03847376471143
+        },
+        {
+          "from": "5012",
+          "to": "5606",
+          "distanceKm": 11.516685877025433,
+          "driveSeconds": 889.8396717094862
+        },
+        {
+          "from": "5012",
+          "to": "5004",
+          "distanceKm": 5.320804547804341,
+          "driveSeconds": 471.5992002589705
+        },
+        {
+          "from": "5012",
+          "to": "4664",
+          "distanceKm": 8.803865706792072,
+          "driveSeconds": 758.3453747285005
+        },
+        {
+          "from": "I3-origin",
+          "to": "5606",
+          "distanceKm": 10.760253652384652,
+          "driveSeconds": 825.7407589068868
+        },
+        {
+          "from": "5606",
+          "to": "I3-destination",
+          "distanceKm": 18.813449961963624,
+          "driveSeconds": 1379.1883010195456
+        },
+        {
+          "from": "5606",
+          "to": "5011",
+          "distanceKm": 9.93723539852537,
+          "driveSeconds": 751.8680375813916
+        },
+        {
+          "from": "5606",
+          "to": "5012",
+          "distanceKm": 11.506935085674405,
+          "driveSeconds": 877.3138529327292
+        },
+        {
+          "from": "5606",
+          "to": "5004",
+          "distanceKm": 7.67057852459649,
+          "driveSeconds": 614.5473094990236
+        },
+        {
+          "from": "5606",
+          "to": "4664",
+          "distanceKm": 5.492629269791085,
+          "driveSeconds": 523.1933648744786
+        },
+        {
+          "from": "I3-origin",
+          "to": "5004",
+          "distanceKm": 5.964721004501294,
+          "driveSeconds": 483.3531328922249
+        },
+        {
+          "from": "5004",
+          "to": "I3-destination",
+          "distanceKm": 21.241531927412336,
+          "driveSeconds": 1516.596589586076
+        },
+        {
+          "from": "5004",
+          "to": "5011",
+          "distanceKm": 5.900848397992038,
+          "driveSeconds": 484.67627575575426
+        },
+        {
+          "from": "5004",
+          "to": "5012",
+          "distanceKm": 5.289780776269318,
+          "driveSeconds": 469.4425002246803
+        },
+        {
+          "from": "5004",
+          "to": "5606",
+          "distanceKm": 7.8876549739318085,
+          "driveSeconds": 609.4856113420411
+        },
+        {
+          "from": "5004",
+          "to": "4664",
+          "distanceKm": 8.715247226577436,
+          "driveSeconds": 737.75469600711
+        },
+        {
+          "from": "I3-origin",
+          "to": "4664",
+          "distanceKm": 8.047433482151293,
+          "driveSeconds": 694.2464619259015
+        },
+        {
+          "from": "4664",
+          "to": "I3-destination",
+          "distanceKm": 32.12040287943196,
+          "driveSeconds": 1758.086860764392
+        },
+        {
+          "from": "4664",
+          "to": "5011",
+          "distanceKm": 7.4009526120055815,
+          "driveSeconds": 649.6632284903278
+        },
+        {
+          "from": "4664",
+          "to": "5012",
+          "distanceKm": 8.82644717672403,
+          "driveSeconds": 763.5726340472189
+        },
+        {
+          "from": "4664",
+          "to": "5606",
+          "distanceKm": 5.757015007057363,
+          "driveSeconds": 549.1637196475984
+        },
+        {
+          "from": "4664",
+          "to": "5004",
+          "distanceKm": 8.799541563965416,
+          "driveSeconds": 749.9268634967533
+        }
+      ],
+      "trips": [
+        {
+          "id": "I3",
+          "origin": "I3-origin",
+          "destination": "I3-destination",
+          "originName": "전주시청",
+          "destinationName": "김제시립도서관",
+          "category": "도시간",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 34,
+          "cappedQueries": 2,
+          "routedPairs": 31,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          35.82433205190228,
+          127.14778793636498
+        ],
+        "destinationCoordinates": [
+          35.79871568070007,
+          126.89224805511206
+        ]
+      }
+    },
+    {
+      "id": "legacy-I4",
+      "stations": {
+        "2515": {
+          "name": "경주화백컨벤션센터",
+          "powerKw": 50.0,
+          "stationId": "2515"
+        },
+        "2516": {
+          "name": "불국사주차장",
+          "powerKw": 50.0,
+          "stationId": "2516"
+        },
+        "4434": {
+          "name": "포항지방해양수산청",
+          "powerKw": 50.0,
+          "stationId": "4434"
+        },
+        "4873": {
+          "name": "상대로공영주차장",
+          "powerKw": 50.0,
+          "stationId": "4873"
+        },
+        "3430": {
+          "name": "폴리텍대학",
+          "powerKw": 50.0,
+          "stationId": "3430"
+        }
+      },
+      "legs": [
+        {
+          "from": "I4-origin",
+          "to": "I4-destination",
+          "distanceKm": 36.503206310342165,
+          "driveSeconds": 2080.9523000917807
+        },
+        {
+          "from": "I4-origin",
+          "to": "I4-destination",
+          "distanceKm": 35.83617367597334,
+          "driveSeconds": 2889.6595959477045
+        },
+        {
+          "from": "I4-origin",
+          "to": "2515",
+          "distanceKm": 10.44228423670704,
+          "driveSeconds": 684.5253333530324
+        },
+        {
+          "from": "2515",
+          "to": "I4-destination",
+          "distanceKm": 36.396915040047276,
+          "driveSeconds": 2265.6538252020637
+        },
+        {
+          "from": "2515",
+          "to": "2516",
+          "distanceKm": 8.561112273716237,
+          "driveSeconds": 515.3003078162991
+        },
+        {
+          "from": "2515",
+          "to": "4434",
+          "distanceKm": 32.322206423245916,
+          "driveSeconds": 2167.2194298824365
+        },
+        {
+          "from": "2515",
+          "to": "4873",
+          "distanceKm": 27.959249402309027,
+          "driveSeconds": 1892.2791711040932
+        },
+        {
+          "from": "2515",
+          "to": "3430",
+          "distanceKm": 25.61722710401992,
+          "driveSeconds": 1736.2161081569272
+        },
+        {
+          "from": "I4-origin",
+          "to": "2516",
+          "distanceKm": 15.311596571197159,
+          "driveSeconds": 1030.5410481095364
+        },
+        {
+          "from": "2516",
+          "to": "I4-destination",
+          "distanceKm": 44.68534189087317,
+          "driveSeconds": 2716.9820599572668
+        },
+        {
+          "from": "2516",
+          "to": "2515",
+          "distanceKm": 8.55234781876034,
+          "driveSeconds": 514.669267059475
+        },
+        {
+          "from": "2516",
+          "to": "4434",
+          "distanceKm": 40.61063327407177,
+          "driveSeconds": 2618.5476646376396
+        },
+        {
+          "from": "2516",
+          "to": "4873",
+          "distanceKm": 36.24767625313488,
+          "driveSeconds": 2343.6074058592935
+        },
+        {
+          "from": "2516",
+          "to": "3430",
+          "distanceKm": 33.90565395484577,
+          "driveSeconds": 2187.544342912129
+        },
+        {
+          "from": "I4-origin",
+          "to": "4434",
+          "distanceKm": 35.95339220000421,
+          "driveSeconds": 1971.2844853534446
+        },
+        {
+          "from": "I4-origin",
+          "to": "4434",
+          "distanceKm": 35.13813017403852,
+          "driveSeconds": 2835.098332623854
+        },
+        {
+          "from": "4434",
+          "to": "I4-destination",
+          "distanceKm": 6.550401167751791,
+          "driveSeconds": 474.9861467542094
+        },
+        {
+          "from": "4434",
+          "to": "2515",
+          "distanceKm": 31.48039479126374,
+          "driveSeconds": 2127.894713540589
+        },
+        {
+          "from": "4434",
+          "to": "2516",
+          "distanceKm": 39.77758609704549,
+          "driveSeconds": 2579.853989052611
+        },
+        {
+          "from": "4434",
+          "to": "4873",
+          "distanceKm": 5.284191826975942,
+          "driveSeconds": 373.8156447932962
+        },
+        {
+          "from": "4434",
+          "to": "3430",
+          "distanceKm": 8.114259684041034,
+          "driveSeconds": 575.519110344068
+        },
+        {
+          "from": "I4-origin",
+          "to": "4873",
+          "distanceKm": 32.19582749044047,
+          "driveSeconds": 1721.7410237568
+        },
+        {
+          "from": "I4-origin",
+          "to": "4873",
+          "distanceKm": 30.131571662810334,
+          "driveSeconds": 2300.7842296818017
+        },
+        {
+          "from": "4873",
+          "to": "I4-destination",
+          "distanceKm": 9.897675310551517,
+          "driveSeconds": 720.2159035442656
+        },
+        {
+          "from": "4873",
+          "to": "2515",
+          "distanceKm": 27.59599610958743,
+          "driveSeconds": 1886.631176160401
+        },
+        {
+          "from": "4873",
+          "to": "2516",
+          "distanceKm": 35.89318741536919,
+          "driveSeconds": 2338.590451672424
+        },
+        {
+          "from": "4873",
+          "to": "4434",
+          "distanceKm": 5.38594231626446,
+          "driveSeconds": 405.9822045814002
+        },
+        {
+          "from": "4873",
+          "to": "3430",
+          "distanceKm": 4.390965852802002,
+          "driveSeconds": 338.0622316139263
+        },
+        {
+          "from": "I4-origin",
+          "to": "3430",
+          "distanceKm": 30.672665405628546,
+          "driveSeconds": 1697.9635826332585
+        },
+        {
+          "from": "I4-origin",
+          "to": "3430",
+          "distanceKm": 29.146484289921514,
+          "driveSeconds": 2217.2824278821336
+        },
+        {
+          "from": "3430",
+          "to": "I4-destination",
+          "distanceKm": 12.58110837054405,
+          "driveSeconds": 890.1537042684395
+        },
+        {
+          "from": "3430",
+          "to": "2515",
+          "distanceKm": 25.539465217477368,
+          "driveSeconds": 1726.071052724511
+        },
+        {
+          "from": "3430",
+          "to": "2516",
+          "distanceKm": 44.638221902677444,
+          "driveSeconds": 2159.400324373333
+        },
+        {
+          "from": "3430",
+          "to": "4434",
+          "distanceKm": 8.069375376256998,
+          "driveSeconds": 575.9200053055736
+        },
+        {
+          "from": "3430",
+          "to": "4873",
+          "distanceKm": 4.292957139170418,
+          "driveSeconds": 309.02210699400473
+        }
+      ],
+      "trips": [
+        {
+          "id": "I4",
+          "origin": "I4-origin",
+          "destination": "I4-destination",
+          "originName": "경주시외버스터미널",
+          "destinationName": "포항역",
+          "category": "도시간",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 37,
+          "cappedQueries": 0,
+          "routedPairs": 31,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 4
+        },
+        "originCoordinates": [
+          35.840045490384995,
+          129.20245343627084
+        ],
+        "destinationCoordinates": [
+          36.07229103283009,
+          129.34224956589333
+        ]
+      }
+    },
+    {
+      "id": "legacy-H1",
+      "stations": {
+        "2096": {
+          "name": "차량등록사업소",
+          "powerKw": 50.0,
+          "stationId": "2096"
+        },
+        "4600": {
+          "name": "원주시립도서관",
+          "powerKw": 50.0,
+          "stationId": "4600"
+        },
+        "2436": {
+          "name": "홍제동 공영주차장",
+          "powerKw": 50.0,
+          "stationId": "2436"
+        },
+        "2442": {
+          "name": "알펜시아리조트",
+          "powerKw": 50.0,
+          "stationId": "2442"
+        },
+        "5494": {
+          "name": "(고속도로)평창휴게소 강릉방향",
+          "powerKw": 260.0,
+          "stationId": "5494"
+        }
+      },
+      "legs": [
+        {
+          "from": "H1-origin",
+          "to": "2096",
+          "distanceKm": 0.8313739384286577,
+          "driveSeconds": 143.32980079851805
+        },
+        {
+          "from": "2096",
+          "to": "H1-destination",
+          "distanceKm": 120.62843565460051,
+          "driveSeconds": 5005.265832920227
+        },
+        {
+          "from": "2096",
+          "to": "4600",
+          "distanceKm": 4.119687962663361,
+          "driveSeconds": 364.44710815825
+        },
+        {
+          "from": "2096",
+          "to": "2436",
+          "distanceKm": 120.5541508388486,
+          "driveSeconds": 4951.387222690738
+        },
+        {
+          "from": "2096",
+          "to": "2442",
+          "distanceKm": 96.6251457733424,
+          "driveSeconds": 4086.688792744974
+        },
+        {
+          "from": "2096",
+          "to": "5494",
+          "distanceKm": 65.14149952377724,
+          "driveSeconds": 2688.089456641085
+        },
+        {
+          "from": "H1-origin",
+          "to": "4600",
+          "distanceKm": 4.513425994131104,
+          "driveSeconds": 436.2083947927771
+        },
+        {
+          "from": "4600",
+          "to": "H1-destination",
+          "distanceKm": 121.25334093284428,
+          "driveSeconds": 5100.035547693111
+        },
+        {
+          "from": "4600",
+          "to": "2096",
+          "distanceKm": 4.104009568811656,
+          "driveSeconds": 363.6639937020306
+        },
+        {
+          "from": "4600",
+          "to": "2436",
+          "distanceKm": 121.17905611709236,
+          "driveSeconds": 5046.156937463622
+        },
+        {
+          "from": "4600",
+          "to": "2442",
+          "distanceKm": 97.25005105158617,
+          "driveSeconds": 4181.458507517861
+        },
+        {
+          "from": "4600",
+          "to": "5494",
+          "distanceKm": 65.76640480202101,
+          "driveSeconds": 2782.8591714139707
+        },
+        {
+          "from": "2436",
+          "to": "H1-destination",
+          "distanceKm": 1.1419322019986047,
+          "driveSeconds": 174.46962058040256
+        },
+        {
+          "from": "2436",
+          "to": "2096",
+          "distanceKm": 120.63655658288928,
+          "driveSeconds": 5049.666946041603
+        },
+        {
+          "from": "2436",
+          "to": "4600",
+          "distanceKm": 121.33752375349717,
+          "driveSeconds": 5135.652657610895
+        },
+        {
+          "from": "2436",
+          "to": "2442",
+          "distanceKm": 37.17052019204203,
+          "driveSeconds": 1880.562717579064
+        },
+        {
+          "from": "2436",
+          "to": "5494",
+          "distanceKm": 66.86365957693806,
+          "driveSeconds": 2852.517582682643
+        },
+        {
+          "from": "2442",
+          "to": "H1-destination",
+          "distanceKm": 38.11691356482762,
+          "driveSeconds": 1997.7385069073455
+        },
+        {
+          "from": "2442",
+          "to": "2096",
+          "distanceKm": 89.8249911369418,
+          "driveSeconds": 4277.647468605357
+        },
+        {
+          "from": "2442",
+          "to": "4600",
+          "distanceKm": 90.52595830754969,
+          "driveSeconds": 4363.63318017465
+        },
+        {
+          "from": "2442",
+          "to": "2436",
+          "distanceKm": 38.04262874907566,
+          "driveSeconds": 1943.859896677856
+        },
+        {
+          "from": "2442",
+          "to": "5494",
+          "distanceKm": 42.97012132607641,
+          "driveSeconds": 1990.2445108905804
+        },
+        {
+          "from": "H1-origin",
+          "to": "5494",
+          "distanceKm": 65.6106779515312,
+          "driveSeconds": 2765.8859749785083
+        },
+        {
+          "from": "5494",
+          "to": "H1-destination",
+          "distanceKm": 55.5347741066191,
+          "driveSeconds": 2386.445620354466
+        },
+        {
+          "from": "5494",
+          "to": "2096",
+          "distanceKm": 76.78626639276975,
+          "driveSeconds": 3377.1169799923478
+        },
+        {
+          "from": "5494",
+          "to": "4600",
+          "distanceKm": 77.48723356337763,
+          "driveSeconds": 3463.102691561639
+        },
+        {
+          "from": "5494",
+          "to": "2436",
+          "distanceKm": 55.46048929086714,
+          "driveSeconds": 2332.5670101249757
+        },
+        {
+          "from": "5494",
+          "to": "2442",
+          "distanceKm": 31.53148422536092,
+          "driveSeconds": 1467.8685801792126
+        }
+      ],
+      "trips": [
+        {
+          "id": "H1",
+          "origin": "H1-origin",
+          "destination": "H1-destination",
+          "originName": "원주시청",
+          "destinationName": "강릉시청",
+          "category": "고속도로",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 2,
+          "queries": 32,
+          "cappedQueries": 2,
+          "routedPairs": 28,
+          "unresolvedPairs": 1,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          37.342140963033366,
+          127.91935193407608
+        ],
+        "destinationCoordinates": [
+          37.751950506518206,
+          128.8754908705086
+        ]
+      }
+    },
+    {
+      "id": "legacy-H2",
+      "stations": {
+        "4208": {
+          "name": "농업기술센터",
+          "powerKw": 100.0,
+          "stationId": "4208"
+        },
+        "4211": {
+          "name": "한국세라믹기술원",
+          "powerKw": 100.0,
+          "stationId": "4211"
+        },
+        "2147": {
+          "name": "순천원예농협 하나로마트",
+          "powerKw": 50.0,
+          "stationId": "2147"
+        },
+        "4363": {
+          "name": "왕조2동공영주차장",
+          "powerKw": 100.0,
+          "stationId": "4363"
+        },
+        "2501": {
+          "name": "연향도서관",
+          "powerKw": 50.0,
+          "stationId": "2501"
+        }
+      },
+      "legs": [
+        {
+          "from": "H2-origin",
+          "to": "4208",
+          "distanceKm": 3.1419457574222664,
+          "driveSeconds": 320.8710718816653
+        },
+        {
+          "from": "4208",
+          "to": "H2-destination",
+          "distanceKm": 80.1422819897962,
+          "driveSeconds": 3479.5238557510497
+        },
+        {
+          "from": "4208",
+          "to": "4211",
+          "distanceKm": 4.821939942267493,
+          "driveSeconds": 406.5736523475181
+        },
+        {
+          "from": "4208",
+          "to": "2147",
+          "distanceKm": 81.14014263688952,
+          "driveSeconds": 3571.073818605314
+        },
+        {
+          "from": "4208",
+          "to": "4363",
+          "distanceKm": 71.81251235697192,
+          "driveSeconds": 3288.372642473908
+        },
+        {
+          "from": "4208",
+          "to": "2501",
+          "distanceKm": 73.38489992671227,
+          "driveSeconds": 3393.2087392354633
+        },
+        {
+          "from": "H2-origin",
+          "to": "4211",
+          "distanceKm": 4.291690498947105,
+          "driveSeconds": 384.13690999204334
+        },
+        {
+          "from": "4211",
+          "to": "H2-destination",
+          "distanceKm": 81.5349757600036,
+          "driveSeconds": 3366.2435187446113
+        },
+        {
+          "from": "4211",
+          "to": "4208",
+          "distanceKm": 4.824558558396109,
+          "driveSeconds": 406.7831416378071
+        },
+        {
+          "from": "4211",
+          "to": "2147",
+          "distanceKm": 82.53283640709692,
+          "driveSeconds": 3457.7934815988756
+        },
+        {
+          "from": "4211",
+          "to": "4363",
+          "distanceKm": 73.20520612717938,
+          "driveSeconds": 3175.0923054674695
+        },
+        {
+          "from": "4211",
+          "to": "2501",
+          "distanceKm": 74.77759369691972,
+          "driveSeconds": 3279.928402229025
+        },
+        {
+          "from": "H2-origin",
+          "to": "2147",
+          "distanceKm": 78.42010314933117,
+          "driveSeconds": 3350.929393420564
+        },
+        {
+          "from": "2147",
+          "to": "H2-destination",
+          "distanceKm": 2.2743501627136666,
+          "driveSeconds": 200.7002351354451
+        },
+        {
+          "from": "2147",
+          "to": "4208",
+          "distanceKm": 80.06970863842133,
+          "driveSeconds": 3522.0810615681
+        },
+        {
+          "from": "2147",
+          "to": "4211",
+          "distanceKm": 81.16472771887824,
+          "driveSeconds": 3426.899059471
+        },
+        {
+          "from": "2147",
+          "to": "4363",
+          "distanceKm": 5.328142360287323,
+          "driveSeconds": 423.20504491464106
+        },
+        {
+          "from": "2147",
+          "to": "2501",
+          "distanceKm": 3.3164688362956944,
+          "driveSeconds": 295.8599890694066
+        },
+        {
+          "from": "H2-origin",
+          "to": "4363",
+          "distanceKm": 69.09247286941354,
+          "driveSeconds": 3068.228217289158
+        },
+        {
+          "from": "4363",
+          "to": "H2-destination",
+          "distanceKm": 4.394796397747466,
+          "driveSeconds": 333.9930569547701
+        },
+        {
+          "from": "4363",
+          "to": "4208",
+          "distanceKm": 71.75752050256493,
+          "driveSeconds": 3242.2697577315575
+        },
+        {
+          "from": "4363",
+          "to": "4211",
+          "distanceKm": 72.8525395830219,
+          "driveSeconds": 3147.0877556344576
+        },
+        {
+          "from": "4363",
+          "to": "2147",
+          "distanceKm": 5.392657044840796,
+          "driveSeconds": 425.54301980903375
+        },
+        {
+          "from": "4363",
+          "to": "2501",
+          "distanceKm": 2.285402493191263,
+          "driveSeconds": 222.8375770267712
+        },
+        {
+          "from": "H2-origin",
+          "to": "2501",
+          "distanceKm": 70.66486043915388,
+          "driveSeconds": 3173.064314050713
+        },
+        {
+          "from": "2501",
+          "to": "H2-destination",
+          "distanceKm": 2.224488067480117,
+          "driveSeconds": 182.9260330361652
+        },
+        {
+          "from": "2501",
+          "to": "4208",
+          "distanceKm": 73.24257572452379,
+          "driveSeconds": 3326.048548032182
+        },
+        {
+          "from": "2501",
+          "to": "4211",
+          "distanceKm": 74.33759480498075,
+          "driveSeconds": 3230.8665459350823
+        },
+        {
+          "from": "2501",
+          "to": "2147",
+          "distanceKm": 3.222348714573449,
+          "driveSeconds": 274.4759958904288
+        },
+        {
+          "from": "2501",
+          "to": "4363",
+          "distanceKm": 2.1979163820795926,
+          "driveSeconds": 201.84091035997076
+        }
+      ],
+      "trips": [
+        {
+          "id": "H2",
+          "origin": "H2-origin",
+          "destination": "H2-destination",
+          "originName": "진주역",
+          "destinationName": "순천역",
+          "category": "고속도로",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 0,
+          "queries": 36,
+          "cappedQueries": 5,
+          "routedPairs": 30,
+          "unresolvedPairs": 1,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          35.1514108574325,
+          128.1177731371559
+        ],
+        "destinationCoordinates": [
+          34.9453148,
+          127.5036624
+        ]
+      }
+    },
+    {
+      "id": "legacy-H3",
+      "stations": {
+        "5011": {
+          "name": "노송천공영주차장",
+          "powerKw": 100.0,
+          "stationId": "5011"
+        },
+        "5012": {
+          "name": "한옥마을 공영주차장",
+          "powerKw": 100.0,
+          "stationId": "5012"
+        },
+        "5905": {
+          "name": "우산동 노상 공영주차장3",
+          "powerKw": 14.0,
+          "stationId": "5905"
+        },
+        "4513": {
+          "name": "월곡2동 행정복지센터",
+          "powerKw": 100.0,
+          "stationId": "4513"
+        },
+        "5907": {
+          "name": "우산동 노상 공영주차장5",
+          "powerKw": 14.0,
+          "stationId": "5907"
+        }
+      },
+      "legs": [
+        {
+          "from": "H3-origin",
+          "to": "5011",
+          "distanceKm": 4.84890948294958,
+          "driveSeconds": 428.0691823344453
+        },
+        {
+          "from": "5011",
+          "to": "H3-destination",
+          "distanceKm": 104.92689105404014,
+          "driveSeconds": 5176.52663798812
+        },
+        {
+          "from": "5011",
+          "to": "5012",
+          "distanceKm": 1.7142699172378177,
+          "driveSeconds": 161.85975134114514
+        },
+        {
+          "from": "5011",
+          "to": "5905",
+          "distanceKm": 104.05736254237539,
+          "driveSeconds": 5053.552975617207
+        },
+        {
+          "from": "5011",
+          "to": "4513",
+          "distanceKm": 101.32724348353679,
+          "driveSeconds": 4944.616826291439
+        },
+        {
+          "from": "5011",
+          "to": "5907",
+          "distanceKm": 103.61342116570505,
+          "driveSeconds": 5036.321815807368
+        },
+        {
+          "from": "H3-origin",
+          "to": "5012",
+          "distanceKm": 5.038671062940233,
+          "driveSeconds": 453.33301410434825
+        },
+        {
+          "from": "5012",
+          "to": "H3-destination",
+          "distanceKm": 104.13184971426833,
+          "driveSeconds": 5131.856737508065
+        },
+        {
+          "from": "5012",
+          "to": "5011",
+          "distanceKm": 1.7587958627267586,
+          "driveSeconds": 171.03847376471143
+        },
+        {
+          "from": "5012",
+          "to": "5905",
+          "distanceKm": 103.26232120260357,
+          "driveSeconds": 5008.883075137152
+        },
+        {
+          "from": "5012",
+          "to": "4513",
+          "distanceKm": 100.53220214376498,
+          "driveSeconds": 4899.946925811384
+        },
+        {
+          "from": "5012",
+          "to": "5907",
+          "distanceKm": 102.81837982593323,
+          "driveSeconds": 4991.651915327313
+        },
+        {
+          "from": "5905",
+          "to": "H3-destination",
+          "distanceKm": 3.941992387261703,
+          "driveSeconds": 310.6304147617906
+        },
+        {
+          "from": "5905",
+          "to": "5011",
+          "distanceKm": 99.9557490831106,
+          "driveSeconds": 4190.793004723705
+        },
+        {
+          "from": "5905",
+          "to": "5012",
+          "distanceKm": 101.52544877025962,
+          "driveSeconds": 4316.238820075045
+        },
+        {
+          "from": "5905",
+          "to": "4513",
+          "distanceKm": 2.883028757750404,
+          "driveSeconds": 236.34055096196835
+        },
+        {
+          "from": "5905",
+          "to": "5907",
+          "distanceKm": 0.8182093902393773,
+          "driveSeconds": 143.82713898134426
+        },
+        {
+          "from": "4513",
+          "to": "H3-destination",
+          "distanceKm": 5.333494976400079,
+          "driveSeconds": 353.5655826866367
+        },
+        {
+          "from": "4513",
+          "to": "5011",
+          "distanceKm": 95.20274607369153,
+          "driveSeconds": 4061.7354463381785
+        },
+        {
+          "from": "4513",
+          "to": "5012",
+          "distanceKm": 96.77244576084054,
+          "driveSeconds": 4187.181261689518
+        },
+        {
+          "from": "4513",
+          "to": "5905",
+          "distanceKm": 2.86054336767846,
+          "driveSeconds": 234.1399165106189
+        },
+        {
+          "from": "4513",
+          "to": "5907",
+          "distanceKm": 2.544704889566053,
+          "driveSeconds": 210.88179643974763
+        },
+        {
+          "from": "5907",
+          "to": "H3-destination",
+          "distanceKm": 3.626153909149297,
+          "driveSeconds": 287.37229469091943
+        },
+        {
+          "from": "5907",
+          "to": "5011",
+          "distanceKm": 99.63991060499818,
+          "driveSeconds": 4167.534884652834
+        },
+        {
+          "from": "5907",
+          "to": "5012",
+          "distanceKm": 101.20961029214719,
+          "driveSeconds": 4292.980700004174
+        },
+        {
+          "from": "5907",
+          "to": "5905",
+          "distanceKm": 0.8182093902393777,
+          "driveSeconds": 143.82713898134426
+        },
+        {
+          "from": "5907",
+          "to": "4513",
+          "distanceKm": 2.5671902796379973,
+          "driveSeconds": 213.08243089109712
+        }
+      ],
+      "trips": [
+        {
+          "id": "H3",
+          "origin": "H3-origin",
+          "destination": "H3-destination",
+          "originName": "전주역",
+          "destinationName": "광주송정역",
+          "category": "고속도로",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 31,
+          "aerialSkipped": 4,
+          "queries": 28,
+          "cappedQueries": 0,
+          "routedPairs": 27,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 0
+        },
+        "originCoordinates": [
+          35.8504775,
+          127.1626258
+        ],
+        "destinationCoordinates": [
+          35.1380801,
+          126.7911267
+        ]
+      }
+    },
+    {
+      "id": "legacy-H4",
+      "stations": {
+        "3861": {
+          "name": "성주별고을체육관주차장",
+          "powerKw": 50.0,
+          "stationId": "3861"
+        },
+        "4017": {
+          "name": "동명지 수변생태공원 생태체험학습관",
+          "powerKw": 50.0,
+          "stationId": "4017"
+        },
+        "2515": {
+          "name": "경주화백컨벤션센터",
+          "powerKw": 50.0,
+          "stationId": "2515"
+        },
+        "231": {
+          "name": "3호선 칠곡차량기지",
+          "powerKw": 50.0,
+          "stationId": "231"
+        },
+        "4009": {
+          "name": "동북지방통계청",
+          "powerKw": 100.0,
+          "stationId": "4009"
+        },
+        "3124:u": {
+          "name": "구미대학교",
+          "powerKw": 50.0,
+          "stationId": "3124"
+        },
+        "3124:v": {
+          "name": "구미대학교",
+          "powerKw": 50.0,
+          "stationId": "3124"
+        },
+        "5785:u": {
+          "name": "양금동 행정복지센터",
+          "powerKw": 100.0,
+          "stationId": "5785"
+        },
+        "5785:v": {
+          "name": "양금동 행정복지센터",
+          "powerKw": 100.0,
+          "stationId": "5785"
+        }
+      },
+      "legs": [
+        {
+          "from": "H4-origin",
+          "to": "3861",
+          "distanceKm": 30.982725597784782,
+          "driveSeconds": 1615.2395102944752
+        },
+        {
+          "from": "H4-origin",
+          "to": "3861",
+          "distanceKm": 28.660144661336176,
+          "driveSeconds": 2196.6252416098173
+        },
+        {
+          "from": "3861",
+          "to": "H4-destination",
+          "distanceKm": 106.36552770830389,
+          "driveSeconds": 4521.182629097628
+        },
+        {
+          "from": "3861",
+          "to": "4017",
+          "distanceKm": 44.44371322981403,
+          "driveSeconds": 2237.803900714148
+        },
+        {
+          "from": "3861",
+          "to": "2515",
+          "distanceKm": 119.50347860214073,
+          "driveSeconds": 4979.490056041026
+        },
+        {
+          "from": "3861",
+          "to": "231",
+          "distanceKm": 41.77643074892867,
+          "driveSeconds": 2082.263073070165
+        },
+        {
+          "from": "3861",
+          "to": "4009",
+          "distanceKm": 39.735167271741034,
+          "driveSeconds": 2054.5938594587537
+        },
+        {
+          "from": "H4-origin",
+          "to": "4017",
+          "distanceKm": 47.60634236255455,
+          "driveSeconds": 2935.4193368035076
+        },
+        {
+          "from": "H4-origin",
+          "to": "4017",
+          "distanceKm": 45.29304194037886,
+          "driveSeconds": 3447.1998757372935
+        },
+        {
+          "from": "4017",
+          "to": "H4-destination",
+          "distanceKm": 78.87663217013747,
+          "driveSeconds": 3578.834451705719
+        },
+        {
+          "from": "4017",
+          "to": "3861",
+          "distanceKm": 43.98662113947302,
+          "driveSeconds": 2178.9729717009795
+        },
+        {
+          "from": "4017",
+          "to": "2515",
+          "distanceKm": 92.01458306397431,
+          "driveSeconds": 4037.141878649115
+        },
+        {
+          "from": "4017",
+          "to": "231",
+          "distanceKm": 5.156790413001348,
+          "driveSeconds": 384.77144045294057
+        },
+        {
+          "from": "4017",
+          "to": "4009",
+          "distanceKm": 7.101199591780128,
+          "driveSeconds": 460.7906622817739
+        },
+        {
+          "from": "2515",
+          "to": "H4-destination",
+          "distanceKm": 20.211031269734242,
+          "driveSeconds": 1319.7706186941036
+        },
+        {
+          "from": "2515",
+          "to": "3861",
+          "distanceKm": 119.2161847695436,
+          "driveSeconds": 5000.316902086484
+        },
+        {
+          "from": "2515",
+          "to": "4017",
+          "distanceKm": 90.43592134079412,
+          "driveSeconds": 3984.812660753727
+        },
+        {
+          "from": "2515",
+          "to": "231",
+          "distanceKm": 85.43732108259776,
+          "driveSeconds": 3701.1550639527427
+        },
+        {
+          "from": "2515",
+          "to": "4009",
+          "distanceKm": 85.06653244692555,
+          "driveSeconds": 3742.542673521057
+        },
+        {
+          "from": "H4-origin",
+          "to": "231",
+          "distanceKm": 66.38239903101548,
+          "driveSeconds": 2879.0444604850622
+        },
+        {
+          "from": "H4-origin",
+          "to": "231",
+          "distanceKm": 49.871228136824975,
+          "driveSeconds": 3827.6262749040407
+        },
+        {
+          "from": "231",
+          "to": "H4-destination",
+          "distanceKm": 74.61451768789676,
+          "driveSeconds": 3362.3040310208617
+        },
+        {
+          "from": "231",
+          "to": "3861",
+          "distanceKm": 41.038065463749746,
+          "driveSeconds": 2045.5335738844196
+        },
+        {
+          "from": "231",
+          "to": "4017",
+          "distanceKm": 5.3375508408135826,
+          "driveSeconds": 375.6899077046868
+        },
+        {
+          "from": "231",
+          "to": "2515",
+          "distanceKm": 87.75246858173358,
+          "driveSeconds": 3820.6114579642576
+        },
+        {
+          "from": "231",
+          "to": "4009",
+          "distanceKm": 2.9865030676992284,
+          "driveSeconds": 252.4188773162582
+        },
+        {
+          "from": "H4-origin",
+          "to": "4009",
+          "distanceKm": 50.120878581838056,
+          "driveSeconds": 2964.204893582137
+        },
+        {
+          "from": "H4-origin",
+          "to": "4009",
+          "distanceKm": 48.200013875319215,
+          "driveSeconds": 3677.057795617919
+        },
+        {
+          "from": "4009",
+          "to": "H4-destination",
+          "distanceKm": 73.06632003433072,
+          "driveSeconds": 3300.701786372989
+        },
+        {
+          "from": "4009",
+          "to": "3861",
+          "distanceKm": 39.57507211711289,
+          "driveSeconds": 2054.4627898092144
+        },
+        {
+          "from": "4009",
+          "to": "4017",
+          "distanceKm": 7.071753000735968,
+          "driveSeconds": 460.9855389474129
+        },
+        {
+          "from": "4009",
+          "to": "2515",
+          "distanceKm": 86.20427092816753,
+          "driveSeconds": 3759.009213316385
+        },
+        {
+          "from": "4009",
+          "to": "231",
+          "distanceKm": 3.2043250402448957,
+          "driveSeconds": 272.91382352486016
+        },
+        {
+          "from": "H4-origin",
+          "to": "3124:u",
+          "distanceKm": 14.33779827672646,
+          "driveSeconds": 1477.417068293034
+        },
+        {
+          "from": "3124:u",
+          "to": "H4-destination",
+          "distanceKm": 114.36799206073633,
+          "driveSeconds": 4625.0588009499315
+        },
+        {
+          "from": "H4-origin",
+          "to": "3124:v",
+          "distanceKm": 14.226961752569792,
+          "driveSeconds": 1450.8163024954335
+        },
+        {
+          "from": "3124:v",
+          "to": "H4-destination",
+          "distanceKm": 114.47882858489301,
+          "driveSeconds": 4651.659566747534
+        },
+        {
+          "from": "H4-origin",
+          "to": "5785:u",
+          "distanceKm": 7.901630553142129,
+          "driveSeconds": 775.289394727319
+        },
+        {
+          "from": "5785:u",
+          "to": "H4-destination",
+          "distanceKm": 121.4921588669744,
+          "driveSeconds": 5718.160311412597
+        },
+        {
+          "from": "H4-origin",
+          "to": "5785:v",
+          "distanceKm": 7.660966757642238,
+          "driveSeconds": 725.4950676806255
+        },
+        {
+          "from": "5785:v",
+          "to": "H4-destination",
+          "distanceKm": 121.76415195668422,
+          "driveSeconds": 5768.4757356397
+        }
+      ],
+      "trips": [
+        {
+          "id": "H4",
+          "origin": "H4-origin",
+          "destination": "H4-destination",
+          "originName": "김천구미역",
+          "destinationName": "경주역",
+          "category": "고속도로",
+          "socLevels": [
+            8,
+            13,
+            25,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "osmExtract": "south-korea-261128.osm.pbf",
+        "stationSelection": "회차가 허용된 연결 충전소. 출발점·도착점에서 가까운 곳과 우회가 짧은 곳을 섞어 최대 5곳 사용. H4에는 출발지에 가까운 회차 제한 충전소 두 곳도 진입 방향별 노드로 추가했다. 각 노드에서는 해당 진입 방향과 이어지는 출차만 허용한다.",
+        "maxRoadExpansionsPerQuery": 115000,
+        "counts": {
+          "possiblePairs": 39,
+          "aerialSkipped": 2,
+          "queries": 41,
+          "cappedQueries": 0,
+          "routedPairs": 37,
+          "unresolvedPairs": 0,
+          "additionalEnergyLegs": 4
+        },
+        "originCoordinates": [
+          36.1132125,
+          128.181048
+        ],
+        "destinationCoordinates": [
+          35.79781092509158,
+          129.13971630636277
+        ],
+        "directionalStationVariants": [
+          {
+            "node": "3124:u",
+            "entryFrom": "u",
+            "osmNode": 5377465147
+          },
+          {
+            "node": "3124:v",
+            "entryFrom": "v",
+            "osmNode": 5377465149
+          },
+          {
+            "node": "5785:u",
+            "entryFrom": "u",
+            "osmNode": 14065637397
+          },
+          {
+            "node": "5785:v",
+            "entryFrom": "v",
+            "osmNode": 14065637398
+          }
+        ]
+      }
+    }
+  ]
+}

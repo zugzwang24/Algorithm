@@ -1,0 +1,13 @@
+{
+  "operator": "한국전력공사",
+  "paymentProfile": "한전 회원 안내가",
+  "asOf": "2026-09-10",
+  "sourceUrl": "https://ev.or.kr/nportal/evcarInfo/initEvcarChargePriceV2.do",
+  "tiers": [
+    { "ratedKwBelow": 30, "tenthsOfWonPerKwh": 2950 },
+    { "ratedKwBelow": 50, "tenthsOfWonPerKwh": 3072 },
+    { "ratedKwBelow": 100, "tenthsOfWonPerKwh": 3256 },
+    { "ratedKwBelow": 200, "tenthsOfWonPerKwh": 3484 },
+    { "ratedKwBelow": null, "tenthsOfWonPerKwh": 3931 }
+  ]
+}

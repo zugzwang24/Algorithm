@@ -1,0 +1,528 @@
+{
+  "settings": {
+    "batteryKwh": 60,
+    "socLevels": [
+      8
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "zeroWaitSeed": null,
+    "maxChargingStops": 1,
+    "maxCandidates": 12,
+    "energyKwhPerKm": 0.18,
+    "arrivalReservePercent": 5.0,
+    "maxVehicleChargeKw": 150,
+    "roadExpansionLimit": 320000,
+    "planExpansionLimit": 1900000
+  },
+  "trips": [
+    {
+      "id": "U1",
+      "category": "도심",
+      "origin": [
+        "서울시청",
+        37.566295,
+        126.977945
+      ],
+      "destination": [
+        "김포공항역",
+        37.5623275,
+        126.8019608
+      ],
+      "corridor": null
+    }
+  ],
+  "summary": {
+    "overall": {
+      "zeroWait": {
+        "tripSocCount": 1,
+        "noRouteCount": 0,
+        "noRouteWithSearchLimitCount": 0,
+        "directCount": 0,
+        "chargeCount": 1,
+        "chargeWithMultipleStationsCount": 1,
+        "chargingScenarioCount": 1,
+        "nearestOptimalCount": 0,
+        "meanGapSeconds": 88.16,
+        "medianGapSeconds": 88.16,
+        "meanPositiveGapSeconds": 88.16,
+        "maxGapSeconds": 88.16
+      },
+      "seededWait": {
+        "tripSocCount": 1,
+        "noRouteCount": 0,
+        "noRouteWithSearchLimitCount": 0,
+        "directCount": 0,
+        "chargeCount": 1,
+        "chargeWithMultipleStationsCount": 1,
+        "chargingScenarioCount": 10,
+        "nearestOptimalCount": 0,
+        "meanGapSeconds": 1000.94,
+        "medianGapSeconds": 1164.8,
+        "meanPositiveGapSeconds": 1000.94,
+        "maxGapSeconds": 1701.43
+      }
+    },
+    "byCategory": {
+      "도심": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 1,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 88.16,
+          "medianGapSeconds": 88.16,
+          "meanPositiveGapSeconds": 88.16,
+          "maxGapSeconds": 88.16
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 10,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 1000.94,
+          "medianGapSeconds": 1164.8,
+          "meanPositiveGapSeconds": 1000.94,
+          "maxGapSeconds": 1701.43
+        }
+      }
+    },
+    "bySoc": {
+      "8": {
+        "zeroWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 1,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 88.16,
+          "medianGapSeconds": 88.16,
+          "meanPositiveGapSeconds": 88.16,
+          "maxGapSeconds": 88.16
+        },
+        "seededWait": {
+          "tripSocCount": 1,
+          "noRouteCount": 0,
+          "noRouteWithSearchLimitCount": 0,
+          "directCount": 0,
+          "chargeCount": 1,
+          "chargeWithMultipleStationsCount": 1,
+          "chargingScenarioCount": 10,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": 1000.94,
+          "medianGapSeconds": 1164.8,
+          "meanPositiveGapSeconds": 1000.94,
+          "maxGapSeconds": 1701.43
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "tripId": "U1",
+      "category": "도심",
+      "socPercent": 8,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 5,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 1596.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "283",
+              "name": "국립현대미술관 서울관",
+              "energyKwh": 1.87,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 325.6,
+              "costWon": 609.9571
+            },
+            "firstLegKm": 1.539,
+            "totalKm": 20.407,
+            "driveSeconds": 1373.69,
+            "chargeSeconds": 134.88,
+            "totalSeconds": 1508.57
+          },
+          "gapSeconds": 88.16
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 600,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 2196.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4931",
+              "name": "서울서부지방검찰청",
+              "energyKwh": 1.65,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 325.6,
+              "costWon": 535.6608
+            },
+            "firstLegKm": 3.779,
+            "totalKm": 19.14,
+            "driveSeconds": 1432.78,
+            "chargeSeconds": 118.45,
+            "totalSeconds": 1551.23
+          },
+          "gapSeconds": 645.5
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 1440,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 3036.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "283",
+              "name": "국립현대미술관 서울관",
+              "energyKwh": 1.87,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 325.6,
+              "costWon": 609.9571
+            },
+            "firstLegKm": 1.539,
+            "totalKm": 20.407,
+            "driveSeconds": 1373.69,
+            "chargeSeconds": 134.88,
+            "totalSeconds": 1508.57
+          },
+          "gapSeconds": 1528.16
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 840,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 2436.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "283",
+              "name": "국립현대미술관 서울관",
+              "energyKwh": 1.87,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 325.6,
+              "costWon": 609.9571
+            },
+            "firstLegKm": 1.539,
+            "totalKm": 20.407,
+            "driveSeconds": 1373.69,
+            "chargeSeconds": 134.88,
+            "totalSeconds": 1508.57
+          },
+          "gapSeconds": 928.16
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 1596.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3995",
+              "name": "서부수도사업소",
+              "energyKwh": 1.76,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 612.7784
+            },
+            "firstLegKm": 3.972,
+            "totalKm": 19.771,
+            "driveSeconds": 1451.98,
+            "chargeSeconds": 63.32,
+            "totalSeconds": 1515.3
+          },
+          "gapSeconds": 81.43
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 1320,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 2916.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3995",
+              "name": "서부수도사업소",
+              "energyKwh": 1.76,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 612.7784
+            },
+            "firstLegKm": 3.972,
+            "totalKm": 19.771,
+            "driveSeconds": 1451.98,
+            "chargeSeconds": 63.32,
+            "totalSeconds": 1515.3
+          },
+          "gapSeconds": 1401.43
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 1620,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 3216.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3995",
+              "name": "서부수도사업소",
+              "energyKwh": 1.76,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 612.7784
+            },
+            "firstLegKm": 3.972,
+            "totalKm": 19.771,
+            "driveSeconds": 1451.98,
+            "chargeSeconds": 63.32,
+            "totalSeconds": 1515.3
+          },
+          "gapSeconds": 1701.43
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 1320,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 2916.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "283",
+              "name": "국립현대미술관 서울관",
+              "energyKwh": 1.87,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 325.6,
+              "costWon": 609.9571
+            },
+            "firstLegKm": 1.539,
+            "totalKm": 20.407,
+            "driveSeconds": 1373.69,
+            "chargeSeconds": 134.88,
+            "totalSeconds": 1508.57
+          },
+          "gapSeconds": 1408.16
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 1596.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4931",
+              "name": "서울서부지방검찰청",
+              "energyKwh": 1.65,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 325.6,
+              "costWon": 535.6608
+            },
+            "firstLegKm": 3.779,
+            "totalKm": 19.14,
+            "driveSeconds": 1432.78,
+            "chargeSeconds": 118.45,
+            "totalSeconds": 1551.23
+          },
+          "gapSeconds": 45.5
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 660,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 2256.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "3995",
+              "name": "서부수도사업소",
+              "energyKwh": 1.76,
+              "waitSeconds": 0,
+              "priceWonPerKwh": 348.4,
+              "costWon": 612.7784
+            },
+            "firstLegKm": 3.972,
+            "totalKm": 19.771,
+            "driveSeconds": 1451.98,
+            "chargeSeconds": 63.32,
+            "totalSeconds": 1515.3
+          },
+          "gapSeconds": 741.43
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "4793",
+              "name": "전국은행연합회",
+              "energyKwh": 1.81,
+              "waitSeconds": 1740,
+              "priceWonPerKwh": 348.4,
+              "costWon": 630.0476
+            },
+            "firstLegKm": 1.371,
+            "totalKm": 20.047,
+            "driveSeconds": 1531.63,
+            "chargeSeconds": 65.1,
+            "totalSeconds": 3336.73
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "283",
+              "name": "국립현대미술관 서울관",
+              "energyKwh": 1.87,
+              "waitSeconds": 300,
+              "priceWonPerKwh": 325.6,
+              "costWon": 609.9571
+            },
+            "firstLegKm": 1.539,
+            "totalKm": 20.407,
+            "driveSeconds": 1373.69,
+            "chargeSeconds": 134.88,
+            "totalSeconds": 1808.57
+          },
+          "gapSeconds": 1528.16
+        }
+      ]
+    }
+  ]
+}

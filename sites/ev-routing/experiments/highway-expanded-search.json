@@ -1,0 +1,4351 @@
+{
+  "settings": {
+    "batteryKwh": 60,
+    "socLevels": [
+      8,
+      13,
+      25,
+      45
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "zeroWaitSeed": null,
+    "maxChargingStops": 1,
+    "maxCandidates": 12,
+    "energyKwhPerKm": 0.18,
+    "arrivalReservePercent": 5.0,
+    "maxVehicleChargeKw": 150,
+    "roadExpansionLimit": 400000,
+    "planExpansionLimit": 1600000
+  },
+  "trips": [
+    {
+      "id": "H1",
+      "category": "고속도로",
+      "origin": [
+        "원주시청",
+        37.3419675,
+        127.9196252
+      ],
+      "destination": [
+        "강릉시청",
+        37.7519368,
+        128.8758645
+      ],
+      "corridor": "영동고속도로"
+    },
+    {
+      "id": "H2",
+      "category": "고속도로",
+      "origin": [
+        "진주역",
+        35.1501201,
+        128.1183494
+      ],
+      "destination": [
+        "순천역",
+        34.9458107,
+        127.5040597
+      ],
+      "corridor": "남해고속도로"
+    },
+    {
+      "id": "H3",
+      "category": "고속도로",
+      "origin": [
+        "전주역",
+        35.8500537,
+        127.1623649
+      ],
+      "destination": [
+        "광주송정역",
+        35.1377072,
+        126.7901098
+      ],
+      "corridor": "호남고속도로"
+    },
+    {
+      "id": "H4",
+      "category": "고속도로",
+      "origin": [
+        "김천구미역",
+        36.1130256,
+        128.1806889
+      ],
+      "destination": [
+        "경주역",
+        35.7982689,
+        129.1389632
+      ],
+      "corridor": "경부고속도로"
+    }
+  ],
+  "summary": {
+    "overall": {
+      "zeroWait": {
+        "tripSocCount": 16,
+        "noRouteCount": 4,
+        "noRouteWithSearchLimitCount": 4,
+        "directCount": 3,
+        "chargeCount": 9,
+        "chargeWithMultipleStationsCount": 9,
+        "chargingScenarioCount": 9,
+        "nearestOptimalCount": 3,
+        "meanGapSeconds": 30.01,
+        "medianGapSeconds": 31.94,
+        "meanPositiveGapSeconds": 45.01,
+        "maxGapSeconds": 58.08
+      },
+      "seededWait": {
+        "tripSocCount": 16,
+        "noRouteCount": 4,
+        "noRouteWithSearchLimitCount": 4,
+        "directCount": 3,
+        "chargeCount": 9,
+        "chargeWithMultipleStationsCount": 9,
+        "chargingScenarioCount": 90,
+        "nearestOptimalCount": 18,
+        "meanGapSeconds": 614.85,
+        "medianGapSeconds": 718.08,
+        "meanPositiveGapSeconds": 768.57,
+        "maxGapSeconds": 1771.94
+      }
+    },
+    "byCategory": {
+      "고속도로": {
+        "zeroWait": {
+          "tripSocCount": 16,
+          "noRouteCount": 4,
+          "noRouteWithSearchLimitCount": 4,
+          "directCount": 3,
+          "chargeCount": 9,
+          "chargeWithMultipleStationsCount": 9,
+          "chargingScenarioCount": 9,
+          "nearestOptimalCount": 3,
+          "meanGapSeconds": 30.01,
+          "medianGapSeconds": 31.94,
+          "meanPositiveGapSeconds": 45.01,
+          "maxGapSeconds": 58.08
+        },
+        "seededWait": {
+          "tripSocCount": 16,
+          "noRouteCount": 4,
+          "noRouteWithSearchLimitCount": 4,
+          "directCount": 3,
+          "chargeCount": 9,
+          "chargeWithMultipleStationsCount": 9,
+          "chargingScenarioCount": 90,
+          "nearestOptimalCount": 18,
+          "meanGapSeconds": 614.85,
+          "medianGapSeconds": 718.08,
+          "meanPositiveGapSeconds": 768.57,
+          "maxGapSeconds": 1771.94
+        }
+      }
+    },
+    "bySoc": {
+      "8": {
+        "zeroWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 0,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 3,
+          "nearestOptimalCount": 1,
+          "meanGapSeconds": 30.01,
+          "medianGapSeconds": 31.94,
+          "meanPositiveGapSeconds": 45.01,
+          "maxGapSeconds": 58.08
+        },
+        "seededWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 0,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 30,
+          "nearestOptimalCount": 6,
+          "meanGapSeconds": 614.85,
+          "medianGapSeconds": 718.08,
+          "meanPositiveGapSeconds": 768.57,
+          "maxGapSeconds": 1771.94
+        }
+      },
+      "13": {
+        "zeroWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 0,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 3,
+          "nearestOptimalCount": 1,
+          "meanGapSeconds": 30.01,
+          "medianGapSeconds": 31.94,
+          "meanPositiveGapSeconds": 45.01,
+          "maxGapSeconds": 58.08
+        },
+        "seededWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 0,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 30,
+          "nearestOptimalCount": 6,
+          "meanGapSeconds": 614.85,
+          "medianGapSeconds": 718.08,
+          "meanPositiveGapSeconds": 768.57,
+          "maxGapSeconds": 1771.94
+        }
+      },
+      "25": {
+        "zeroWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 0,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 3,
+          "nearestOptimalCount": 1,
+          "meanGapSeconds": 30.01,
+          "medianGapSeconds": 31.94,
+          "meanPositiveGapSeconds": 45.01,
+          "maxGapSeconds": 58.08
+        },
+        "seededWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 0,
+          "chargeCount": 3,
+          "chargeWithMultipleStationsCount": 3,
+          "chargingScenarioCount": 30,
+          "nearestOptimalCount": 6,
+          "meanGapSeconds": 614.85,
+          "medianGapSeconds": 718.08,
+          "meanPositiveGapSeconds": 768.57,
+          "maxGapSeconds": 1771.94
+        }
+      },
+      "45": {
+        "zeroWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 3,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        },
+        "seededWait": {
+          "tripSocCount": 4,
+          "noRouteCount": 1,
+          "noRouteWithSearchLimitCount": 1,
+          "directCount": 3,
+          "chargeCount": 0,
+          "chargeWithMultipleStationsCount": 0,
+          "chargingScenarioCount": 0,
+          "nearestOptimalCount": 0,
+          "meanGapSeconds": null,
+          "medianGapSeconds": null,
+          "meanPositiveGapSeconds": null,
+          "maxGapSeconds": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "tripId": "H1",
+      "category": "고속도로",
+      "socPercent": 8,
+      "outcome": "charge",
+      "candidateCount": 10,
+      "feasibleStationCount": 4,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 20.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1442.04,
+            "totalSeconds": 6561.17
+          },
+          "gapSeconds": 31.94
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 8333.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2093",
+              "name": "기후변화대응교육연구센터",
+              "energyKwh": 21.84,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 8.297,
+            "totalKm": 131.36,
+            "driveSeconds": 5950.31,
+            "chargeSeconds": 1572.83,
+            "totalSeconds": 7523.13
+          },
+          "gapSeconds": 809.98
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 20.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1442.04,
+            "totalSeconds": 6561.17
+          },
+          "gapSeconds": 31.94
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 8273.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 20.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1442.04,
+            "totalSeconds": 6561.17
+          },
+          "gapSeconds": 1711.94
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 7433.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 7433.11
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 8333.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 20.03,
+              "waitSeconds": 240
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1442.04,
+            "totalSeconds": 6801.17
+          },
+          "gapSeconds": 1531.94
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 7433.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4600",
+              "name": "원주시립도서관",
+              "energyKwh": 20.84,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.51,
+            "totalKm": 125.763,
+            "driveSeconds": 5580.29,
+            "chargeSeconds": 1500.29,
+            "totalSeconds": 7080.59
+          },
+          "gapSeconds": 352.52
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 8333.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 20.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1442.04,
+            "totalSeconds": 6561.17
+          },
+          "gapSeconds": 1771.94
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 20.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1444.52,
+            "totalSeconds": 6593.11
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H1",
+      "category": "고속도로",
+      "socPercent": 13,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 4,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 17.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1226.04,
+            "totalSeconds": 6345.17
+          },
+          "gapSeconds": 31.94
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 8117.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2093",
+              "name": "기후변화대응교육연구센터",
+              "energyKwh": 18.84,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 8.297,
+            "totalKm": 131.36,
+            "driveSeconds": 5950.31,
+            "chargeSeconds": 1356.83,
+            "totalSeconds": 7307.13
+          },
+          "gapSeconds": 809.98
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 17.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1226.04,
+            "totalSeconds": 6345.17
+          },
+          "gapSeconds": 31.94
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 8057.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 17.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1226.04,
+            "totalSeconds": 6345.17
+          },
+          "gapSeconds": 1711.94
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 7217.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 7217.11
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 8117.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 17.03,
+              "waitSeconds": 240
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1226.04,
+            "totalSeconds": 6585.17
+          },
+          "gapSeconds": 1531.94
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 7217.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4600",
+              "name": "원주시립도서관",
+              "energyKwh": 17.84,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.51,
+            "totalKm": 125.763,
+            "driveSeconds": 5580.29,
+            "chargeSeconds": 1284.29,
+            "totalSeconds": 6864.59
+          },
+          "gapSeconds": 352.52
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 8117.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 17.03,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 1226.04,
+            "totalSeconds": 6345.17
+          },
+          "gapSeconds": 1771.94
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 17.06,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 1228.52,
+            "totalSeconds": 6377.11
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H1",
+      "category": "고속도로",
+      "socPercent": 25,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 4,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 9.83,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 707.64,
+            "totalSeconds": 5826.77
+          },
+          "gapSeconds": 31.94
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 7598.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2093",
+              "name": "기후변화대응교육연구센터",
+              "energyKwh": 11.64,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 8.297,
+            "totalKm": 131.36,
+            "driveSeconds": 5950.31,
+            "chargeSeconds": 838.43,
+            "totalSeconds": 6788.73
+          },
+          "gapSeconds": 809.98
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 9.83,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 707.64,
+            "totalSeconds": 5826.77
+          },
+          "gapSeconds": 31.94
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 7538.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 9.83,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 707.64,
+            "totalSeconds": 5826.77
+          },
+          "gapSeconds": 1711.94
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 6698.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 6698.71
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 7598.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 9.83,
+              "waitSeconds": 240
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 707.64,
+            "totalSeconds": 6066.77
+          },
+          "gapSeconds": 1531.94
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 840
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 6698.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4600",
+              "name": "원주시립도서관",
+              "energyKwh": 10.64,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.51,
+            "totalKm": 125.763,
+            "driveSeconds": 5580.29,
+            "chargeSeconds": 765.89,
+            "totalSeconds": 6346.19
+          },
+          "gapSeconds": 352.52
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 1740
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 7598.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "44",
+              "name": "원주지사(공용)",
+              "energyKwh": 9.83,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 5.009,
+            "totalKm": 121.268,
+            "driveSeconds": 5119.13,
+            "chargeSeconds": 707.64,
+            "totalSeconds": 5826.77
+          },
+          "gapSeconds": 1771.94
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "2096",
+              "name": "차량등록사업소",
+              "energyKwh": 9.86,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 0.831,
+            "totalKm": 121.46,
+            "driveSeconds": 5148.6,
+            "chargeSeconds": 710.12,
+            "totalSeconds": 5858.71
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H1",
+      "category": "고속도로",
+      "socPercent": 45,
+      "outcome": "direct",
+      "candidateCount": 0,
+      "feasibleStationCount": 0,
+      "searchLimited": false,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 121.098,
+            "totalKm": 121.098,
+            "driveSeconds": 5083.06,
+            "chargeSeconds": 0,
+            "totalSeconds": 5083.06
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H2",
+      "category": "고속도로",
+      "socPercent": 8,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 6,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4305.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4247.75
+          },
+          "gapSeconds": 58.08
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4305.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4211",
+              "name": "한국세라믹기술원",
+              "energyKwh": 13.64,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.262,
+            "totalKm": 85.797,
+            "driveSeconds": 3771.16,
+            "chargeSeconds": 491.16,
+            "totalSeconds": 4262.32
+          },
+          "gapSeconds": 43.51
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4305.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4211",
+              "name": "한국세라믹기술원",
+              "energyKwh": 13.64,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.262,
+            "totalKm": 85.797,
+            "driveSeconds": 3771.16,
+            "chargeSeconds": 491.16,
+            "totalSeconds": 4262.32
+          },
+          "gapSeconds": 43.51
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 660
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4965.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4247.75
+          },
+          "gapSeconds": 718.08
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4605.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5099",
+              "name": "국민건강보험공단",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.284,
+            "totalKm": 87.043,
+            "driveSeconds": 3751.63,
+            "chargeSeconds": 499.24,
+            "totalSeconds": 4250.87
+          },
+          "gapSeconds": 354.96
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4605.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4247.75
+          },
+          "gapSeconds": 358.08
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 5025.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4607.75
+          },
+          "gapSeconds": 418.08
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4305.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5099",
+              "name": "국민건강보험공단",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.284,
+            "totalKm": 87.043,
+            "driveSeconds": 3751.63,
+            "chargeSeconds": 499.24,
+            "totalSeconds": 4250.87
+          },
+          "gapSeconds": 54.96
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 660
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 4965.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4247.75
+          },
+          "gapSeconds": 718.08
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 5025.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4247.75
+          },
+          "gapSeconds": 778.08
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 13.58,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 488.91,
+            "totalSeconds": 5025.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 13.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 499.15,
+            "totalSeconds": 4247.75
+          },
+          "gapSeconds": 778.08
+        }
+      ]
+    },
+    {
+      "tripId": "H2",
+      "category": "고속도로",
+      "socPercent": 13,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 6,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4197.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4139.75
+          },
+          "gapSeconds": 58.08
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4197.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4211",
+              "name": "한국세라믹기술원",
+              "energyKwh": 10.64,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.262,
+            "totalKm": 85.797,
+            "driveSeconds": 3771.16,
+            "chargeSeconds": 383.16,
+            "totalSeconds": 4154.32
+          },
+          "gapSeconds": 43.51
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4197.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4211",
+              "name": "한국세라믹기술원",
+              "energyKwh": 10.64,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.262,
+            "totalKm": 85.797,
+            "driveSeconds": 3771.16,
+            "chargeSeconds": 383.16,
+            "totalSeconds": 4154.32
+          },
+          "gapSeconds": 43.51
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 660
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4857.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4139.75
+          },
+          "gapSeconds": 718.08
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4497.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5099",
+              "name": "국민건강보험공단",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.284,
+            "totalKm": 87.043,
+            "driveSeconds": 3751.63,
+            "chargeSeconds": 391.24,
+            "totalSeconds": 4142.87
+          },
+          "gapSeconds": 354.96
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4497.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4139.75
+          },
+          "gapSeconds": 358.08
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4917.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4499.75
+          },
+          "gapSeconds": 418.08
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4197.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5099",
+              "name": "국민건강보험공단",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.284,
+            "totalKm": 87.043,
+            "driveSeconds": 3751.63,
+            "chargeSeconds": 391.24,
+            "totalSeconds": 4142.87
+          },
+          "gapSeconds": 54.96
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 660
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4857.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4139.75
+          },
+          "gapSeconds": 718.08
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4917.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4139.75
+          },
+          "gapSeconds": 778.08
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 10.58,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 380.91,
+            "totalSeconds": 4917.83
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 10.87,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 391.15,
+            "totalSeconds": 4139.75
+          },
+          "gapSeconds": 778.08
+        }
+      ]
+    },
+    {
+      "tripId": "H2",
+      "category": "고속도로",
+      "socPercent": 25,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 5,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 3938.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 3880.55
+          },
+          "gapSeconds": 58.08
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 3938.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4211",
+              "name": "한국세라믹기술원",
+              "energyKwh": 3.44,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.262,
+            "totalKm": 85.797,
+            "driveSeconds": 3771.16,
+            "chargeSeconds": 123.96,
+            "totalSeconds": 3895.12
+          },
+          "gapSeconds": 43.51
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 3938.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4211",
+              "name": "한국세라믹기술원",
+              "energyKwh": 3.44,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.262,
+            "totalKm": 85.797,
+            "driveSeconds": 3771.16,
+            "chargeSeconds": 123.96,
+            "totalSeconds": 3895.12
+          },
+          "gapSeconds": 43.51
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 660
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4598.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 3880.55
+          },
+          "gapSeconds": 718.08
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4238.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5099",
+              "name": "국민건강보험공단",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.284,
+            "totalKm": 87.043,
+            "driveSeconds": 3751.63,
+            "chargeSeconds": 132.04,
+            "totalSeconds": 3883.67
+          },
+          "gapSeconds": 354.96
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 300
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4238.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 3880.55
+          },
+          "gapSeconds": 358.08
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4658.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 4240.55
+          },
+          "gapSeconds": 418.08
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 3938.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5099",
+              "name": "국민건강보험공단",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.284,
+            "totalKm": 87.043,
+            "driveSeconds": 3751.63,
+            "chargeSeconds": 132.04,
+            "totalSeconds": 3883.67
+          },
+          "gapSeconds": 54.96
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 660
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4598.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 3880.55
+          },
+          "gapSeconds": 718.08
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4658.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 3880.55
+          },
+          "gapSeconds": 778.08
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "4208",
+              "name": "농업기술센터",
+              "energyKwh": 3.38,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 3.118,
+            "totalKm": 85.449,
+            "driveSeconds": 3816.92,
+            "chargeSeconds": 121.71,
+            "totalSeconds": 4658.63
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "4212",
+              "name": "한국세라믹기술원 세라믹섬유융복합센터",
+              "energyKwh": 3.67,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.277,
+            "totalKm": 87.03,
+            "driveSeconds": 3748.6,
+            "chargeSeconds": 131.95,
+            "totalSeconds": 3880.55
+          },
+          "gapSeconds": 778.08
+        }
+      ]
+    },
+    {
+      "tripId": "H2",
+      "category": "고속도로",
+      "socPercent": 45,
+      "outcome": "direct",
+      "candidateCount": 0,
+      "feasibleStationCount": 0,
+      "searchLimited": false,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 79.632,
+            "totalKm": 79.632,
+            "driveSeconds": 3231.65,
+            "chargeSeconds": 0,
+            "totalSeconds": 3231.65
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H3",
+      "category": "고속도로",
+      "socPercent": 8,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 2,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6081.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6081.33
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1140
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7221.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6082.59
+          },
+          "gapSeconds": 1138.74
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1500
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7581.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6082.59
+          },
+          "gapSeconds": 1498.74
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 420
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6501.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 420
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6501.33
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1080
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7161.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6442.59
+          },
+          "gapSeconds": 718.74
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7761.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6802.59
+          },
+          "gapSeconds": 958.74
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1080
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7161.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6442.59
+          },
+          "gapSeconds": 718.74
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1200
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7281.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6082.59
+          },
+          "gapSeconds": 1198.74
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 780
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6861.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6082.59
+          },
+          "gapSeconds": 778.74
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 1440
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 7521.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 16.59,
+              "waitSeconds": 480
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 597.39,
+            "totalSeconds": 6562.59
+          },
+          "gapSeconds": 958.74
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6081.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 16.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 596.39,
+            "totalSeconds": 6081.33
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H3",
+      "category": "고속도로",
+      "socPercent": 13,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 2,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 5973.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 5973.33
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1140
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7113.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 5974.59
+          },
+          "gapSeconds": 1138.74
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1500
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7473.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 5974.59
+          },
+          "gapSeconds": 1498.74
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 420
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 6393.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 420
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 6393.33
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1080
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7053.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 6334.59
+          },
+          "gapSeconds": 718.74
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7653.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 6694.59
+          },
+          "gapSeconds": 958.74
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1080
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7053.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 6334.59
+          },
+          "gapSeconds": 718.74
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1200
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7173.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 5974.59
+          },
+          "gapSeconds": 1198.74
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 780
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 6753.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 5974.59
+          },
+          "gapSeconds": 778.74
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 1440
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 7413.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 13.59,
+              "waitSeconds": 480
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 489.39,
+            "totalSeconds": 6454.59
+          },
+          "gapSeconds": 958.74
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 5973.33
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 13.57,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 488.39,
+            "totalSeconds": 5973.33
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H3",
+      "category": "고속도로",
+      "socPercent": 25,
+      "outcome": "charge",
+      "candidateCount": 12,
+      "feasibleStationCount": 2,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 5714.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 5714.13
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1140
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6854.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 5715.39
+          },
+          "gapSeconds": 1138.74
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1500
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 7214.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 5715.39
+          },
+          "gapSeconds": 1498.74
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 420
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6134.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 420
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6134.13
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1080
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6794.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 6075.39
+          },
+          "gapSeconds": 718.74
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1680
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 7394.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 720
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 6435.39
+          },
+          "gapSeconds": 958.74
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1080
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6794.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 360
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 6075.39
+          },
+          "gapSeconds": 718.74
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1200
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6914.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 5715.39
+          },
+          "gapSeconds": 1198.74
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 780
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 6494.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 5715.39
+          },
+          "gapSeconds": 778.74
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 1440
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 7154.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5118",
+              "name": "전주시온성교회",
+              "energyKwh": 6.39,
+              "waitSeconds": 480
+            },
+            "firstLegKm": 4.702,
+            "totalKm": 102.19,
+            "driveSeconds": 5485.2,
+            "chargeSeconds": 230.19,
+            "totalSeconds": 6195.39
+          },
+          "gapSeconds": 958.74
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 5714.13
+          },
+          "fastest": {
+            "stop": {
+              "stationId": "5011",
+              "name": "노송천공영주차장",
+              "energyKwh": 6.37,
+              "waitSeconds": 0
+            },
+            "firstLegKm": 4.487,
+            "totalKm": 102.036,
+            "driveSeconds": 5484.94,
+            "chargeSeconds": 229.19,
+            "totalSeconds": 5714.13
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H3",
+      "category": "고속도로",
+      "socPercent": 45,
+      "outcome": "direct",
+      "candidateCount": 0,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 1,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 2,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 3,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 4,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 5,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 6,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 7,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 8,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 9,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        },
+        {
+          "seed": 10,
+          "nearest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "fastest": {
+            "stop": null,
+            "firstLegKm": 101.462,
+            "totalKm": 101.462,
+            "driveSeconds": 5060.56,
+            "chargeSeconds": 0,
+            "totalSeconds": 5060.56
+          },
+          "gapSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 8,
+      "outcome": "no_route",
+      "candidateCount": 5,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 1,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 2,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 3,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 4,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 5,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 6,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 7,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 8,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 9,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 10,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 13,
+      "outcome": "no_route",
+      "candidateCount": 12,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 1,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 2,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 3,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 4,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 5,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 6,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 7,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 8,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 9,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 10,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 25,
+      "outcome": "no_route",
+      "candidateCount": 12,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 1,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 2,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 3,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 4,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 5,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 6,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 7,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 8,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 9,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 10,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        }
+      ]
+    },
+    {
+      "tripId": "H4",
+      "category": "고속도로",
+      "socPercent": 45,
+      "outcome": "no_route",
+      "candidateCount": 12,
+      "feasibleStationCount": 0,
+      "searchLimited": true,
+      "scenarios": [
+        {
+          "seed": null,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 1,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 2,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 3,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 4,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 5,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 6,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 7,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 8,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 9,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        },
+        {
+          "seed": 10,
+          "nearest": null,
+          "fastest": null,
+          "gapSeconds": null
+        }
+      ]
+    }
+  ]
+}
