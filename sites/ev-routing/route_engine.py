@@ -782,6 +782,8 @@ class EVRouter:
             arrive_energy = max(0, initial - option.first.metres * vehicle.energy_per_m)
             stop.update(lat=station["lat"], lon=station["lon"], powerKw=station["powerKw"],
                         effectivePowerKw=vehicle.charge_power_kw(station["powerKw"]),
+                        entrySide=option.first.entry_side,
+                        arrivalSocLowerBoundPercent=math.floor(arrive_energy / battery * 100 * 10000) / 10000,
                         approachPointCount=len(option.first.geometry), approachSeconds=round(option.first.seconds, 2),
                         arrivalSocPercent=round(arrive_energy / battery * 100, 2),
                         departureSocPercent=round((arrive_energy + option.charge_kwh) / battery * 100, 2))

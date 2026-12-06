@@ -1,0 +1,207 @@
+{
+  "scope": "Two named seed-2 trips from slide 6; simulated elapsed time, one charging visit, actual arrival wait applied, 120s queue updates; no reserve-aware policy. Positive savedSeconds means earlier than holding. The same-station route can still improve after the change budget is exhausted.",
+  "archive": "queue-policy-finish.json",
+  "cases": [
+    {
+      "id": "daejeon-airport",
+      "model": "independent",
+      "seed": 2,
+      "trip": {
+        "origin": {
+          "label": "대전역",
+          "englishLabel": "Daejeon Station",
+          "lat": 36.332514,
+          "lon": 127.434086
+        },
+        "destination": {
+          "label": "청주국제공항",
+          "englishLabel": "Cheongju International Airport",
+          "lat": 36.7245289,
+          "lon": 127.4960386
+        },
+        "socPercent": 13,
+        "batteryKwh": 35.2,
+        "vehicleProfile": "ray-ev"
+      },
+      "policies": {
+        "baseline": {
+          "switchControl": {},
+          "savedSeconds": -714.29,
+          "replan": {
+            "totalSeconds": 4216.83,
+            "driveSeconds": 3260.18,
+            "waitSeconds": 0,
+            "chargeSeconds": 956.65,
+            "costWon": 3865.0601,
+            "station": "남선공원 공영주차장",
+            "stationId": "5791",
+            "energyKwh": 9.83,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 896.64,
+            "checks": 7,
+            "diversions": 5,
+            "events": [
+              {
+                "clockSeconds": 240,
+                "from": "5791",
+                "fromName": "남선공원 공영주차장",
+                "to": "46",
+                "toName": "대전충남직할(공용)",
+                "estimatedSavingSeconds": 39.2
+              },
+              {
+                "clockSeconds": 360,
+                "from": "46",
+                "fromName": "대전충남직할(공용)",
+                "to": "448",
+                "toName": "대전 서구청 부설주차장",
+                "estimatedSavingSeconds": 97.19
+              },
+              {
+                "clockSeconds": 480,
+                "from": "448",
+                "fromName": "대전 서구청 부설주차장",
+                "to": "5226",
+                "toName": "대전지방기상청",
+                "estimatedSavingSeconds": 1325.34
+              },
+              {
+                "clockSeconds": 600,
+                "from": "5226",
+                "fromName": "대전지방기상청",
+                "to": "446",
+                "toName": "대전광역시청 부설주차장",
+                "estimatedSavingSeconds": 802.54
+              },
+              {
+                "clockSeconds": 720,
+                "from": "446",
+                "fromName": "대전광역시청 부설주차장",
+                "to": "5791",
+                "toName": "남선공원 공영주차장",
+                "estimatedSavingSeconds": 1161.44
+              }
+            ]
+          }
+        },
+        "threeMinutes": {
+          "switchControl": {
+            "minSavingSeconds": 180
+          },
+          "savedSeconds": 0,
+          "replan": {
+            "totalSeconds": 3502.54,
+            "driveSeconds": 2707.5,
+            "waitSeconds": 0,
+            "chargeSeconds": 795.04,
+            "costWon": 3212.0969,
+            "station": "남선공원 공영주차장",
+            "stationId": "5791",
+            "energyKwh": 8.17,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 343.96,
+            "checks": 2,
+            "diversions": 0,
+            "events": []
+          }
+        },
+        "oneSwitch": {
+          "switchControl": {
+            "maxStationChanges": 1
+          },
+          "savedSeconds": -1147.93,
+          "replan": {
+            "totalSeconds": 4650.47,
+            "driveSeconds": 2602.76,
+            "waitSeconds": 1200,
+            "chargeSeconds": 847.71,
+            "costWon": 3035.4739,
+            "station": "대전충남직할(공용)",
+            "stationId": "46",
+            "energyKwh": 8.71,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 485.45,
+            "checks": 4,
+            "diversions": 1,
+            "events": [
+              {
+                "clockSeconds": 240,
+                "from": "5791",
+                "fromName": "남선공원 공영주차장",
+                "to": "46",
+                "toName": "대전충남직할(공용)",
+                "estimatedSavingSeconds": 39.2
+              },
+              {
+                "clockSeconds": 360,
+                "from": "46",
+                "fromName": "대전충남직할(공용)",
+                "to": "46",
+                "toName": "대전충남직할(공용)",
+                "estimatedSavingSeconds": 12.86
+              }
+            ]
+          }
+        },
+        "threeMinutesOneSwitch": {
+          "switchControl": {
+            "minSavingSeconds": 180,
+            "maxStationChanges": 1
+          },
+          "savedSeconds": 0,
+          "replan": {
+            "totalSeconds": 3502.54,
+            "driveSeconds": 2707.5,
+            "waitSeconds": 0,
+            "chargeSeconds": 795.04,
+            "costWon": 3212.0969,
+            "station": "남선공원 공영주차장",
+            "stationId": "5791",
+            "energyKwh": 8.17,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 343.96,
+            "checks": 2,
+            "diversions": 0,
+            "events": []
+          }
+        },
+        "fiveMinutes": {
+          "switchControl": {
+            "minSavingSeconds": 300
+          },
+          "savedSeconds": 0,
+          "replan": {
+            "totalSeconds": 3502.54,
+            "driveSeconds": 2707.5,
+            "waitSeconds": 0,
+            "chargeSeconds": 795.04,
+            "costWon": 3212.0969,
+            "station": "남선공원 공영주차장",
+            "stationId": "5791",
+            "energyKwh": 8.17,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 343.96,
+            "checks": 2,
+            "diversions": 0,
+            "events": []
+          }
+        }
+      },
+      "hold": {
+        "totalSeconds": 3502.54,
+        "driveSeconds": 2707.5,
+        "waitSeconds": 0,
+        "chargeSeconds": 795.04,
+        "costWon": 3212.0969,
+        "station": "남선공원 공영주차장",
+        "stationId": "5791",
+        "energyKwh": 8.17,
+        "arrivalSocPercent": 5,
+        "stationArrivalSeconds": 343.96,
+        "checks": 0,
+        "diversions": 0,
+        "events": []
+      }
+    }
+  ]
+}

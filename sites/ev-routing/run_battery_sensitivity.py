@@ -89,13 +89,14 @@ def validate_plan(problem, seed, result):
     model = problem["batteryModel"]
     grid = Fraction(str(model["socStepPercent"]))
     cap = Fraction(str(VEHICLE.battery_kwh))
+    km_per_kwh = Fraction(str(1 / (1_000 * VEHICLE.energy_per_m)))
     node = problem["origin"]
     soc = Fraction(str(problem["initialSocPercent"]))
     elapsed = Fraction(0)
     visits = 0
     stop_log = []
     for i, step in enumerate(result["steps"]):
-        if step["from"] != node or step["startSocPercent"] != soc:
+        if step["from"] != node or Fraction(str(step["startSocPercent"])) != soc:
             raise AssertionError("Disconnected reconstructed states")
         departure = Fraction(str(step["departureSocPercent"]))
         if not soc <= departure <= 100 or (departure - soc) % grid != 0:
@@ -115,7 +116,7 @@ def validate_plan(problem, seed, result):
                 start = upper
             charge = step["charge"]
             if (charge["stationId"] != station["stationId"] or charge["waitSeconds"] != wait
-                    or charge["energyKwh"] != round(float((departure - soc) * cap / 100), 3)
+                    or Fraction(str(charge["energyKwh"])) != (departure - soc) * cap / 100
                     or charge["chargeSeconds"] != round(float(charge_seconds), 2)):
                 raise AssertionError("Invalid reconstructed charge")
             stop_log.append([station["stationId"], float(soc), float(departure), station["powerKw"]])
@@ -127,10 +128,10 @@ def validate_plan(problem, seed, result):
                       and r["driveSeconds"] == step["driveSeconds"] for r in problem["legs"])
         if not matched:
             raise AssertionError("Unrecorded road leg")
-        raw_kwh = step["distanceKm"] * 1000 * VEHICLE.energy_per_m
-        used = math.ceil(raw_kwh / (float(cap) / 100 * float(grid))) * grid
+        raw_kwh = Fraction(str(step["distanceKm"])) / km_per_kwh
+        used = math.ceil(raw_kwh / (cap * grid / 100)) * grid
         soc = departure - used
-        if soc < 0 or soc != step["arrivalSocPercent"]:
+        if soc < 0 or soc != Fraction(str(step["arrivalSocPercent"])):
             raise AssertionError("Invalid reconstructed arrival charge")
         elapsed += Fraction(str(float(step["driveSeconds"])))
         node = step["to"]

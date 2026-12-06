@@ -1,0 +1,226 @@
+{
+  "scope": "Two named seed-2 trips from slide 6; simulated elapsed time, one charging visit, actual arrival wait applied, 120s queue updates; no reserve-aware policy. Positive savedSeconds means earlier than holding. The same-station route can still improve after the change budget is exhausted.",
+  "archive": "queue-policy-finish.json",
+  "cases": [
+    {
+      "id": "seoul-gocheok",
+      "model": "persistent",
+      "seed": 2,
+      "trip": {
+        "origin": {
+          "label": "서울역",
+          "englishLabel": "Seoul Station",
+          "lat": 37.554722,
+          "lon": 126.970833
+        },
+        "destination": {
+          "label": "고척스카이돔",
+          "englishLabel": "Gocheok Sky Dome",
+          "lat": 37.4985266,
+          "lon": 126.8662741
+        },
+        "socPercent": 9,
+        "batteryKwh": 35.2,
+        "vehicleProfile": "ray-ev"
+      },
+      "policies": {
+        "baseline": {
+          "switchControl": {},
+          "savedSeconds": 255.17,
+          "replan": {
+            "totalSeconds": 1567.13,
+            "driveSeconds": 1027.45,
+            "waitSeconds": 384.82,
+            "chargeSeconds": 154.86,
+            "costWon": 518.2282,
+            "station": "서울서부지방검찰청",
+            "stationId": "4931",
+            "energyKwh": 1.59,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 335.18,
+            "checks": 2,
+            "diversions": 1,
+            "events": [
+              {
+                "clockSeconds": 120,
+                "from": "283",
+                "fromName": "국립현대미술관 서울관",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 183.1
+              },
+              {
+                "clockSeconds": 240,
+                "from": "4931",
+                "fromName": "서울서부지방검찰청",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 2.63
+              }
+            ]
+          }
+        },
+        "threeMinutes": {
+          "switchControl": {
+            "minSavingSeconds": 180
+          },
+          "savedSeconds": 255.17,
+          "replan": {
+            "totalSeconds": 1567.13,
+            "driveSeconds": 1027.45,
+            "waitSeconds": 384.82,
+            "chargeSeconds": 154.86,
+            "costWon": 518.2282,
+            "station": "서울서부지방검찰청",
+            "stationId": "4931",
+            "energyKwh": 1.59,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 335.18,
+            "checks": 2,
+            "diversions": 1,
+            "events": [
+              {
+                "clockSeconds": 120,
+                "from": "283",
+                "fromName": "국립현대미술관 서울관",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 183.1
+              },
+              {
+                "clockSeconds": 240,
+                "from": "4931",
+                "fromName": "서울서부지방검찰청",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 2.63
+              }
+            ]
+          }
+        },
+        "oneSwitch": {
+          "switchControl": {
+            "maxStationChanges": 1
+          },
+          "savedSeconds": 255.17,
+          "replan": {
+            "totalSeconds": 1567.13,
+            "driveSeconds": 1027.45,
+            "waitSeconds": 384.82,
+            "chargeSeconds": 154.86,
+            "costWon": 518.2282,
+            "station": "서울서부지방검찰청",
+            "stationId": "4931",
+            "energyKwh": 1.59,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 335.18,
+            "checks": 2,
+            "diversions": 1,
+            "events": [
+              {
+                "clockSeconds": 120,
+                "from": "283",
+                "fromName": "국립현대미술관 서울관",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 183.1
+              },
+              {
+                "clockSeconds": 240,
+                "from": "4931",
+                "fromName": "서울서부지방검찰청",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 2.63
+              }
+            ]
+          }
+        },
+        "threeMinutesOneSwitch": {
+          "switchControl": {
+            "minSavingSeconds": 180,
+            "maxStationChanges": 1
+          },
+          "savedSeconds": 255.17,
+          "replan": {
+            "totalSeconds": 1567.13,
+            "driveSeconds": 1027.45,
+            "waitSeconds": 384.82,
+            "chargeSeconds": 154.86,
+            "costWon": 518.2282,
+            "station": "서울서부지방검찰청",
+            "stationId": "4931",
+            "energyKwh": 1.59,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 335.18,
+            "checks": 2,
+            "diversions": 1,
+            "events": [
+              {
+                "clockSeconds": 120,
+                "from": "283",
+                "fromName": "국립현대미술관 서울관",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 183.1
+              },
+              {
+                "clockSeconds": 240,
+                "from": "4931",
+                "fromName": "서울서부지방검찰청",
+                "to": "4931",
+                "toName": "서울서부지방검찰청",
+                "estimatedSavingSeconds": 2.63
+              }
+            ]
+          }
+        },
+        "fiveMinutes": {
+          "switchControl": {
+            "minSavingSeconds": 300
+          },
+          "savedSeconds": -0.07,
+          "replan": {
+            "totalSeconds": 1822.37,
+            "driveSeconds": 1264.49,
+            "waitSeconds": 342.32,
+            "chargeSeconds": 215.56,
+            "costWon": 721.3677,
+            "station": "국립현대미술관 서울관",
+            "stationId": "283",
+            "energyKwh": 2.22,
+            "arrivalSocPercent": 5,
+            "stationArrivalSeconds": 257.68,
+            "checks": 2,
+            "diversions": 0,
+            "events": [
+              {
+                "clockSeconds": 120,
+                "from": "283",
+                "fromName": "국립현대미술관 서울관",
+                "to": "283",
+                "toName": "국립현대미술관 서울관",
+                "estimatedSavingSeconds": 7.99
+              }
+            ]
+          }
+        }
+      },
+      "hold": {
+        "totalSeconds": 1822.3,
+        "driveSeconds": 1272.54,
+        "waitSeconds": 334.27,
+        "chargeSeconds": 215.49,
+        "costWon": 721.1415,
+        "station": "국립현대미술관 서울관",
+        "stationId": "283",
+        "energyKwh": 2.21,
+        "arrivalSocPercent": 5,
+        "stationArrivalSeconds": 265.73,
+        "checks": 0,
+        "diversions": 0,
+        "events": []
+      }
+    }
+  ]
+}

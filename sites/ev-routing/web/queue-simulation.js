@@ -1,7 +1,7 @@
 import { mountQueueAutoplay } from './queue-autoplay.js';
 import { canUpdateWait, keepPlan, pointOnPath, preparePath, replan } from './queue-route.js';
 import { finishPair, queueRoads } from './queue-complete.js';
-import { renderFinished, renderRunSettings } from './queue-finish-view.js';
+import { renderFinished, renderRunSettings, finishSummary } from './queue-finish-view.js';
 
 const algorithmLabels = { dijkstra: '다익스트라', astar: '표준 A*', greedy: 'Greedy Best-First' };
 const won = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 0 });
@@ -70,6 +70,7 @@ export function mountQueueSimulation(panel, { request, time, draw, showMap, show
   let completed;
   let english = false;
   const model = get('model');
+  const safety = get('finish-safety');
   function resetFinish() {
     finishRequest?.abort();
     finishRequest = undefined;
@@ -87,33 +88,37 @@ export function mountQueueSimulation(panel, { request, time, draw, showMap, show
     if (completed) {
       renderFinished(completed,get('finish-results'),{ english, element, time });
       renderRunSettings(completed,get('finish-inputs'),comparison.trip,{ english, element });
+      get('finish-status').textContent = finishSummary(completed, { english, time });
     }
   });
   model.addEventListener('change', () => { autoplay.reset(); resetFinish(); updateMapButton(); });
+  safety.addEventListener('change', resetFinish);
   get('finish-run').addEventListener('click', async () => {
     if (!comparison || finishRequest) return;
     const controller = new AbortController();
     const { signal } = controller;
     finishRequest = controller;
     const { scenario, trip } = comparison;
+    const includeSafety = safety.checked;
     const output = get('finish-results');
     output.replaceChildren();
     output.hidden = true;
     get('finish-inputs').hidden = true;
+    completed = undefined;
+    get('finish-language').hidden = true;
     get('finish-run').disabled = true;
     const status = get('finish-status');
-    status.textContent = '두 차의 출발 경로를 계산하고 있습니다.';
+    status.textContent = includeSafety ? '출발 계획과 대체 충전소로 갈 수 있는 도로를 확인하고 있습니다.' : '두 차의 출발 경로를 계산하고 있습니다.';
     try {
-      const result = await finishPair(trip, scenario, model.value, { request, signal, roads: queueRoads(request, signal),
-        update: ({ elapsed }) => { status.textContent = `모의 경과 ${time(elapsed)} · 재탐색 차량 주행 중`; } });
+      const result = await finishPair(trip, scenario, model.value, { request, signal, safety: includeSafety, roads: queueRoads(request, signal),
+        update: ({ elapsed }) => { if (!signal.aborted) status.textContent = `주행 정책 비교 중 · 모의 경과 ${time(elapsed)}`; } });
       if (signal.aborted) return;
       if (!result.available) { status.textContent = '이 조건에서 출발할 수 있는 경로가 없습니다.'; return; }
       completed = result;
       get('finish-language').hidden = false;
       renderFinished(result,output,{ english, element, time });
       renderRunSettings(result,get('finish-inputs'),trip,{ english, element });
-      const gap = Math.round(result.savedSeconds);
-      status.textContent = `시드 ${scenario} · 두 차 모두 목적지 도착 · ${gap === 0 ? '같은 도착시간' : `재탐색 차량이 ${time(Math.abs(gap))} ${gap > 0 ? '일찍' : '늦게'} 도착`}`;
+      status.textContent = finishSummary(result, { english, time });
     } catch (error) {
       if (!signal.aborted) status.textContent = error.message;
     } finally {

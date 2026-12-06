@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from route_engine import EVRouter, QUEUE_UPDATE_INTERVAL_SECONDS, SEEDS, VEHICLE_PROFILES
 from queue_workload import QUEUE_MODELS, queue_wait
+from queue_backup import backup_result
 from search_demo import search_demo
 from landmark_web import landmark_research
 from tradeoff_web import TradeoffResults
@@ -229,7 +230,8 @@ class EVHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         request = urlsplit(self.path)
-        params = parse_qs(request.query, keep_blank_values=request.path == "/api/waits")
+        params = parse_qs(request.query, keep_blank_values=request.path in {
+            "/api/waits", "/api/queue/backup", "/api/queue/escape"})
         if request.path == "/api/bootstrap":
             profiles = {
                 key: {
@@ -265,11 +267,31 @@ class EVHandler(BaseHTTPRequestHandler):
             self.json(200, {"waits": waits, "queueEpoch": queue_epoch, "queueModel": model})
         elif request.path in {"/api/tradeoffs", "/api/tradeoffs/scenarios"}:
             self.send_tradeoffs(request.path, params)
+        elif request.path == "/api/queue/backup":
+            try:
+                with self.server.route_lock:
+                    result = backup_result(self.server.router, params)
+            except ValueError as error:
+                self.json(400, {"error": str(error)})
+            except Exception:
+                traceback.print_exc()
+                self.json(503, {"error": "예비 충전소의 주행 경로를 확인하지 못했습니다."})
+            else:
+                self.json(200, result)
         elif request.path == "/api/search-demo":
             self.json(200, search_demo())
-        elif request.path == "/api/queue/study":
+        elif request.path == "/api/queue/escape":
             try:
-                data = (PROJECT / "experiments" / "queue-policy-finish.json").read_bytes()
+                self.send_arrival_escape(params)
+            except ValueError as error:
+                self.json(400, {"error": str(error)})
+            except Exception:
+                traceback.print_exc()
+                self.json(503, {"error": "대기 중인 충전소에서 예비 충전소를 거치는 경로를 확인하지 못했습니다."})
+        elif request.path in {"/api/queue/study", "/api/queue/arrival-shock"}:
+            filename = "queue-arrival-shock.json" if request.path.endswith("/arrival-shock") else "queue-policy-finish.json"
+            try:
+                data = (PROJECT / "experiments" / filename).read_bytes()
             except FileNotFoundError:
                 self.json(503, {"error": "완주 대기 실험 결과 파일이 없습니다."})
                 return
@@ -287,6 +309,31 @@ class EVHandler(BaseHTTPRequestHandler):
             self.json(404, {"error": "요청한 기능을 찾을 수 없습니다."})
         else:
             self.send_static(request.path)
+
+    def send_arrival_escape(self, params):
+        from queue_escape import arrival_escape
+
+        def one(k, default=None):
+            vals = params.get(k, [default])
+            if len(vals) != 1 or vals[0] in (None, ""):
+                raise ValueError(f"{k} 값 하나가 필요합니다.")
+            return vals[0]
+
+        sid, backup = one("stationId"), one("backupStationId")
+        if sid == backup or not {sid, backup}.issubset(self.server.station_ids):
+            raise ValueError("서로 다른 등록 충전소 두 곳이 필요합니다.")
+        vehicle = VEHICLE_PROFILES.get(one("vehicleProfile", "ray-ev"))
+        if vehicle is None:
+            raise ValueError("지원하지 않는 차량입니다.")
+        capacity = vehicle.battery_kwh or number(float(one("batteryKwh")), 1, 300, "배터리 용량을 확인해 주세요.")
+        soc = number(float(one("socPercent")), 0, 100, "현재 잔량을 확인해 주세요.")
+        reserve = number(float(one("reservePercent", 5)), 0, 100, "최소 도착 잔량을 확인해 주세요.")
+        dest = route_point({"lat": float(one("destLat")), "lon": float(one("destLon"))}, "목적지")
+        side = int(one("entrySide")) if "entrySide" in params else None
+        with self.server.route_lock:
+            result = arrival_escape(self.server.router, sid, side, backup, soc, reserve, vehicle,
+                                    capacity, (dest["lat"], dest["lon"]))
+        self.json(200, result)
 
     def send_tradeoffs(self, path: str, params: dict[str, list[str]]) -> None:
         results = self.server.tradeoffs

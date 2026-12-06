@@ -7,6 +7,7 @@ import json
 import math
 from collections import defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction
 from heapq import heappop, heappush
 from itertools import count
@@ -19,6 +20,10 @@ from route_engine import RESERVE, SEEDS, VEHICLE_PROFILES, wait_seconds
 VEHICLE = VEHICLE_PROFILES["ray-ev"]
 assert VEHICLE.battery_kwh is not None
 KWH_PER_PERCENT = VEHICLE.battery_kwh / 100
+EFFICIENCY_KM_PER_KWH = 1 / (1000 * VEHICLE.energy_per_m)
+# Decimal vehicle specifications imply an exact distance for one percent.
+KM_PER_PERCENT = Fraction(str(VEHICLE.battery_kwh)) * Fraction(str(EFFICIENCY_KM_PER_KWH)) / 100
+SOC_GRID_UNITS = {1: 1, 0.5: 2, 0.1: 10}
 ARRIVAL_RESERVE_PERCENT = round(100 * RESERVE)
 ALGORITHMS = ("dijkstra", "astar", "greedy")
 
@@ -39,17 +44,20 @@ class BatteryModel:
         step = raw.get("socStepPercent", 1)
         reserve = raw.get("chargeArrivalReservePercent", 0)
         curve = raw.get("chargingCurve", "constant")
-        if type(step) not in (float, int) or step not in (1, 0.5):
-            raise ValueError("socStepPercent must be 1 or 0.5")
+        if type(step) not in (float, int) or step not in SOC_GRID_UNITS:
+            raise ValueError("socStepPercent must be 1, 0.5 or 0.1")
         if type(reserve) is not int or not 0 <= reserve <= 100:
             raise ValueError("chargeArrivalReservePercent must be a whole percentage from 0 to 100")
         if curve not in ("constant", "taper-sensitivity"):
             raise ValueError("chargingCurve must be constant or taper-sensitivity")
-        return cls(1 if step == 1 else 0.5, reserve, curve)
+        return cls(1 if step == 1 else step, reserve, curve)
 
     @property
     def levels_per_percent(self):
-        return 1 if self.soc_step_percent == 1 else 2
+        return SOC_GRID_UNITS[self.soc_step_percent]
+
+    def percent(self, levels):
+        return levels if self.soc_step_percent == 1 else levels / self.levels_per_percent
 
     def vehicle_power_bands(self):
         if self.charging_curve == "constant":
@@ -125,13 +133,16 @@ def _read_graph(problem: dict, seed: int | None, model=DEFAULT_BATTERY_MODEL):
         stations[node] = ChargingStation(name, station_id, VEHICLE.charge_power_kw(power), wait)
 
     outgoing = defaultdict(list)
+    km_per_step = KM_PER_PERCENT / model.levels_per_percent
     for item in problem["legs"]:
         source = _node(item["from"], "road-leg origin")
         target = _node(item["to"], "road-leg destination")
         distance = _number(item["distanceKm"], "road-leg distance")
         seconds = _number(item["driveSeconds"], "road-leg drive time", positive=True)
-        used_kwh = distance * 1_000 * VEHICLE.energy_per_m
-        outgoing[source].append(RoadLeg(target, distance, seconds, math.ceil(used_kwh / (KWH_PER_PERCENT * model.soc_step_percent))))
+        # Round the recorded decimal distance, not a binary approximation at a grid boundary.
+        numerator, denominator = Decimal(str(distance)).as_integer_ratio()
+        n, d = numerator * km_per_step.denominator, denominator * km_per_step.numerator
+        outgoing[source].append(RoadLeg(target, distance, seconds, (n + d - 1) // d))
     return stations, outgoing
 
 
@@ -201,18 +212,18 @@ def _remaining_time_estimate(outgoing, destination, drive_ticks, fastest_charge_
 
 
 def _charge_result(station, charged_levels, wait_seconds, charge_seconds, model):
+    energy = model.percent(charged_levels) * KWH_PER_PERCENT
     result = {
         "name": station.name,
         "stationId": station.station_id,
         "effectivePowerKw": station.power_kw,
-        "energyKwh": round(charged_levels * model.soc_step_percent * KWH_PER_PERCENT, 3),
+        "energyKwh": round(energy, 4 if model.levels_per_percent == 10 else 3),
         "waitSeconds": wait_seconds,
         "chargeSeconds": round(charge_seconds, 2),
     }
 
     if model.charging_curve != "constant":
         result["peakPowerKw"] = station.power_kw
-        energy = charged_levels * model.soc_step_percent * KWH_PER_PERCENT
         result["effectivePowerKw"] = round(energy * 3600 / charge_seconds, 3)
     return result
 
@@ -230,9 +241,9 @@ def _step_result(previous, state, step, stations, model):
         "to": state.node,
         "distanceKm": step.leg.distance_km,
         "driveSeconds": step.leg.drive_seconds,
-        "startSocPercent": previous.soc_percent * model.soc_step_percent,
-        "departureSocPercent": step.departure_soc_percent * model.soc_step_percent,
-        "arrivalSocPercent": state.soc_percent * model.soc_step_percent,
+        "startSocPercent": model.percent(previous.soc_percent),
+        "departureSocPercent": model.percent(step.departure_soc_percent),
+        "arrivalSocPercent": model.percent(state.soc_percent),
         "charge": _charged_at(previous, step, stations, model),
     }
 
@@ -275,15 +286,15 @@ def _search_inputs(problem, max_stops, seed, model):
     if seed is not None and (type(seed) is not int or seed not in SEEDS):
         raise ValueError("seed must be an integer from 1 through 10")
     initial_soc = problem.get("initialSocPercent", 13)
-    if (type(initial_soc) not in (int, float) or not 0 <= initial_soc <= 100
-            or initial_soc % model.soc_step_percent):
+    if type(initial_soc) not in (int, float) or not 0 <= initial_soc <= 100:
         raise ValueError("initialSocPercent must fall on the selected SOC grid between 0 and 100")
-    if model.soc_step_percent == 1:
-        initial_soc = int(initial_soc)
+    initial_levels = Fraction(str(initial_soc)) * model.levels_per_percent
+    if initial_levels.denominator != 1:
+        raise ValueError("initialSocPercent must fall on the selected SOC grid between 0 and 100")
 
     origin = _node(problem["origin"], "origin")
     destination = _node(problem["destination"], "destination")
-    return origin, destination, initial_soc
+    return origin, destination, int(initial_levels)
 
 
 def optimize(
@@ -294,7 +305,7 @@ def optimize(
     if algorithm not in ALGORITHMS:
         raise ValueError(f"algorithm must be one of {', '.join(ALGORITHMS)}")
     model = BatteryModel.from_problem(problem)
-    origin, destination, initial_soc = _search_inputs(problem, max_stops, seed, model)
+    origin, destination, initial_levels = _search_inputs(problem, max_stops, seed, model)
     units = model.levels_per_percent
     arrival_levels = ARRIVAL_RESERVE_PERCENT * units
     charging_reserve = model.charge_arrival_reserve_percent * units
@@ -316,7 +327,7 @@ def optimize(
             return elapsed + remaining, visits
         return remaining, 0
 
-    start = State(origin, int(initial_soc * units), max_stops)
+    start = State(origin, initial_levels, max_stops)
     start_cost = (0, 0)
     unreachable_cost = (math.inf, 0)
     costs = {start: start_cost}
@@ -345,10 +356,10 @@ def optimize(
             trace.append({
                 "node": state.node,
                 "fromNode": parent[0].node if parent else None,
-                "fromSocPercent": parent[0].soc_percent * model.soc_step_percent if parent else None,
-                "departureSocPercent": parent[1].departure_soc_percent * model.soc_step_percent if parent else None,
+                "fromSocPercent": model.percent(parent[0].soc_percent) if parent else None,
+                "departureSocPercent": model.percent(parent[1].departure_soc_percent) if parent else None,
                 "charge": _charged_at(*parent, stations, model) if parent else None,
-                "socPercent": state.soc_percent * model.soc_step_percent,
+                "socPercent": model.percent(state.soc_percent),
                 "elapsedSeconds": round(elapsed / ticks_per_second, 2),
                 "heuristicSeconds": round(remaining / ticks_per_second, 2) if remaining != math.inf else None,
                 "prioritySeconds": round(priority_ticks / ticks_per_second, 2) if priority_ticks != math.inf else None,
@@ -396,7 +407,7 @@ def optimize(
                     heappush(queue, (priority(target, candidate), next(order), target, candidate))
 
     steps = _itinerary(goal, parents, stations, model) if goal is not None else []
-    return _search_result(origin, destination, initial_soc, max_stops, seed, stations, outgoing,
+    return _search_result(origin, destination, model.percent(initial_levels), max_stops, seed, stations, outgoing,
                           model=model, candidates=candidates, pushes=pushes, expanded=expanded, goal=goal, cost=costs.get(goal), steps=steps, time_costs=time_costs)
 
 
@@ -405,7 +416,7 @@ def _search_result(origin, destination, initial_soc, max_stops, seed, stations, 
     settings = {
         "vehicle": VEHICLE.name,
         "batteryKwh": VEHICLE.battery_kwh,
-        "efficiencyKmPerKwh": 1 / (1_000 * VEHICLE.energy_per_m),
+        "efficiencyKmPerKwh": EFFICIENCY_KM_PER_KWH,
         "powerLimitKw": VEHICLE.power_limit_kw,
         "initialSocPercent": initial_soc,
         "arrivalReservePercent": ARRIVAL_RESERVE_PERCENT,
@@ -444,7 +455,7 @@ def _search_result(origin, destination, initial_soc, max_stops, seed, stations, 
         "chargeSeconds": round((elapsed - drive_time - waiting_time) / ticks_per_second, 2),
         "totalDistanceKm": round(sum(step["distanceKm"] for step in steps), 3),
         "chargingStops": visits,
-        "arrivalSocPercent": goal.soc_percent * model.soc_step_percent,
+        "arrivalSocPercent": model.percent(goal.soc_percent),
         "steps": steps,
     })
     return result
@@ -475,10 +486,10 @@ def _incremental_trace_row(state, parent, cost, priority_ticks, destination, sta
     return {
         "node": state.node,
         "fromNode": previous.node if previous is not None else None,
-        "fromSocPercent": previous.soc_percent * model.soc_step_percent if previous is not None else None,
-        "departureSocPercent": departure_soc * model.soc_step_percent if departure_soc is not None else None,
+        "fromSocPercent": model.percent(previous.soc_percent) if previous is not None else None,
+        "departureSocPercent": model.percent(departure_soc) if departure_soc is not None else None,
         "charge": charge,
-        "socPercent": state.soc_percent * model.soc_step_percent,
+        "socPercent": model.percent(state.soc_percent),
         "elapsedSeconds": round(elapsed / ticks_per_second, 2),
         "heuristicSeconds": round((priority_ticks - elapsed) / ticks_per_second, 2) if finite_priority else None,
         "prioritySeconds": round(priority_ticks / ticks_per_second, 2) if finite_priority else None,
@@ -493,7 +504,7 @@ def optimize_incremental(
 ) -> dict:
     """Offer one grid step of charge at a time, optionally recording states for replay."""
     model = BatteryModel.from_problem(problem)
-    origin, destination, initial_soc = _search_inputs(problem, max_stops, seed, model)
+    origin, destination, initial_levels = _search_inputs(problem, max_stops, seed, model)
     units = model.levels_per_percent
     arrival_levels = ARRIVAL_RESERVE_PERCENT * units
     charging_reserve = model.charge_arrival_reserve_percent * units
@@ -503,7 +514,7 @@ def optimize_incremental(
     prefixes = _charge_prefixes(stations, charge_ticks, model)
     estimate = _remaining_time_estimate(outgoing, destination, drive_ticks, charge_ticks[VEHICLE.power_limit_kw], arrival_levels)
 
-    start = _IncrementalState(origin, int(initial_soc * units), max_stops)
+    start = _IncrementalState(origin, initial_levels, max_stops)
     start_cost = (0, 0)
     unreachable_cost = (math.inf, 0)
     costs = {start: start_cost}
@@ -564,7 +575,7 @@ def optimize_incremental(
             offer(target, (time_after_charge, visits + new_visit), state, None)
 
     steps = _incremental_itinerary(goal, parents, stations, prefixes, ticks_per_second, model) if goal is not None else []
-    return _search_result(origin, destination, initial_soc, max_stops, seed, stations, outgoing,
+    return _search_result(origin, destination, model.percent(initial_levels), max_stops, seed, stations, outgoing,
                           model=model, candidates=candidates, pushes=pushes, expanded=expanded, goal=goal, cost=costs.get(goal), steps=steps, time_costs=time_costs)
 
 
@@ -574,7 +585,7 @@ def main() -> None:
     parser.add_argument("--max-stops", type=int, help="Limit the number of charging visits")
     parser.add_argument("--seed", type=int, choices=SEEDS, help="Replace graph waits with the site's seeded waits")
     parser.add_argument("--charge-arrival-reserve", type=int, help="Minimum SOC at the start of a positive charging visit")
-    parser.add_argument("--soc-step", choices=(1, 0.5), type=float, help="Grid spacing in percentage points")
+    parser.add_argument("--soc-step", choices=SOC_GRID_UNITS, type=float, help="Grid spacing in percentage points")
     parser.add_argument("--charging-curve", choices=("constant", "taper-sensitivity"))
     parser.add_argument("--algorithm", choices=(*ALGORITHMS, "incremental-astar"), default="dijkstra",
                         help="Select an algorithm")

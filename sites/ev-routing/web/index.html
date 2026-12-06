@@ -17,6 +17,7 @@
   <script defer src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
   <script type="module" src="/queue-study.js"></script>
+  <script type="module" src="/queue-arrival-shock.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -184,8 +185,14 @@
         <p class="queue-network-change" id="queue-network-change" role="status" hidden></p>
         <ol class="queue-event-log" id="queue-auto-log" aria-label="대기시간 변화 기록" tabindex="0" reversed hidden></ol>
         <div class="queue-completed">
-          <h3>목적지 도착까지 두 정책 비교</h3>
-          <p class="comparison-note">같은 출발 계획으로 출발해 같은 시계의 충전소 대기를 봅니다. 시간 우선으로 주행하며, 충전소 도착 시점의 대기를 한 번 적용합니다.</p>
+          <h3>목적지까지 주행 정책 비교</h3>
+          <p class="comparison-note">같은 출발지와 잔량, 같은 시각의 모의 대기로 비교합니다. 각 차량은 충전소에 도착한 시점의 대기를 적용합니다.</p>
+          <label class="queue-safety-choice" for="queue-finish-safety">
+            <input id="queue-finish-safety" type="checkbox" aria-describedby="queue-finish-safety-hint" checked>
+            <span>도착 잔량과 대체 충전소를 고려하는 정책도 비교</span>
+          </label>
+          <p class="comparison-note" id="queue-finish-safety-hint">이 정책은 출발 전부터 충전소에 5% 이상 남겨 도착하고, 거기서 충전하지 않아도 다른 충전소까지 갈 수 있는지 확인합니다. 이 설정은 아래의 완주 비교에만 적용됩니다.</p>
+          <a class="queue-shock-link" href="#queue-arrival-shock">도착 직전에 대기가 25분으로 늘어난 사례 바로 보기</a>
           <button class="secondary-button" id="queue-finish-run" type="button">선택한 시드에서 끝까지 계산</button>
           <button class="text-button" id="queue-finish-language" type="button" hidden>English results</button>
           <p id="queue-finish-status" class="comparison-note" role="status"></p>
@@ -209,6 +216,21 @@
           <div class="queue-results" id="queue-results" aria-live="polite" hidden></div>
         </form>
       </details>
+    </section>
+
+    <section class="comparison panel queue-simulation" id="queue-arrival-shock" aria-labelledby="queue-shock-title">
+      <h2 id="queue-shock-title">충전소에 도착하자 대기가 늘면?</h2>
+      <p class="comparison-note">서울역에서 고척스카이돔으로 가면서 출발 잔량을 바꿔 같은 첫 충전소에 도착합니다. 줄을 서기 직전, 그곳에 남을지 한 번 우회할지를 비교한 모의 주행 기록입니다.</p>
+      <div class="queue-study-controls"><label>도착 시 모의 대기 조건
+        <select id="queue-shock-case" aria-controls="queue-shock-output" disabled>
+          <option value="primary-queue" selected>첫 충전소만 25분, 다른 곳은 0분</option>
+          <option value="both-queues">첫 충전소와 다른 곳 모두 25분</option>
+          <option value="no-queue">모든 충전소 0분</option>
+        </select></label>
+      </div>
+      <p id="queue-shock-status" class="comparison-note" role="status">저장된 실험 결과를 불러오는 중입니다.</p>
+      <div id="queue-shock-output" hidden></div>
+      <p class="comparison-note">실제 OSM 도로로 갈 수 있는지 계산하고 대기는 실험 조건으로 지정했습니다. 대체 충전소가 확인되어도 현장 개방이나 빈 충전기가 보장되지는 않습니다.</p>
     </section>
 
     <section id="queue-study" class="comparison panel queue-simulation" aria-labelledby="queue-study-title">

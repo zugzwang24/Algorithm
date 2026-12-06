@@ -1,0 +1,206 @@
+{
+  "scope": "Controlled stress test on real directed road options from Seoul Station to Gocheok Sky Dome. All policies are committed to the MMCA Seoul first stop until arrival. Only before queue entry can the new policy divert. Queues are deliberately set at the arrival epoch (2 min bins), including clear and simultaneous-queue controls. One visit to an alternative is allowed.",
+  "results": [
+    {
+      "caseName": "no-queue",
+      "startSocPercent": 8,
+      "primaryArrivalSocPercent": 6.0443,
+      "waitAtPrimaryMinutes": 0,
+      "waitAtOtherSitesMinutes": 0,
+      "firstStop": "국립현대미술관 서울관",
+      "initialPlanAgreed": true,
+      "heldSeconds": 1522.28,
+      "guardedSeconds": 1522.28,
+      "savedSeconds": 0,
+      "decision": {
+        "action": "stayed",
+        "reason": "no_queue",
+        "fromName": "국립현대미술관 서울관",
+        "toName": null,
+        "initialWaitSeconds": 0,
+        "estimatedSavingSeconds": null
+      },
+      "witness": {
+        "stationId": "283",
+        "stationName": "국립현대미술관 서울관",
+        "stationArrivalSocPercent": 6.04,
+        "arrivalSocLowerBoundPercent": 6.0443,
+        "backupStationId": null,
+        "backupName": null,
+        "roadDistanceM": null,
+        "requiredSocPercent": null,
+        "tier": "reserve",
+        "lookupReason": "confirmed-path-exceeds-budget",
+        "reason": "hold_no_better"
+      },
+      "actualChargedAt": "국립현대미술관 서울관"
+    },
+    {
+      "caseName": "primary-queue",
+      "startSocPercent": 8,
+      "primaryArrivalSocPercent": 6.0443,
+      "waitAtPrimaryMinutes": 25,
+      "waitAtOtherSitesMinutes": 0,
+      "firstStop": "국립현대미술관 서울관",
+      "initialPlanAgreed": true,
+      "heldSeconds": 3022.28,
+      "guardedSeconds": 3022.28,
+      "savedSeconds": 0,
+      "decision": {
+        "action": "stayed",
+        "reason": "no_backup",
+        "fromName": "국립현대미술관 서울관",
+        "toName": null,
+        "initialWaitSeconds": 1500,
+        "estimatedSavingSeconds": null
+      },
+      "witness": {
+        "stationId": "283",
+        "stationName": "국립현대미술관 서울관",
+        "stationArrivalSocPercent": 6.04,
+        "arrivalSocLowerBoundPercent": 6.0443,
+        "backupStationId": null,
+        "backupName": null,
+        "roadDistanceM": null,
+        "requiredSocPercent": null,
+        "tier": "reserve",
+        "lookupReason": "confirmed-path-exceeds-budget",
+        "reason": "hold_no_better"
+      },
+      "actualChargedAt": "국립현대미술관 서울관"
+    },
+    {
+      "caseName": "both-queues",
+      "startSocPercent": 8,
+      "primaryArrivalSocPercent": 6.0443,
+      "waitAtPrimaryMinutes": 25,
+      "waitAtOtherSitesMinutes": 25,
+      "firstStop": "국립현대미술관 서울관",
+      "initialPlanAgreed": true,
+      "heldSeconds": 3022.28,
+      "guardedSeconds": 3022.28,
+      "savedSeconds": 0,
+      "decision": {
+        "action": "stayed",
+        "reason": "no_backup",
+        "fromName": "국립현대미술관 서울관",
+        "toName": null,
+        "initialWaitSeconds": 1500,
+        "estimatedSavingSeconds": null
+      },
+      "witness": {
+        "stationId": "283",
+        "stationName": "국립현대미술관 서울관",
+        "stationArrivalSocPercent": 6.04,
+        "arrivalSocLowerBoundPercent": 6.0443,
+        "backupStationId": null,
+        "backupName": null,
+        "roadDistanceM": null,
+        "requiredSocPercent": null,
+        "tier": "reserve",
+        "lookupReason": "confirmed-path-exceeds-budget",
+        "reason": "hold_no_better"
+      },
+      "actualChargedAt": "국립현대미술관 서울관"
+    },
+    {
+      "caseName": "no-queue",
+      "startSocPercent": 9,
+      "primaryArrivalSocPercent": 7.0443,
+      "waitAtPrimaryMinutes": 0,
+      "waitAtOtherSitesMinutes": 0,
+      "firstStop": "국립현대미술관 서울관",
+      "initialPlanAgreed": true,
+      "heldSeconds": 1488.03,
+      "guardedSeconds": 1488.03,
+      "savedSeconds": 0,
+      "decision": {
+        "action": "stayed",
+        "reason": "no_queue",
+        "fromName": "국립현대미술관 서울관",
+        "toName": null,
+        "initialWaitSeconds": 0,
+        "estimatedSavingSeconds": null
+      },
+      "witness": {
+        "stationId": "283",
+        "stationName": "국립현대미술관 서울관",
+        "stationArrivalSocPercent": 7.04,
+        "arrivalSocLowerBoundPercent": 7.0443,
+        "backupStationId": "4793",
+        "backupName": "전국은행연합회",
+        "roadDistanceM": 2498.52,
+        "requiredSocPercent": 6.4032,
+        "tier": "backup",
+        "reason": "hold_no_better"
+      },
+      "actualChargedAt": "국립현대미술관 서울관"
+    },
+    {
+      "caseName": "primary-queue",
+      "startSocPercent": 9,
+      "primaryArrivalSocPercent": 7.0443,
+      "waitAtPrimaryMinutes": 25,
+      "waitAtOtherSitesMinutes": 0,
+      "firstStop": "국립현대미술관 서울관",
+      "initialPlanAgreed": true,
+      "heldSeconds": 2988.03,
+      "guardedSeconds": 1689.19,
+      "savedSeconds": 1298.84,
+      "decision": {
+        "action": "switched",
+        "reason": "verified_gain",
+        "fromName": "국립현대미술관 서울관",
+        "toName": "전국은행연합회",
+        "initialWaitSeconds": 1500,
+        "estimatedSavingSeconds": 1298.84
+      },
+      "witness": {
+        "stationId": "283",
+        "stationName": "국립현대미술관 서울관",
+        "stationArrivalSocPercent": 7.04,
+        "arrivalSocLowerBoundPercent": 7.0443,
+        "backupStationId": "4793",
+        "backupName": "전국은행연합회",
+        "roadDistanceM": 2498.52,
+        "requiredSocPercent": 6.4032,
+        "tier": "backup",
+        "reason": "hold_no_better"
+      },
+      "actualChargedAt": "전국은행연합회"
+    },
+    {
+      "caseName": "both-queues",
+      "startSocPercent": 9,
+      "primaryArrivalSocPercent": 7.0443,
+      "waitAtPrimaryMinutes": 25,
+      "waitAtOtherSitesMinutes": 25,
+      "firstStop": "국립현대미술관 서울관",
+      "initialPlanAgreed": true,
+      "heldSeconds": 2988.03,
+      "guardedSeconds": 2988.03,
+      "savedSeconds": 0,
+      "decision": {
+        "action": "stayed",
+        "reason": "insufficient_gain",
+        "fromName": "국립현대미술관 서울관",
+        "toName": "전국은행연합회",
+        "initialWaitSeconds": 1500,
+        "estimatedSavingSeconds": -201.16
+      },
+      "witness": {
+        "stationId": "283",
+        "stationName": "국립현대미술관 서울관",
+        "stationArrivalSocPercent": 7.04,
+        "arrivalSocLowerBoundPercent": 7.0443,
+        "backupStationId": "4793",
+        "backupName": "전국은행연합회",
+        "roadDistanceM": 2498.52,
+        "requiredSocPercent": 6.4032,
+        "tier": "backup",
+        "reason": "hold_no_better"
+      },
+      "actualChargedAt": "국립현대미술관 서울관"
+    }
+  ]
+}
