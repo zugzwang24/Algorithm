@@ -1,307 +1,334 @@
-# 배터리 제약을 고려한 전기차 최소 도착시간 경로 탐색
+# Fastest EV routes with charging stops under battery constraints
 
-프로젝트 보고서 · 초기 비교와 랜드마크 재검증
+Project report · Initial comparison and follow-up tests on landmark routes
 
-## 초기 비교 요약
+## Initial findings
 
-본 프로젝트는 대한민국 OpenStreetMap 도로망과 한국전력공사 충전소 자료를 결합해, 배터리 제약 아래 주행 경로·충전소·충전량을 함께 선택하는 최소 도착시간 문제를 실험했다. 레이 EV를 기준으로 서로 다른 120개 여정에 대기 0분과 시드 1~10을 적용해 총 1,738개 시나리오를 비교했다. 복수 충전 후보 그래프에서 표준 A\*는 전 시나리오에서 다익스트라와 같은 최소시간을 구했고, 확장 상태 수는 **84.6%** 줄었다. Greedy Best-First의 최소시간 일치율은 **61.2%**였고, 평균 지체는 **4분 57초**였다. 이 결과는 같은 도로·충전 제약에서 탐색 우선순위가 해의 품질과 탐색량에 미치는 영향을 보여준다. [복수 충전 알고리즘 비교 원시 결과](experiments/multistop-algorithm-comparison.json)
+Which roads should an electric vehicle take, where should it stop, and how much should it charge to arrive as early as possible? We combined South Korea’s OpenStreetMap (OSM) road network with charging station data from Korea Electric Power Corporation (KEPCO). We modeled a Kia Ray EV on 120 distinct trips, testing zero wait and ten simulated wait scenarios (seeds 1–10) across 1,738 cases.
 
-## 랜드마크 재검증
+On a candidate graph that allowed multiple charging stops, standard A\* matched Dijkstra’s minimum travel time in every case while expanding **84.6% fewer states**. Greedy Best-First matched that minimum in **61.2%** of cases and arrived **4 min 57 s** later on average. All three searches faced the same road and charging constraints. Their search priorities affected both the quality of the route and the work needed to find it. [Raw results for the multi-stop comparison](experiments/multistop-algorithm-comparison.json)
 
-초기 1,738개 조건 중 복수 충전 781건은 같은 권역 그래프의 **71개 방향별 여정 × 11개 대기 조건**이며 출발 잔량은 모두 13%였다. 이 집단의 표준 A*와 증분 충전 A* 질의시간 중앙값은 20.88ms와 1.61ms였다. 이 수치를 기준으로 서남권과 동해안에 별도 후보망을 만들고, 충전 조건·도로 선택지·대기 변화를 나누어 재검증했다.
+## Follow-up tests on landmark routes
 
-### 충전소 도착 여유와 감속
+In 781 of the original 1,738 cases, the selected plan included multiple charging stops. These covered **71 directed trips × 11 wait conditions** on one regional graph, each starting at 13% state of charge (SoC). Median query times were 20.88 ms for standard A\* and 1.61 ms for incremental charging A\*. To test how well the findings carried over, we built two more candidate networks in southwestern Korea and along the east coast. We varied the charging model, the available roads, and the way queues changed over time.
 
-전비는 5.1km/kWh로 유지했다. 중간 충전소에 실제로 충전하러 도착할 때 잔량 5%를 요구하는 설정과 높은 잔량에서 충전 속도를 낮추는 설정을 각각 시험했다. 감속 설정은 차량 출력 상한을 80%까지 37kW, 80~90%에 25kW, 90% 이후 15kW로 두고 기기 정격과 비교해 낮은 값을 쓴다. 이 값은 민감도를 보기 위한 가정이다. 충전량에 따른 시간을 구간별로 적분하고, 실제 충전을 시작한 방문에서만 대기를 한 번 부과한다.
+### Arrival reserve and charging taper
 
-| 기존 복수 충전 781건을 재생한 조건 | 표준 A*가 중간 충전소에 0%로 도착한 계획 | 증분 충전 A*가 중간 충전소에서 100%까지 채운 계획 |
+We held energy efficiency at 5.1 km/kWh. We tested a 5% minimum arrival SoC at intermediate stations where the vehicle actually charged. We also tested a charging curve that reduced the vehicle’s power limit as the battery filled. The limit was 37 kW up to 80% SoC, 25 kW from 80% to 90%, and 15 kW above 90%. These limits were assumptions for a sensitivity test. In each band we used the lower of the vehicle limit and the charger rating. We summed charging time across the bands and counted the queue only once per visit in which charging began.
+
+| Settings for the original 781 multi-stop cases | Standard A\* plans reaching an intermediate station at 0% | Incremental charging A\* plans charging to 100% at an intermediate station |
 | --- | ---: | ---: |
-| 일정 출력, 중간 충전소 여유 0% | 781 | 781 |
-| 중간 충전소 여유 5%만 적용 | 0 | 781 |
-| 높은 잔량에서 감속만 적용 | 781 | 16 |
-| 여유 5%와 감속을 함께 적용 | 0 | 0 |
+| Constant power, 0% intermediate reserve | 781 | 781 |
+| 5% intermediate reserve only | 0 | 781 |
+| Taper only | 781 | 16 |
+| 5% intermediate reserve and taper | 0 | 0 |
 
-네 설정의 3,124건 모두에서 다익스트라와 두 A*가 동일한 최소도착시간·충전 횟수를 반환했다. 두 제약을 모두 적용하면 초기 모델 대비 613건의 도착시간이 늘었고, 781건 전체에서 조건별 증가분 중앙값은 약 2분 12초였다. 표준 A* 대비 증분 방식의 확장 상태는 116,563개에서 311,892개로 늘었으나 다음 단계 후보는 23,720,847개에서 922,167개로 96.1% 줄었다. [직접 실행한 계산과 계획](experiments/battery-sensitivity-original.json)
+Dijkstra and both A\* variants returned the same minimum trip time and stop count in all 3,124 runs across the four settings. With both constraints enabled, 613 trips took longer than in the original model. Across all 781 cases, the median increase was about 2 min 12 s.
 
-### 두 권역의 도로와 충전소
+The incremental method expanded more states than standard A\* (311,892 versus 116,563), yet it considered **96.1% fewer candidate transitions** (922,167 versus 23,720,847). Standard A\* tests many possible departure charge levels against outgoing roads. The incremental version can add a single charge step or take a feasible road. That difference explains how more state expansions can still mean less work. [Recorded search counts and plans](experiments/battery-sensitivity-original.json)
 
-서남권 11개 충전소와 동해안 10개 충전소로 대전역·전주역·광주송정역·목포역, 부산역·포항역·동해역·강릉역을 잇는 12개 방향별 여정을 만들었다. 자동차의 통행 방향과 회전 제약을 적용하고 시간·거리 가중치 네 가지에서 확보한 상호 우열이 없는 도로 대안을 남겼다. 두 권역 392개 지점 쌍에 도로 대안은 1,330개이며 386개 쌍에 둘 이상의 대안이 있다. 부산역에서 불국사주차장으로 가는 96.59km·70분 경로와 86.40km·74분 6초 경로가 한 예다. 출발 잔량 55%, 충전소 여유 5%에서 모델상 주행 범위 89.76km를 만족하는 것은 후자다. [두 도로의 실제 OSM 경로](experiments/busan-bulguksa-road-traces.geojson)
+### Roads and charging stations in two regions
 
-도로 후보 효과만 보기 위해 일정 출력·1%포인트 모델과 시드를 고정했다. 동일한 396개 조건에서 시간 기준 도로만 줄 때와 거리 대안까지 줄 때 모두 완주했고, 271건에서 후자의 도착이 빨라졌다. 전체 평균 단축은 3분 40초, 중앙값은 30초였다. 전주역 → 목포역, 45%, 시드 4는 3시간 8분 3초에서 2시간 37분 33초로 줄었다. [조건별 비교](experiments/landmark-road-alternatives-comparison.json)
+We selected 12 directed trips across two networks. The southwestern network linked Daejeon, Jeonju, Gwangju-Songjeong, and Mokpo stations with 11 charging sites. The east coast network linked Busan, Pohang, Donghae, and Gangneung stations with 10 charging sites. We enforced driving directions and turn restrictions, searched with four weightings of time and distance, and retained routes for which no alternative was at least as good on both measures and better on one.
 
-전국 충전소 자료의 확인 수준도 결과에 영향을 주었다. 자동 연결된 476곳 중 한전 공용 코드가 있는 곳은 463곳이었다. 별도 권역의 396개 조건은 공용 코드 필터를 적용해도 모두 완주했다. 공용 코드에 가까운 진입로 또는 충전 지점 매칭까지 요구하면 341건, 공용 코드와 명시적으로 매칭된 OSM 충전 지점만 허용하면 11건이 완주했다. 검토 대기 시설을 기존 자동 연결에 추가하려고 OSM 주차장 영역 46,929개와 대조했으나 강화한 기준을 모두 충족한 시설은 없었다. 시설 폐쇄율과 실제 현장 개방 여부는 이 숫자로 추정할 수 없다. [접근 근거와 시도별 집계](experiments/station-access-audit.json)
+Across 392 pairs of locations, we found 1,330 road alternatives. Of those pairs, 386 had at least two options. From Busan Station to the Bulguksa Temple parking lot, one route covered 96.59 km in 70 min. Another covered 86.40 km in 74 min 6 s. At 55% starting SoC with a 5% arrival reserve, the modeled range was 89.76 km. Only the second route was within range. [OSM traces for both routes](experiments/busan-bulguksa-road-traces.geojson)
 
-### 두 독립 권역에서의 탐색 성능
+To isolate the effect of road choice, we held power constant, used a one-percentage-point SoC grid, and kept the same wait seeds. All 396 cases had a feasible plan both with time-based roads alone and with shorter-distance alternatives available. Adding those alternatives improved arrival time in 271 cases. The mean saving across all cases was 3 min 40 s and the median was 30 s. On Jeonju Station → Mokpo Station at 45% SoC with seed 4, trip time fell from 3 h 8 min 3 s to 2 h 37 min 33 s. [Paired results by case](experiments/landmark-road-alternatives-comparison.json)
 
-새 도로망에서 12개 방향별 여정 × 출발 잔량 13·25·45% × 대기 11조건으로 396개 기본 조건을 구성했다. 기본·도착 여유·감속·여유와 감속·0.5%포인트 단위·저출력 기기 사용 가정의 여섯 설정을 적용한 2,376건에서 다익스트라·표준 A*·증분 충전 A*가 도착시간과 충전 횟수에 일치했다. 반환된 계획은 시간 합계, 잔량 연쇄, 큐 대기 및 충전량으로 다시 검산했다. 기본 396조건은 모두 완주했다. 중간 여유 5%와 감속 모델에서 복수 충전 277건의 출발 잔량별 건수는 13%에서 99건, 25%에서 88건, 45%에서 90건이었다. 0.5%포인트 단위로 세밀하게 계산하면 여유·감속 1%포인트 기준에 비해 272/396건의 도착시간이 달라졌다. 두 격자 간 차이의 최대 절댓값은 약 77초였다.
+The evidence required for station access also affected coverage. Of 476 stations automatically linked to roads nationwide, 463 had a KEPCO public-use code. All 396 regional cases remained feasible with that filter. Requiring both a public-use code and either a nearby access road or a matching charging point left 341 feasible cases. Requiring a public-use code and an explicit OSM charging-point match left 11. We checked sites awaiting review against 46,929 OSM parking areas, but none met all the stricter criteria for inclusion. These counts cannot establish closure rates or actual public access. [Access evidence and counts by filter](experiments/station-access-audit.json)
 
-| 중간 여유 5%·감속·1%포인트, 장비 기록 출력 | 조건 수 | 표준 A* 중앙값 | 증분 충전 A* 중앙값 |
+### Search performance in the two independent regions
+
+We tested 12 directed trips at starting SoCs of 13%, 25%, and 45% under 11 wait conditions, giving 396 base cases. We ran six configurations per case, covering the baseline, reserve only, taper only, both reserve and taper, a 0.5-percentage-point grid, and a lower-power charger assumption. Dijkstra, standard A\*, and incremental charging A\* agreed on arrival time and charging stop count in all **2,376 runs**. Agreement on those two metrics still allows different stations or charging amounts. We independently checked the time totals, SoC at each step, queue waits, and energy added in the returned plans.
+
+All 396 base cases reached the destination. With a 5% intermediate reserve and taper, 277 plans included multiple stops. Of those, 99 started at 13% SoC, 88 at 25%, and 90 at 45%. Refining the SoC grid from 1 to 0.5 percentage points under the same reserve and taper settings changed arrival time in 272 of 396 cases. The largest absolute difference was about 77 s.
+
+| 5% intermediate reserve, taper, one-point grid, recorded charger ratings | Cases | Standard A\* median | Incremental charging A\* median |
 | --- | ---: | ---: | ---: |
-| 신규 권역 전체 | 396 | 67.65ms | 5.21ms |
-| 그중 복수 충전 | 277 | 112.86ms | 6.97ms |
-| 서남권 복수 충전 | 79 | 81.89ms | 5.62ms |
-| 동해안 복수 충전 | 198 | 122.08ms | 7.35ms |
+| Both new regions | 396 | 67.65 ms | 5.21 ms |
+| Multi-stop cases in both regions | 277 | 112.86 ms | 6.97 ms |
+| Multi-stop cases in the southwest | 79 | 81.89 ms | 5.62 ms |
+| Multi-stop cases on the east coast | 198 | 122.08 ms | 7.35 ms |
 
-두 구현의 상태 키 자료구조를 같게 두고, 같은 장비에서 각 조건을 예열한 뒤 순서를 번갈아 6회 측정했다. 표는 각 조건의 중앙값을 다시 그룹별 중앙값으로 요약했다. 전체 신규 조건의 393/396건, 복수 충전의 277/277건에서 증분 방식이 빨랐다. 측정은 준비된 후보망의 초기화부터 경로 복원까지다. 많은 잔량을 한 번에 열거한 기준 구현 대비 관측한 수치이며 OSM 추출·배경지도 표시·HTTP 통신과 상용 내비게이션의 연산시간은 비교하지 않았다. [재현 절차와 독립 경로 검산](run_battery_sensitivity.py) · [시나리오별 시간·반환 계획](experiments/battery-sensitivity-landmarks.json)
+Both implementations use Python's `NamedTuple` for state keys. The incremental key also records whether charging has started on this visit. We warmed up each case on the same machine and alternated the execution order over six timed runs. Each table entry is the median of the per-case medians. The incremental method was faster in 393/396 cases overall and 277/277 multi-stop cases.
 
-전주역 → 목포역, 25%, 시드 4에서 세 정확 탐색기는 한옥마을 공영주차장을 선택했다. 충전소에 22%로 도착해 27분 대기한 뒤 24.992kWh를 구매해 93%로 출발했고, 총시간은 3시간 11분 6초였다. 같은 조건에서 Greedy는 같은 시설에서 99%까지 충전하고 3시간 50분 58초를 반환했다. UI에서 여정·잔량·대기·충전 곡선을 바꿔 이 결과를 직접 계산할 수 있다. [전주역 → 목포역 실험 화면](http://127.0.0.1:8765/landmarks.html)
+Timing began at search initialization on a prepared candidate graph and ended after route reconstruction. We compared against the baseline implementation that enumerates many charge levels at once. The measurements exclude OSM extraction, map rendering, and HTTP communication. We did not benchmark commercial navigation systems. [Benchmark and independent route checks](run_battery_sensitivity.py) · [Per-case timings and returned plans](experiments/battery-sensitivity-landmarks.json)
 
-### 배터리 계산 간격을 0.1%포인트까지 줄인 후속 실험
+On **Jeonju Station → Mokpo Station**, starting at 25% SoC with seed 4, all three exact searches selected the Hanok Village public parking lot. The vehicle arrived there at 22%, waited 27 min, added 24.992 kWh, and left at 93%. Total trip time was **3 h 11 min 6 s**. Greedy selected the same station but charged to 99% and took **3 h 50 min 58 s**. The interface lets you vary the trip, starting SoC, wait scenario, and charging curve. [Run the Jeonju–Mokpo example locally](http://127.0.0.1:8765/landmarks.html)
 
-같은 두 권역의 396조건을 증분 충전 A*로 다시 계산했다. 각 여정에서 출발 잔량, 도로 후보, 충전기 출력, 대기 시드, 충전소·목적지 도착 여유 5%, 고잔량 감속은 그대로 두었다. 1%포인트와 0.5%포인트의 도착시간과 충전 횟수는 두 경우 모두 기존 기록과 396건 전체에서 일치했다. 세 간격 모두 396건을 완주했고, 반환된 계획의 시간·충전량·잔량을 다시 계산해 검증했다.
+### Refining the battery grid to 0.1 percentage points
 
-| 계산 간격 변경 | 예상 여정시간 단축 / 동일 / 증가 | 396건 평균 단축 | 최대 단축 |
+We reran all 396 cases from the two regions with incremental charging A\*. We kept each trip’s starting SoC, road alternatives, charger power, wait seed, 5% reserve at both charging stops and the destination, and high-SoC taper unchanged. At both 1 and 0.5 percentage points, arrival times and stop counts matched the previous records for all 396 cases. Every trip finished at all three resolutions. We recomputed the time, energy added, and SoC for each returned plan.
+
+| Grid change in percentage points | Shorter / unchanged / longer trip | Mean saving across 396 cases | Largest saving |
 | --- | ---: | ---: | ---: |
-| 1 → 0.5%포인트 | 272 / 124 / 0 | 22.37초 | 76.72초 |
-| 0.5 → 0.1%포인트 | 396 / 0 / 0 | 22.60초 | 57.73초 |
-| 1 → 0.1%포인트 | 396 / 0 / 0 | 44.97초 | 102.99초 |
+| 1 → 0.5 | 272 / 124 / 0 | 22.37 s | 76.72 s |
+| 0.5 → 0.1 | 396 / 0 / 0 | 22.60 s | 57.73 s |
+| 1 → 0.1 | 396 / 0 / 0 | 44.97 s | 102.99 s |
 
-전주역 → 목포역(25%, 시드 4)에서는 세 단위 모두 한옥마을 공영주차장을 선택했다. 1·0.5%포인트 계획은 충전소에 22%로 도착해 93%까지 채웠고, 0.1%포인트 계획은 22.1%로 도착해 92.9%까지 채웠다. 모델의 총 여정시간은 3시간 11분 5.82초에서 3시간 10분 53.95초로 약 12초 줄었다. 충전량을 더 세밀하게 고를 수 있고, 도로 구간별 배터리 소모량을 올림할 때 생기는 차이도 작아진다.
+On Jeonju Station → Mokpo Station (25%, seed 4), all three grids selected the Hanok Village public parking lot. With either the 1-point or the 0.5-point grid, the vehicle arrived at 22% and charged to 93%. With the 0.1-point grid, it arrived at 22.1% and charged to 92.9%. Modeled trip time fell by about 12 s, from 3 h 11 min 5.82 s to 3 h 10 min 53.95 s. A finer grid offers more precise charging choices and reduces the effect of rounding up energy use on each road leg.
 
-컴퓨터의 탐색시간은 간격 1·0.5·0.1%포인트 순서로 중앙값 **7.12ms, 12.28ms, 63.62ms**였다. 같은 장비에서 각 조건과 간격을 한 번 예열하고 세 간격의 실행 순서를 번갈아 3회씩 측정했다. 각 조건의 중앙값을 다시 396건의 중앙값으로 집계했다. 시간 범위는 준비된 후보망에서 탐색을 시작해 경로를 복원할 때까지다. 이번 396건의 0.1%포인트 결과는 증분 A*로 계산했고, 실제 도착시간과의 오차나 전체 조건에서 다른 알고리즘과의 일치 여부는 이 실험의 측정 대상이 아니다. [조건별 계산과 측정값](experiments/landmark-tenth-grid-comparison.json) · [재현 코드](run_tenth_grid_benchmark.py)
+For grid steps of 1, 0.5, and 0.1 percentage points, median search times were **7.12 ms, 12.28 ms, and 63.62 ms**, respectively. We warmed up each case and grid once on the same machine, then rotated the order across three timed runs per grid. We took the median for each case and then the median across the 396 cases. Timing covered the search on the prepared graph through route reconstruction. We used only incremental charging A\* at 0.1 percentage points. This experiment did not test agreement with other algorithms at that resolution or measure error against real arrival times. [Per-case results and timings](experiments/landmark-tenth-grid-comparison.json) · [Reproduction script](run_tenth_grid_benchmark.py)
 
-### 두 정책을 목적지까지 주행시킨 대기 실험
+### Following two queue policies all the way to the destination
 
-국립중앙박물관(한전 충전소 3084번)을 예로 들어 모형 차이를 시각화했다. 시드 4의 0·2·4·6·8·10·12분 시점 대기시간은 독립 추첨에서 0·26·8·0·8·0·23분이다. 누적 모형에서는 기존 대기를 2분마다 2분씩 처리하고 25% 확률로 3~12분의 새 업무가 들어오며, 같은 시점 대기는 0·0·5·3·8·6·8분이다. 실측으로 보정하지 않은 두 대기 가정이다.
+The National Museum of Korea (KEPCO station 3084) illustrates the difference between the queue models. With seed 4, we recorded the wait at minutes 0, 2, 4, 6, 8, 10, and 12.
 
-서울역 → 고척스카이돔(9%), 부산역 → 해운대역(10%), 대전역 → 청주국제공항(13%)에서 한 번 충전하는 계획을 사용했다. 원래 계획을 유지하는 차와 재탐색하는 차는 같은 시드·충전소·시각의 대기를 관측한다. 운전 중 미래 대기를 미리 열람하지 않고, 충전소 도착 시점의 대기를 적용한다. 3개 여정 × 10개 시드 × 2개 모형에서 60쌍 모두 목적지에 도착했다.
+- **Independent redraws** produced waits of 0, 26, 8, 0, 8, 0, and 23 min.
+- **A persistent queue** produced waits of 0, 0, 5, 3, 8, 6, and 8 min. Every two minutes the queue cleared up to two minutes of existing work. New work lasting 3–12 min arrived with a probability of 25% per update.
 
-| 대기 모형 | 재탐색이 빠름 | 초 단위 동률 | 재탐색이 느림 | 전체 쌍 평균 단축 |
+Both models used simulated assumptions without calibration against observed queues.
+
+We compared one-stop plans on Seoul Station → Gocheok Sky Dome (9%), Busan Station → Haeundae Station (10%), and Daejeon Station → Cheongju International Airport (13%). One vehicle kept its original plan and the other replanned. The simulated wait was the same for both vehicles at a given seed, station, and time. Neither policy could see future waits. Each vehicle incurred the wait in effect when it arrived at the station. Both vehicles finished in all 60 pairs across 3 trips, 10 seeds, and 2 queue models.
+
+| Queue model | Replanning faster | Tied to the nearest second | Replanning slower | Mean saving across all pairs |
 | --- | ---: | ---: | ---: | ---: |
-| 매 2분 독립 추첨 | 7 | 20 | 3 | 67초 |
-| 누적 대기열 | 4 | 25 | 1 | 58초 |
+| Independent redraw every 2 min | 7 | 20 | 3 | 67 s |
+| Persistent queue | 4 | 25 | 1 | 58 s |
 
-서울역 → 고척스카이돔의 누적 대기 시드 2에서 국립현대미술관 서울관 계획을 유지하면 30분 22초·721원, 서울서부지방검찰청으로 한 번 바꾸면 26분 7초·518원이었다. 반대로 대전역 → 청주국제공항의 독립 추첨 시드 2에서는 다섯 번 충전소를 바꾸고 처음 결정한 곳으로 돌아와 11분 54초 늦고 약 653원 더 들었다. 위 수치는 주행 도중 예측값 차이가 아니라 모의 목적지에 도착한 두 차의 기록이다. 요금은 모델의 회원 단가를 부과한 추정치다. [완주 기록과 정책 전환 내역](experiments/queue-policy-finish.json)
+On Seoul Station → Gocheok Sky Dome with the persistent queue and seed 2, keeping the original stop at the National Museum of Modern and Contemporary Art, Seoul (MMCA Seoul) took 30 min 22 s and cost KRW 721. Switching once to the Seoul Western District Prosecutors’ Office took 26 min 7 s and cost KRW 518.
 
-### 발표 6장의 전환 기준 재실험
+On Daejeon Station → Cheongju International Airport with independent redraws and seed 2, the vehicle switched stations five times and ended up back at its first choice. It arrived 11 min 54 s later and spent about KRW 653 more. Both examples compare completed simulated trips. The cost estimates use the model’s member rates. [Completed trips and switching history](experiments/queue-policy-finish.json)
 
-대전 화면의 **6분 50초**는 남선공원에서 대전시청으로 목표를 바꿀 때의 시연 예상값이다. 청주공항행 완주 실험에서 다섯 번 바꾼 차량의 첫 전환은 출발 4분 뒤 남선공원 → 대전충남직할이었고, 당시 예상 단축은 **39.20초**였다. 서울역 → 고척스카이돔의 지속형 시드 2에서는 첫 전환의 예상 이득이 **183.10초**였다.
+### Retesting the switching rule from slide 6
 
-기존 정책과 같은 입력·모의 대기에서 충전소 변경 기준만 바꿔 두 사례를 다시 완주했다. 아래 시간은 출발 때 정한 충전소를 유지한 차량과의 최종 도착시간 차이를 초 단위로 반올림한 것이다. 충전소가 같고 주행 경로만 좋아진 변경은 전환 횟수에 포함하지 않았다. 배터리 여유와 예비 충전소를 우선하는 정책은 이 비교에 적용하지 않았다.
+The **6 min 50 s** shown in the Daejeon demo was the predicted saving from switching from Namseon Park to Daejeon City Hall. The five-switch trip to Cheongju Airport had a different first decision. Four minutes after departure, the vehicle switched from Namseon Park to KEPCO’s Daejeon–Chungnam branch for a predicted saving of **39.20 s**. The first switch on Seoul Station → Gocheok Sky Dome under the persistent queue with seed 2 had a predicted saving of **183.10 s**.
 
-| 충전소 변경 기준 | 대전역 → 청주공항 (독립 추첨, 시드 2) | 서울역 → 고척스카이돔 (지속형, 시드 2) |
+We replayed both trips to completion with the same inputs and simulated queues, varying only the rule for switching stations. The table gives the number of station changes and the final arrival difference relative to keeping the original station, rounded to the nearest second. Route changes to the same station did not count as switches. We excluded the policy that prioritizes a battery reserve and a reachable backup station from this comparison.
+
+| Rule for changing stations | Daejeon Station → Cheongju Airport (independent, seed 2) | Seoul Station → Gocheok Sky Dome (persistent, seed 2) |
 | --- | --- | --- |
-| 이득이 있으면 변경 | 5회, 11분 54초 늦음 | 1회, 4분 15초 빠름 |
-| 예상 이득 3분 이상 | 0회, 동일 | 1회, 4분 15초 빠름 |
-| 최대 1회, 최소 이득 기준 없음 | 1회, 19분 8초 늦음 | 1회, 4분 15초 빠름 |
-| 예상 이득 3분 이상 및 최대 1회 | 0회, 동일 | 1회, 4분 15초 빠름 |
-| 예상 이득 5분 이상 | 0회, 동일 | 0회, 초 단위 동률 |
+| Any predicted saving | 5 switches, 11 min 54 s later | 1 switch, 4 min 15 s earlier |
+| At least 3 min saved | 0 switches, tied | 1 switch, 4 min 15 s earlier |
+| At most 1 switch, no minimum saving | 1 switch, 19 min 8 s later | 1 switch, 4 min 15 s earlier |
+| At least 3 min saved and at most 1 switch | 0 switches, tied | 1 switch, 4 min 15 s earlier |
+| At least 5 min saved | 0 switches, tied | 0 switches, tied to the nearest second |
 
-대전의 최대 1회 정책은 첫 39초 이득 예측에 전환 기회를 쓰고, 변경한 충전소에 도착해 20분 기다렸다. 서울은 5분 기준에서 유리한 전환까지 차단됐다. 두 사례로 전체 여정에 최적인 변경 기준을 정할 수는 없다. [대전 재실험](experiments/queue-switch-controls-daejeon-airport.json) · [서울 재실험](experiments/queue-switch-controls-seoul-gocheok.json) · [실험 코드](run_switch_control_cases.mjs)
+In Daejeon, the one-switch policy used its only opportunity for a predicted saving of 39 s. The car then waited 20 min at the new station. In Seoul, a five-minute threshold blocked a useful switch. Two examples are insufficient to choose a threshold for all trips. [Daejeon replay](experiments/queue-switch-controls-daejeon-airport.json) · [Seoul replay](experiments/queue-switch-controls-seoul-gocheok.json) · [Experiment code](run_switch_control_cases.mjs)
 
-### 목표 충전소 도착 직전에 줄이 생긴 경우
+### When a queue forms just before arrival
 
-실험의 질문은 **대기가 늘어났을 때 다른 충전소까지 지금 가진 전기로 이동할 수 있는가, 옮긴 뒤 목적지에도 더 일찍 도착하는가**이다. 이 두 가지를 확인하는 잔량 고려 정책을 추가했다. 예비 충전소에 도착해도 레이 EV 배터리의 5%가 남는 도로가 있어야 대안을 확보했다고 본다. 목표에 도착해 줄을 서기 전에는 현재 위치에서 바로 충전할 때와, 대안으로 이동해 충전한 뒤 최종 목적지에 갈 때의 남은 총시간을 비교한다. 충분한 잔량과 3분 이상의 예상 이득을 확인한 경우 한 번만 우회한다.
+**Can the vehicle still reach another station, and will switching get it to the destination earlier?** We added a reserve-aware policy that checks both conditions. A backup is feasible if a road route lets the Ray EV reach another station with at least 5% SoC. Before joining the queue, the planner compares the remaining time to the destination if the driver stays against the time required to drive to the backup, charge there, and finish the trip. It allows one such detour if the reserve holds and the predicted saving is at least three minutes.
 
-서울역 → 고척스카이돔에서 국립현대미술관 서울관까지의 기존 경로를 고정하고 도착 시점의 모의 대기를 조절했다. 이 실험은 출발 때부터 자유롭게 목적 충전소를 바꾸는 다음 실험과 달리, 이미 그곳으로 가기로 결정한 차량의 마지막 선택을 분리해서 보는 통제 실험이다. 서울관에서 전국은행연합회까지 확인된 도로는 2.499km이며 시설과 도로 사이의 연결 간격까지 고려하면 두 번째 시설에 5%를 남기려면 첫 시설에 **최소 6.4032%**로 도착해야 했다.
+On Seoul Station → Gocheok Sky Dome, we held the original route to MMCA Seoul fixed and varied the simulated queue at arrival. This isolated the last decision after the vehicle had already committed to a station. The next experiment allowed changes from departure. The verified road route from MMCA Seoul to the Korea Federation of Banks covered 2.499 km. Including the links between each site and the road, the car needed **at least 6.4032% SoC** at the museum to reach the second site with 5% remaining.
 
-| 서울관 도착 잔량 | 서울관 대기 | 다른 곳 대기 | 줄에 서기 직전 선택 | 서울관에서 기다릴 때 대비 모의 도착시간 |
+| SoC at MMCA Seoul | Museum wait | Backup wait | Decision before joining the queue | Simulated arrival relative to waiting at the museum |
 | ---: | ---: | ---: | --- | ---: |
-| 6.0443% | 25분 | 0분 | 잔량 여유를 충족하는 대안을 확인하지 못해 서울관에서 대기 | 같음 |
-| 7.0443% | 25분 | 0분 | 전국은행연합회에서 충전 | 21분 39초 단축 |
-| 7.0443% | 25분 | 25분 | 충분한 시간 이득이 없어 서울관에서 대기 | 같음 |
+| 6.0443% | 25 min | 0 min | Stay at the museum. No backup met the reserve. | Tied |
+| 7.0443% | 25 min | 0 min | Charge at the Korea Federation of Banks. | 21 min 39 s earlier |
+| 7.0443% | 25 min | 25 min | Stay at the museum. The saving was too small. | Tied |
 
-대기 0분 대조군에서는 두 잔량 모두 서울관을 유지했다. 실제 OSM 도로와 한전 시설을 사용했지만, 이 표의 대기는 상황을 분리하기 위해 정한 값이다. 첫 충전소 도착 잔량은 지도상의 도로 연결점 기준이며 주차장 안에서 실측한 값이 아니다. 주차장 내부·현장 개방 여부와 대기 중 공조 소비는 검증하지 않았다. [통제 실험 6건의 기록](experiments/queue-arrival-shock.json) · [실험 절차](run_arrival_queue_shock.mjs)
+Both SoC levels kept the museum in the zero-wait control. We used actual OSM roads and KEPCO sites but set the waits to isolate each scenario. The first station’s arrival SoC refers to the mapped road connection. We did not measure it inside the parking lot or verify internal access, site opening status, or energy used by climate control while waiting. [Six controlled runs](experiments/queue-arrival-shock.json) · [Experiment procedure](run_arrival_queue_shock.mjs)
 
-같은 세 여정(서울역 → 고척스카이돔, 부산역 → 해운대역, 대전역 → 청주국제공항)에 시드 10개와 대기 모형 두 가지를 적용한 기존 60조건에서도 세 정책을 완주시켰다. 기존 두 정책은 보관된 충전소·변경 횟수·총시간과 대조했다. 다음 표의 예비 충전소는 각 차량이 최종적으로 충전한 곳에 도착한 시점에, **아직 충전하지 않은 잔량**으로 다른 공용 충전소까지 가서 5%를 남길 수 있는 도로를 찾았다는 뜻이다. 실제로 그곳으로 이동한 횟수는 아니다.
+We then ran three policies to completion under the same 60 conditions across the Seoul, Busan, and Daejeon trips, ten seeds, and two queue models. For the original two policies, we checked the station, switch count, and total time against the archived results. A reachable backup means that when the car arrived at the station where it finally charged, its **remaining energy before charging** would have let it reach a different public station with 5% left. This measures the availability of an option, regardless of whether the car took it.
 
-| 60조건의 모의 주행 | 최초 계획 유지 | 기존 시간 우선 재탐색 | 잔량 고려 재탐색 |
+| Outcome over 60 simulated trips | Original plan | Time-first replanning | Reserve-aware replanning |
 | --- | ---: | ---: | ---: |
-| 최종 충전소에서 예비 충전소까지 갈 수 있음을 확인 | 44건 | 37건 | 58건 |
-| 최종 충전소 도착 잔량이 5% 미만 | 0건 | 1건 | 0건 |
-| 주행 중 및 줄 서기 직전의 충전소 변경 합계 | 0회 | 26회 | 13회 |
+| Reachable backup at the final charging station | 44 | 37 | 58 |
+| Below 5% SoC at the final charging station | 0 | 1 | 0 |
+| Total station changes en route or just before queuing | 0 | 26 | 13 |
 
-잔량 고려 정책은 기존 시간 우선 재탐색보다 평균 **3분 17초 늦었다**. 두 정책 간 시간 차이를 초 단위로 반올림하면 4건 단축, 35건 동률, 21건 지연이었다. 예비 충전소 확보를 우선해 가장 크게 늦은 경우는 27분 43초였고 가장 크게 앞선 경우는 11분 54초였다. 목표 충전소 도착 후 줄에 서지 않고 예비 충전소로 실제 우회한 경우는 2건이었다. 이 정책은 선택지가 사라질 위험과 여정시간 사이의 절충안이다. 5% 도착 여유와 3분 변경 기준은 고정한 실험값이며 최적값을 추정하지 않았다. [60조건의 결정·대기·도착 기록](experiments/queue-policy-guarded.json) · [벤치마크](run_guarded_queue_benchmark.mjs)
+Reserve-aware replanning arrived **3 min 17 s later on average** than time-first replanning. Rounding the differences to the nearest second gave 4 faster trips, 35 ties, and 21 slower trips. The largest delay was 27 min 43 s and the largest saving was 11 min 54 s. In two cases the car actually left the target station for a backup before joining the queue. Preserving a fallback option can cost travel time. We fixed the reserve at 5% and the switching threshold at three minutes without optimizing either value. [Decisions, waits, and arrivals for all 60 cases](experiments/queue-policy-guarded.json) · [Benchmark](run_guarded_queue_benchmark.mjs)
 
-### 가까운 충전소 전략의 분모
+### How often the nearest station wins depends on which cases count
 
-새 두 권역에서 레이 EV, 중간 여유 5%, 감속 모델로 한 곳을 경유하는 계획을 비교했다. 출발지→충전소 및 충전소→목적지의 도로 대안을 조합하고, 같은 충전소에서는 두 정책 모두 해당 충전소의 가장 빠른 계획을 받는다. 대기 시드 10개를 적용한 360건 중 230건에서는 이 범위로 완주할 수 없었다. 완주 가능한 130건 중 가까운 충전소가 최소시간과 동률인 경우는 79건(60.8%)이었다. 실제로 두 곳 이상의 충전소 중 선택할 수 있던 70건만 보면 19건(27.1%)이었다. 70건은 여정·잔량 설정 7개에 시드 10개를 반복한 표본이다. [새 비교의 분모·조건별 충전소](experiments/landmark-nearest-comparison.json)
+In the two new regions, we compared one-stop plans for the Ray EV using a 5% intermediate reserve and charging taper. We combined the road options from origin to station and from station to destination. Both policies used the fastest available plan through each individual station.
 
-초기 60kWh 차량의 서울시청 → 김포공항역, 8%, 시드 2도 다시 계산했다. 가까운 은행연합회는 접근 1.371km, 대기 24분, 총 50분 37초였다. 국립현대미술관 서울관은 접근 1.539km, 대기 0분, 총 25분 9초였다. 기본·확대 탐색 모두 이 선택을 반환했고, 확보된 충전 후보 수는 각각 3곳·5곳이었다. [기본 탐색](experiments/landmark-gimpo-nearest.json) · [확대 탐색](experiments/landmark-gimpo-nearest-expanded.json)
+Of the 360 cases across ten wait seeds, 230 had no feasible plan within the one-stop limit. The nearest station matched the fastest trip time in 79 of the 130 feasible cases (60.8%). Among the 70 cases with **at least two feasible stations**, the nearest matched the fastest in only **19 (27.1%)**. Those 70 cases covered seven trip and starting-SoC combinations, each repeated with ten seeds. [Case counts and station choices](experiments/landmark-nearest-comparison.json)
 
-배터리 잔량을 층으로 나타내는 아이디어는 선행연구에 있다. 본 프로젝트의 기여는 국내 후보 도로망에서 두 충전 상태 표현을 구현하고, 같은 목적함수를 비교하며 정차별 충전량과 주행 경로까지 복원·검증한 것이다. [Baum 등, 충전 경유 가능 경로 탐색](https://doi.org/10.1287/trsc.2018.0889) · [Bruni 등, 잔량별 층과 비선형 충전](https://doi.org/10.1002/net.22251)
+We also reran Seoul City Hall → Gimpo Airport Station with the original 60 kWh vehicle at 8% SoC and seed 2. The nearer Korea Federation of Banks site was 1.371 km away, with a 24 min wait and a total trip time of 50 min 37 s. MMCA Seoul was 1.539 km away, with no wait and a total of 25 min 9 s. Both the default and expanded search budgets returned these choices, with three and five station candidates respectively. [Default budget](experiments/landmark-gimpo-nearest.json) · [Expanded budget](experiments/landmark-gimpo-nearest-expanded.json)
 
-## 연구 질문
+Earlier work introduced the idea of representing battery levels in layers. Our contribution was to implement two representations of charging states on Korean candidate road networks, compare them under the same objective, and reconstruct and verify both the road sequence and the energy added at each stop. [Baum et al. on routing with charging stops](https://doi.org/10.1287/trsc.2018.0889) · [Bruni et al. on SoC layers and nonlinear charging](https://doi.org/10.1002/net.22251)
 
-**배터리 제약을 지키면서 어떤 도로를 달리고, 어느 충전소에서 얼마나 충전해야 목적지에 가장 빨리 도착하는가?** 총시간은 모든 구간의 주행시간, 충전에 걸리는 시간, 충전 전 대기시간을 합한 값이다. 주행 중 배터리 에너지는 0 이상이어야 하고, 목적지에서는 잔량 5% 이상을 남긴다. 복수 충전 실험에서는 충전 횟수의 상한을 두지 않는다.
+## Research question
 
-같은 주행·충전 상태를 다익스트라, 표준 A\*, Greedy Best-First로 탐색해 완주 여부, 총도착시간, 탐색한 상태 수를 비교한다. 초기 단일 충전 실험에서는 출발지에서 충전소까지의 첫 도로 구간을 기준으로 가장 가까운 곳을 고르는 전략과 후보 내 총시간 최소 전략을 비교했다.
+**Which roads, charging stations, and amounts of energy minimize travel time while respecting the battery constraints?** Total trip time includes driving, charging, and waiting to charge. Battery energy must stay nonnegative on the road, with at least 5% SoC remaining at the destination. The multi-stop experiments place no upper limit on the number of charging stops.
 
-## 데이터와 도로망 구성
+We ran Dijkstra, standard A\*, and Greedy Best-First on the same driving and charging states and compared completion rates, trip times, and expanded states. The initial single-stop experiment compared choosing the station with the shortest first road leg against choosing the fastest complete plan from the same candidates.
 
-| 자료 | 실험에 사용한 입력 | 용도 |
+## Data and road network
+
+| Source | Experimental input | Use |
 | --- | --- | --- |
-| OpenStreetMap 대한민국 도로망 | Geofabrik `south-korea-261128.osm.pbf`, 2026년 11월 29일 06:20 KST 스냅샷 | 주행 거리, 도로별 속도, 통행 방향, 회전 제한 |
-| 한전 충전소 위경도 | 프로젝트 보관본 `kepco-stations-20251231.csv` | 충전소 ID, 주소, 위도·경도 |
-| 한전 충전기 용량 | 프로젝트 보관본 `kepco-charger-capacity-20240603.csv` | 충전소 ID, 충전기 ID, 정격 출력 |
-| 한전 충전기 코드 | 프로젝트 보관본 `kepco-charger-codes-20230531.csv` | 이용 용도 분류와 진입 도로 검토 |
+| OpenStreetMap roads in South Korea | Geofabrik `south-korea-261128.osm.pbf`, snapshot at 06:20 KST on November 29, 2026 | Distance, speed, travel direction, and turn restrictions |
+| KEPCO station coordinates | Archived `kepco-stations-20251231.csv` | Station ID, address, latitude, and longitude |
+| KEPCO charger capacity | Archived `kepco-charger-capacity-20240603.csv` | Station ID, charger ID, and rated power |
+| KEPCO charger codes | Archived `kepco-charger-codes-20230531.csv` | Usage categories and access review |
 
-교차로와 도로 형상을 노드로, 차량이 통행할 수 있는 방향을 간선으로 표현했다. 도로 간선의 주행시간은 길이와 기록된 제한속도 또는 도로 유형별 기본 속도로 추정했다. 그래프는 **노드 9,523,275개, 방향 간선 18,826,175개**로 구성된다. 차량 통행 방향과 단일 교차점의 기본 회전 제한을 경로 탐색에 적용했다. [Geofabrik 대한민국 추출본](https://download.geofabrik.de/asia/south-korea/) · [OpenStreetMap 데이터 출처와 라이선스](https://www.openstreetmap.org/copyright) · [프로젝트 데이터 명세](README.md#확보한-데이터)
+Nodes represent intersections and points along road geometry. Directed edges represent legal driving directions. We estimated each edge’s driving time from its length and the recorded speed limit, using a default by road type when needed. The graph contains **9,523,275 nodes and 18,826,175 directed edges**. Routing respects vehicle direction and basic turn restrictions at single junctions. [Geofabrik South Korea extract](https://download.geofabrik.de/asia/south-korea/) · [OpenStreetMap attribution and license](https://www.openstreetmap.org/copyright) · [Project data setup](README.md#data-setup)
 
-한전 자료는 충전소 ID로 결합했다. 위치와 출력이 결합된 **4,492곳 10,123기** 중, 도로망에 자동 연결된 **476곳 762기**를 경로 탐색에 사용했다. 충전기 코드의 이용 용도는 충전소 ID와 충전기 ID가 모두 일치하는 경우에 연결해 통행·이용 검토의 근거로 삼았다. 충전소마다 연결된 도로 구간과 진입·출차 방향을 저장했다. 자동 연결 476곳 중 4곳은 OSM에 기록된 충전소 지점을 이용했고, 472곳은 OSM 진입로 형상과 방향 경로에서 추정했다. [한전 충전소 위경도](https://www.data.go.kr/data/15102458/fileData.do) · [한전 충전기 용량](https://www.data.go.kr/data/15039557/fileData.do) · [한전 충전기 코드](https://www.data.go.kr/data/15114166/fileData.do) · [전국 연결 결과](README.md#전국-스냅샷-결과)
+We joined KEPCO coordinates and power ratings by station ID, yielding **10,123 chargers at 4,492 sites**. The routing graph uses the **762 chargers at 476 sites** that we could link automatically to roads. We included usage codes in the access review only when both the station and charger IDs matched. For each linked site, we saved the road segment and the allowed entry and exit directions. Four sites matched an explicit OSM charging point. For the other 472, we inferred access from OSM road geometry and directed paths. [KEPCO coordinates](https://www.data.go.kr/data/15102458/fileData.do) · [Charger capacity](https://www.data.go.kr/data/15039557/fileData.do) · [Charger codes](https://www.data.go.kr/data/15114166/fileData.do) · [Nationwide matching results](README.md#snapshot)
 
-## 복수 충전 경로 최적화
+## Multi-stop route optimization
 
-### 상태와 경로 비용
+### Search states and route cost
 
-레이 EV의 배터리 용량은 35.2 kWh, 공인 복합 전비는 5.1 km/kWh로 설정했다. 급속 충전은 기아의 잔량 10~80% 충전시간 안내를 바탕으로 약 37 kW의 평균 출력을 적용했다. 모형의 유효 출력은 충전기 정격 출력과 37 kW 중 낮은 값이다. [기아 레이 EV 제원](https://www.kia.com/kr/vehicles/ray-ev/specification) · [기아 레이 EV 사용 설명서](https://ownersmanual.kia.com/full_pdf/TAMEV/2027/ko_KR)
+We modeled the Kia Ray EV with a 35.2 kWh battery and its rated combined efficiency of 5.1 km/kWh. Kia’s published 10–80% fast-charging time implies an average power of about 37 kW. The baseline model uses the lower of 37 kW and the charger’s rated power. [Kia Ray EV specifications](https://www.kia.com/kr/vehicles/ray-ev/specification) · [Kia Ray EV owner’s manual](https://ownersmanual.kia.com/full_pdf/TAMEV/2027/ko_KR)
 
-탐색 상태는 현재 위치와 정수 단위 배터리 잔량으로 구성한다. 각 주행 구간의 소비량은 잔량 1% 단위로 올림한다. 충전소에서는 현재 잔량부터 100%까지 충전 후 잔량을 선택하고, 그 잔량으로 통과할 수 있는 다음 도로 구간으로 이동한다. 충전량이 양수이면 해당 방문의 대기와 충전시간을 더한다. 도착 잔량 조건을 만족한 경로의 주행·충전·대기 합계를 비교한다. [복수 충전 최적화기](multi_stop_optimizer.py)
+The baseline search tracks the current location and SoC in whole percentage points. It rounds each road leg’s energy use up to a whole number of grid steps. At a station, the search considers departure levels from the current SoC through 100% and the roads reachable at each level. The visit incurs a wait and charging time only if the vehicle adds energy. We compare the sum of driving, charging, and waiting across plans that meet the destination reserve. [Multi-stop optimizer](multi_stop_optimizer.py)
 
-| 알고리즘 | 탐색 우선순위 |
+| Algorithm | Search priority |
 | --- | --- |
-| 다익스트라 | 지금까지 걸린 총시간 `g` |
-| 표준 A\* | 지금까지 걸린 총시간과 남은 시간의 하한을 더한 `g + h` |
-| Greedy Best-First | 남은 시간의 하한 `h` |
+| Dijkstra | Elapsed time `g` |
+| Standard A\* | Elapsed time plus a lower bound on remaining time, `g + h` |
+| Greedy Best-First | Lower bound on remaining time, `h` |
 
-A\*와 Greedy에는 같은 하한을 사용했다. 첫 항은 배터리 제약을 완화한 도로 그래프에서 목적지까지 필요한 최소 주행시간이다. 두 번째 항은 남은 도로 구간의 최소 에너지와 도착 여유를 고려해, 부족한 에너지를 모형의 최고 출력으로 충전하는 데 필요한 시간이다. 대기는 하한에서 0분으로 둔다. 주행과 충전의 하한은 목적지에서 역방향 탐색으로 구한다. [휴리스틱과 탐색 구현](multi_stop_optimizer.py)
+A\* and Greedy share the same lower bound. The first component is the shortest possible driving time to the destination with battery constraints relaxed. The second is the time needed to charge any energy shortfall at the model’s highest power, given the minimum remaining energy use and the destination reserve. Reverse searches from the destination supply the driving-time and energy bounds. The heuristic assumes zero wait. [Heuristic and search implementation](multi_stop_optimizer.py)
 
-### 비교 실험 설계
+Incremental charging A\* keeps the same `g + h` priority. It tracks whether charging has already begun at the current station. Adding the first increment incurs the queue wait and counts as one stop. Adding the next increment during that visit incurs only the extra charging time. Two states at the same location and SoC can therefore have different future costs. Keeping them separate preserves the option to continue a session whose wait has already been paid.
 
-기존 도심·도시간·고속도로 축 12개 여정에는 초기 잔량 8·13·25·45%를 적용했다. 11개 도시를 연결한 방향별 여정 110개에는 잔량 13%를 적용했다. 두 여정은 후보 그래프를 달리해 두 네트워크에서 계산했다. 서로 다른 출발·도착 여정은 120개이고, 배터리 잔량과 후보 그래프를 포함한 조건은 158개다. 대기 0분과 시드 1~10을 적용해 1,738개 시나리오에서 세 알고리즘을 비교했다. [기존 여정 후보](experiments/multistop-existing-networks.json) · [권역 연결 후보](experiments/multistop-regional-network.json)
+### Experimental design
 
-세 알고리즘은 각 시나리오에서 같은 방향 도로 구간, 충전소, 배터리 모형, 대기를 사용한다. 총시간은 목적지까지의 모의 이동시간이다. 탐색 상태 수는 목적지 상태를 꺼내기 전까지 확장한 상태의 수이며, 휴리스틱의 역방향 전처리는 이 수치에 포함되지 않는다.
+For the 12 original urban, intercity, and highway-corridor trips, we used starting SoCs of 8%, 13%, 25%, and 45%. We also tested 110 directed trips among 11 cities at 13% SoC. Two origin–destination pairs appeared in both networks with different candidate graphs. This gave us 120 distinct directed trips and 158 combinations of trip, starting SoC, and graph. With zero wait and seeds 1–10, we compared the three algorithms in 1,738 scenarios. [Original trip graphs](experiments/multistop-existing-networks.json) · [Regional graph](experiments/multistop-regional-network.json)
 
-### 복수 충전 알고리즘 비교 결과
+All three algorithms used the same directed road legs, stations, battery model, and waits within each scenario. Trip time measures simulated elapsed time to the destination. The expansion count includes states expanded before removing the goal state from the queue. It excludes reverse preprocessing for the heuristic.
 
-아래 표는 총 소요시간을 기준으로 한 최초 실험 결과다.
+### Multi-stop results
 
-| 알고리즘 | 완주 | 후보 내 최소시간 도달 | 평균 확장 상태 수 | 최소시간 대비 평균 지체 |
+The first experiment used total trip time as the objective.
+
+| Algorithm | Trips completed | Minimum time on the candidate graph | Mean states expanded | Mean delay from minimum |
 | --- | ---: | ---: | ---: | ---: |
-| 다익스트라 | 1,738/1,738 | 1,738/1,738 (100%) | 391.93 | 0초 |
-| 표준 A\* | 1,738/1,738 | 1,738/1,738 (100%) | 60.29 | 0초 |
-| Greedy Best-First | 1,738/1,738 | 1,063/1,738 (61.2%) | 2.60 | 4분 57초 |
+| Dijkstra | 1,738/1,738 | 1,738/1,738 (100%) | 391.93 | 0 s |
+| Standard A\* | 1,738/1,738 | 1,738/1,738 (100%) | 60.29 | 0 s |
+| Greedy Best-First | 1,738/1,738 | 1,063/1,738 (61.2%) | 2.60 | 4 min 57 s |
 
-A\*의 확장 상태 수는 1,723건에서 다익스트라보다 적었고 15건에서 같았다. 감소율 84.6%는 전체 확장 상태 수 681,168개와 104,776개를 비교한 값이다. Greedy의 평균 지체는 대기 0분 조건에서 74.50초, 모의 대기 조건에서 319.63초였다. 평균에는 최소시간과 동률인 조건도 포함했다. [전체 결과와 대기 조건별 통계](experiments/multistop-algorithm-comparison.json)
+A\* expanded fewer states than Dijkstra in 1,723 cases and tied in 15. The 84.6% reduction comes from the total expansion counts of 681,168 for Dijkstra and 104,776 for A\*. Greedy’s mean delay was 74.50 s with zero wait and 319.63 s with simulated waits. Both means include ties. [Full results and wait-specific statistics](experiments/multistop-algorithm-comparison.json)
 
-가장 큰 차이는 **서울시청 → 대구시청**, 잔량 13%, 시드 7에서 발생했다. Greedy가 고른 경로는 다익스트라 경로보다 주행·충전시간 합계가 **6분 27초** 짧았다. 그 경로의 모의 대기시간은 **58분**이었고, 다익스트라 경로는 대기 0분이었다. 총시간을 합산하면 Greedy 경로가 **51분 33초** 더 걸렸다. 주행과 충전이 빠른 경로를 골라도 대기에 따라 도착시간이 늘어날 수 있음을 보여준다. [최대 지체 사례 원시 결과](experiments/multistop-algorithm-comparison.json)
+The largest gap occurred on **Seoul City Hall → Daegu City Hall** at 13% SoC with seed 7. Greedy saved **6 min 27 s** in combined driving and charging time compared with Dijkstra. Its simulated waits added up to **58 min**, while Dijkstra’s route had no wait. Greedy arrived **51 min 33 s later**. The time spent in queues outweighed the savings on the road and at the charger. [Raw results for the largest delay](experiments/multistop-algorithm-comparison.json)
 
-### 총시간이 같은 경우 충전 횟수 우선
+### Breaking ties in favor of fewer charging stops
 
-다익스트라와 표준 A\*는 주행·대기·충전의 합을 먼저 최소화하고, 합계가 정확히 같은 경우 실제 충전 횟수를 최소화한다. 충전량이 양수인 방문만 센다. 비용 비교에는 주행·대기·충전 시간을 같은 단위의 정수로 변환해 사용한다. 결과를 표시할 때 시간을 소수 둘째 자리까지 반올림한다. [복수 충전 최적화기](multi_stop_optimizer.py)
+We updated Dijkstra and standard A\* to minimize the sum of driving, waiting, and charging time first. When two totals are exactly equal, they prefer fewer charging stops. Only visits with positive energy added count. Both searches convert all time components into a common integer unit for cost comparisons. Displayed times are rounded to two decimal places. [Multi-stop optimizer](multi_stop_optimizer.py)
 
-같은 1,738개 시나리오를 다시 실행했다. 두 알고리즘의 충전소 순서와 각 충전소의 충전량까지 모두 일치했다. 두 알고리즘 각각의 최소시간은 최초 실험에서 저장한 값과 일치했다. [최초 실험 결과](experiments/multistop-algorithm-comparison.json) · [재실험 결과](experiments/multistop-stop-tiebreak-comparison.json)
+We reran all 1,738 scenarios. The two algorithms now agreed on the station sequence and the energy added at every stop in every case. Each algorithm preserved the minimum time recorded in the original experiment. [Original results](experiments/multistop-algorithm-comparison.json) · [Tie-break results](experiments/multistop-stop-tiebreak-comparison.json)
 
-| 일치 항목 | 적용 전 | 적용 후 |
+| Cases in which the two algorithms agreed | Before | After |
 | --- | ---: | ---: |
-| 최소 총시간 | 1,738 | 1,738 |
-| 주행 구간 순서 | 1,738 | 1,738 |
-| 충전 횟수 | 1,733 | 1,738 |
-| 충전소 순서 | 1,733 | 1,738 |
-| 충전소 순서와 정차별 충전량 | 1,517 | 1,738 |
+| Minimum trip time | 1,738 | 1,738 |
+| Sequence of road legs | 1,738 | 1,738 |
+| Number of charging stops | 1,733 | 1,738 |
+| Station sequence | 1,733 | 1,738 |
+| Station sequence and energy added at each stop | 1,517 | 1,738 |
 
-기존 결과보다 충전 횟수가 줄어든 경우는 다익스트라 89건, A\* 84건이었다. 대구시청 → 원주시청, 잔량 13%, 시드 5에서는 기존에 각각 3곳과 2곳에서 충전했다. 새 기준에서는 두류공원 테니스장에서 25.696 kWh, 남선공원 공영주차장에서 32.736 kWh를 충전하는 계획이 두 알고리즘에서 일치했다. 총시간은 5시간 8분 24.11초다. 충전 횟수까지 같으면 여러 경로 또는 충전 계획이 같은 비용을 가질 수 있으므로, 이번 계획 일치는 주어진 후보 그래프와 실험 조건에 대한 결과다. [재실험 원시 결과](experiments/multistop-stop-tiebreak-comparison.json)
+The tie-break reduced the number of stops in 89 Dijkstra cases and 84 A\* cases. On Daegu City Hall → Wonju City Hall at 13% SoC with seed 5, the original searches used three and two stops, respectively. Both now added 25.696 kWh at the Duryu Park tennis courts and 32.736 kWh at the Namseon Park public parking lot. Total time was 5 h 8 min 24.11 s. Multiple routes or charging plans can still have identical times and stop counts. The agreement here applies to these graphs and scenarios. [Raw tie-break comparisons](experiments/multistop-stop-tiebreak-comparison.json)
 
-### 총 소요시간과 예상 충전비 비교
+### Trip time and estimated charging cost
 
-기존 158개 여정·잔량·후보 그래프 조건에서 후보 충전소 59곳의 충전기 107기를 개별 선택지로 사용했다. 충전비는 충전량에 정격 출력 구간별 한전 회원 안내가를 곱해 합산한다. 요금표의 한전 항목 갱신일은 2026년 9월 10일이다. 충전시간은 기존 차량 모형에서 받을 수 있는 유효 출력으로 계산한다. 데이터에 수록된 충전기를 차량과 호환된다고 가정했다. 비용은 안내가를 적용한 여정 중 충전비 추정치이며, 대기는 0분 또는 시드 1~10에서 충전소 ID와 충전기 ID에 따라 0분이나 3~30분으로 정했다. 같은 시드에서는 모든 정책이 충전기별 대기시간을 공유한다. [공식 충전요금표](https://ev.or.kr/nportal/evcarInfo/initEvcarChargePriceV2.do) · [요금 및 대기 적용](charging_price_data.py)
+Across the 158 original combinations of trip, SoC, and graph, we treated 107 chargers at 59 stations as individual options. We multiplied energy added by KEPCO’s published member rate for each charger’s rated power band. The KEPCO entry in the rate table was last updated on September 10, 2026. Charging time still used the vehicle’s effective power limit. We assumed that the vehicle was compatible with the listed chargers. Estimated costs cover energy purchased during the trip.
 
-최단시간 정책은 총시간, 실제 충전 횟수, 충전비 순으로 비교한다. 최저 충전비 정책은 충전비, 총시간, 충전 횟수 순으로 비교한다. 5분 절충안은 최단시간에서 300초 이내인 계획을 대상으로 최저 충전비 정책을 적용한다. 제한 시간 탐색은 같은 위치와 잔량에 도달한 계획 중 빠르지만 비싼 계획과 느리지만 저렴한 계획을 모두 고려한다. [시간·요금 최적화기](charging_tradeoff_optimizer.py)
+The control assigned zero wait. With seeds 1–10, the station and charger IDs determined a wait of either zero or 3–30 min. Every policy used the same per-charger waits for a given seed. [Official charging rates](https://ev.or.kr/nportal/evcarInfo/initEvcarChargePriceV2.do) · [Rate and wait implementation](charging_price_data.py)
 
-1,738개 시나리오 모두에서 세 정책이 도착 잔량 조건을 만족하는 경로를 찾았다. 아래 차이는 각 시나리오의 최단시간 정책과 비교한 값이다. 평균에 차이가 없던 시나리오도 포함한다. [시간·충전비 비교 원시 결과](experiments/multistop-time-price-comparison.json)
+The fastest policy ranks plans by total time, then charging stops, then cost. The lowest-cost policy ranks them by cost, then time, then stops. The five-minute compromise applies the lowest-cost rule to plans within 300 s of the fastest one. To respect the time limit, the search retains both faster, more expensive plans and slower, cheaper plans that reach the same place at the same SoC. [Time and cost optimizer](charging_tradeoff_optimizer.py)
 
-| 추천 기준 | 충전비가 줄어든 건수 | 도로 구간 순서가 바뀐 건수 | 평균 절약액 | 평균 추가 시간 |
+All three policies found a route that met the destination reserve in all 1,738 scenarios. Differences below are relative to each scenario’s fastest plan. Means include cases with no change. [Raw time and cost comparisons](experiments/multistop-time-price-comparison.json)
+
+| Policy | Lower cost | Different sequence of road legs | Mean saving | Mean extra time |
 | --- | ---: | ---: | ---: | ---: |
-| 최저 충전비 | 843/1,738 (48.5%) | 664 | 376원 | 54분 44초 |
-| 5분 이내 최저 충전비 | 333/1,738 (19.2%) | 309 | 106원 | 22초 |
+| Lowest cost | 843/1,738 (48.5%) | 664 | KRW 376 | 54 min 44 s |
+| Lowest cost within five minutes | 333/1,738 (19.2%) | 309 | KRW 106 | 22 s |
 
-5분 절충안이 실제로 더 저렴한 333건에서 절약액 중앙값은 391원, 추가 시간 중앙값은 1분 33초였다. 이 정책은 296건에서 충전소 순서를 바꾸었고, 56건에서 충전 횟수를 바꾸었다. 대기 시드 10개에서 최단시간 정책의 충전소 순서가 바뀐 여정·잔량·후보 그래프 조건은 158개 중 97개였다. [시드별 결과와 비교 집계](experiments/multistop-time-price-comparison.json)
+In the 333 cases where the five-minute compromise saved money, the median saving was KRW 391 and the median extra time was 1 min 33 s. The policy changed the station sequence in 296 cases and the number of stops in 56. Across the ten wait seeds, the fastest policy selected different station sequences for 97 of the 158 combinations of trip, SoC, and graph. [Seed-level results and summary](experiments/multistop-time-price-comparison.json)
 
-서울시청 → 부산시청, 초기 잔량 13%, 시드 3에서 최단시간 계획은 3회 충전하고 29,337.51원을 썼다. 5분 절충안은 다른 경로에서 4회 충전해 27,479.37원을 썼다. 모형상 2분 46초를 더 써서 약 1,858원을 절약했다. [시나리오별 충전량과 단가](experiments/multistop-time-price-comparison.json)
+On Seoul City Hall → Busan City Hall at 13% SoC with seed 3, the fastest plan made three stops and cost KRW 29,337.51. The five-minute compromise followed another route, made four stops, and cost KRW 27,479.37. In the model, another 2 min 46 s saved about KRW 1,858. [Energy added and rates by scenario](experiments/multistop-time-price-comparison.json)
 
-## 단일 충전 경로 탐색 구현
+## Single-stop routing implementation
 
-경로 엔진은 출발지와 목적지를 자동차가 통행할 수 있는 도로에 연결한다. 배터리로 직행할 수 있는 경로를 찾으면 직행을 반환한다. 직행 경로를 찾지 못하면 출발지에서의 직선거리, 목적지 방향의 우회 거리 추정치, 정격 출력에 따라 최대 12개 충전소 후보를 구성한다. 각 후보에서 **출발지 → 충전소**와 **충전소 → 목적지**를 따로 탐색하고, 허용된 방향으로 진입·출차할 수 있는 조합을 남긴다. [도로 경로 및 후보 생성 코드](route_engine.py)
+The engine connects the origin and destination to roads open to cars. If it finds a direct route within the battery budget, it returns that route. Otherwise, it selects up to 12 candidate stations based on straight-line distance from the origin, estimated detour toward the destination, and rated power. It searches **origin → station** and **station → destination** separately for each candidate, keeping combinations with legal entry and exit directions. [Road routing and candidate generation](route_engine.py)
 
-거리당 에너지 소비량은 **0.18 kWh/km**로 고정하고 목적지에 배터리 용량의 **5%**를 남긴다. 충전소 도착 에너지를 `Eₐ`(kWh), 충전소 이후 도로 거리를 `d₂`(km), 배터리 용량을 `B`(kWh)라 하면 필요한 충전량은 `Q = max(0, 0.18 × d₂ + 0.05 × B − Eₐ)` kWh이다. 차량 수용 출력 상한은 150 kW이며, 충전소에서 가장 높은 정격 출력과 차량 상한 중 낮은 값을 유효 출력으로 쓴다. 충전시간은 충전량을 유효 출력으로 나누어 계산한다. 충전 경유는 최대 한 번 허용한다. [차량과 충전 모델](README.md#지도에서-경로-비교)
+The original single-stop model uses **0.18 kWh/km** and reserves **5%** of battery capacity at the destination. Let `Eₐ` be the energy remaining at the station in kWh, `d₂` the remaining road distance in km, and `B` the battery capacity in kWh. The required charge in kWh is `Q = max(0, 0.18 × d₂ + 0.05 × B − Eₐ)`. Effective power is the lower of the station’s highest rated charger power and the vehicle’s 150 kW limit. Dividing the required charge by effective power gives charging time in hours. The engine allows at most one charging stop. [Vehicle and charging model](README.md#map)
 
-### 도로 탐색과 정책 비교
+### Road search and policy comparison
 
-일반 도로 탐색은 누적 비용과 직선거리 기반 추정치를 합하는 A\*를 사용한다. 직행과 충전소 이후 구간에서 기존 탐색이 한도를 소진하는 문제를 보완하기 위해, 제한에 걸려 경로를 찾지 못했을 때 목적지까지의 추정치에 두 배 가중치를 주는 보조 탐색을 추가했다. 이 보조 탐색은 배터리·통행 제약을 만족하는 경로 확보를 우선하며 첫 번째 실행 가능 경로에서 멈춘다. [일반 및 보조 도로 탐색](route_engine.py)
+The regular road search uses A\* with accumulated cost and a straight-line heuristic. The original search could exhaust its budget on a direct trip or the leg after charging. If the search hits that limit without finding a route, a fallback search doubles the weight on the remaining cost estimate. It stops at the first feasible path that respects the battery and road constraints. [Regular and fallback road search](route_engine.py)
 
-주 실험에서 **가까운 충전소 우선**은 완주 가능한 후보 가운데 첫 구간의 도로 거리가 가장 짧은 경로를 고른다. 첫 구간 거리가 같으면 총 주행시간이 짧은 경로를 택한다. **총시간 최소**는 같은 후보 가운데 주행·대기·충전 시간의 합이 가장 작은 경로를 고른다. [두 정책의 구현](route_engine.py)
+The **nearest-station policy** selects the feasible plan with the shortest road distance to the first stop. It breaks ties by total driving time. The **minimum-time policy** selects the plan with the lowest sum of driving, waiting, and charging time from the same candidates. [Policy implementation](route_engine.py)
 
-프로토타입의 지도 화면은 같은 후보 그래프에서 다익스트라, 표준 A\*, Greedy Best-First도 비교한다. 다익스트라는 누적 시간 `g`, 표준 A\*는 누적 시간과 남은 시간의 추정 하한을 합한 `g + h`, Greedy Best-First는 남은 직선거리 기반 추정 시간 `h`를 우선한다. 화면의 탐색 상태 수와 계산시간은 공통 OSM 도로 구간을 구성한 뒤의 후보 그래프 탐색을 측정한다. 지도에서는 경로, 충전소, 충전량, 도착 잔량, 시간 내역을 확인할 수 있다. 시드 10개를 일괄 실행하면 세 알고리즘의 시드별 총시간 그래프와 요약을 보여 준다. [프로토타입 기능과 알고리즘 비교](README.md#알고리즘-비교)
+The prototype map also compares Dijkstra, standard A\*, and Greedy Best-First on the shared candidate graph. Dijkstra uses elapsed time `g`, standard A\* uses `g + h`, and Greedy Best-First uses only `h`, a lower bound on remaining time based on straight-line distance. The displayed expansion counts and runtimes cover the candidate search after the shared OSM road legs have been prepared. The map shows the route, charging station, energy added, arrival SoC, and time breakdown. A batch run over ten seeds shows each algorithm’s trip time by seed and summary statistics. [Prototype and algorithm comparison](README.md#algorithms)
 
-## 단일 충전 실험 설계
+## Single-stop experiment design
 
-60kWh 차량을 사용하고 초기 잔량을 **8%, 13%, 25%, 45%**로 설정했다. 도심·도시간·고속도로 축을 각각 4개 선정해 총 **48개 여정·잔량 조건**을 만들었다. 고속도로 축은 여정을 고른 기준이며, 실제 경로는 해당 출발지·도착지 사이의 자동차 도로망에서 탐색했다. [여정 좌표 및 실험 스크립트](run_strategy_experiment.py)
+We modeled a 60 kWh vehicle with starting SoCs of **8%, 13%, 25%, and 45%**. Four trips in each of three categories gave **48 combinations of trip and starting SoC**. The highway category describes how we selected the trips. Routing could use any eligible road between the endpoints. [Trip coordinates and experiment script](run_strategy_experiment.py)
 
-| 유형 | 선정한 여정 |
+| Category | Selected trips |
 | --- | --- |
-| 도심 | 서울시청 → 김포공항역, 부산시청 → 다대포해수욕장역, 대구시청 → 설화명곡역, 광주송정역 → 문화전당역 |
-| 도시간 | 대전시청 → 청주시청, 춘천시청 → 홍천군청, 전주시청 → 김제시립도서관, 경주시외버스터미널 → 포항역 |
-| 고속도로 축 | 원주시청 → 강릉시청, 진주역 → 순천역, 전주역 → 광주송정역, 김천구미역 → 경주역 |
+| Urban | Seoul City Hall → Gimpo Airport Station, Busan City Hall → Dadaepo Beach Station, Daegu City Hall → Seolhwa-Myeonggok Station, Gwangju-Songjeong Station → Culture Complex Station |
+| Intercity | Daejeon City Hall → Cheongju City Hall, Chuncheon City Hall → Hongcheon County Office, Jeonju City Hall → Gimje City Library, Gyeongju Intercity Bus Terminal → Pohang Station |
+| Highway corridors | Wonju City Hall → Gangneung City Hall, Jinju Station → Suncheon Station, Jeonju Station → Gwangju-Songjeong Station, Gimcheongumi Station → Gyeongju Station |
 
-각 여정·잔량 조합에서 도로 경로 후보를 한 번 구성했다. 대조 조건에서는 모든 충전소의 대기를 0분으로 두었다. 모의 대기 조건은 시드 1~10과 충전소 ID를 해시해 대기시간을 결정했다. 해시값이 약 40%에 해당하는 범위에 들어가면 0분을, 그 밖에는 3~30분을 배정한다. 두 전략은 같은 시드에서 같은 충전소별 대기를 사용하며, 총시간 최소 전략은 이 대기값을 경로 선택 전에 이용한다. [시드와 비교 절차](route_engine.py) · [배치 실험과 지표 계산](run_strategy_experiment.py)
+We generated the candidate road routes once per trip and starting SoC. The control assigned zero wait to every station. For simulated waits, we hashed each seed from 1 to 10 with the station ID. Roughly 40% of the hash range gave zero wait and the remainder gave 3–30 min. Both policies shared the same station waits for a given seed. The minimum-time policy knew these values before selecting a route. [Wait generation and policy comparison](route_engine.py) · [Batch runs and metrics](run_strategy_experiment.py)
 
-기본 한도는 구간 탐색당 **115,000개 상태**, 여정 전체 **620,000개 상태**다. 고속도로 축의 16개 조건은 구간당 **400,000개**, 여정당 **1,600,000개**인 확대 한도에서도 재실행했다. 경로 실패율의 분모는 여정·잔량 조합 수다. 가까운 전략의 최선 비율과 평균 지체는 충전 경유에 성공한 비교에 한해 계산했다. 최선 비율은 두 전략의 총시간이 저장 정밀도인 0.01초에서 같은 비율이다. 지체는 가까운 전략의 총시간에서 최소 총시간을 뺀 값이며, 평균에는 지체 0초도 포함했다. [실험 한도와 원시 집계](run_strategy_experiment.py)
+The default search budget allowed **115,000 states per leg** and **620,000 per trip**. We repeated the 16 highway cases with an expanded budget of **400,000 per leg** and **1,600,000 per trip**. Search failure rates use all trip and SoC combinations in the relevant group. We calculated the nearest station’s match rate and mean delay only for successful trips involving a charging stop. A match means the two policies had identical trip times at the stored precision of 0.01 s. Delay is the nearest plan’s time minus the minimum time. Its mean includes ties. [Search limits and aggregation](run_strategy_experiment.py)
 
-## 단일 충전 실험 결과
+## Single-stop results
 
-### 경로 탐색 실패율
+### Search failure rates
 
-| 실험 범위 | 초기 구현 | 직행 탐색 보완 후 | 직행 및 충전 경유 탐색 보완 후 |
+| Scope | Original implementation | After improving direct search | After improving direct and charging-stop search |
 | --- | ---: | ---: | ---: |
-| 기본 한도 전체 | 16/48 (33.3%) | 12/48 (25.0%) | 0/48 (0%) |
-| 기본 한도 고속도로 축 | 16/16 (100%) | 12/16 (75.0%) | 0/16 (0%) |
-| 확대 한도 고속도로 축 | 4/16 (25.0%) | 3/16 (18.75%) | 0/16 (0%) |
+| All trips, default budget | 16/48 (33.3%) | 12/48 (25.0%) | 0/48 (0%) |
+| Highway corridors, default budget | 16/16 (100%) | 12/16 (75.0%) | 0/16 (0%) |
+| Highway corridors, expanded budget | 4/16 (25.0%) | 3/16 (18.75%) | 0/16 (0%) |
 
-직행 보완은 기본 한도에서 고속도로 축 네 여정의 잔량 45% 경로를 복구했다. 이어서 충전 경유 탐색을 보완하자 기본 한도에서 8·13·25%였던 나머지 12개 조건도 완주 경로를 찾았다. 확대 한도에서는 김천구미역 → 경주역의 세 잔량 조건이 추가로 복구됐다. 이 여정은 기존 탐색에서 첫 충전소의 두 출차 방향을 검사하는 동안 여정 예산 160만 상태를 소진했다. 보조 탐색을 적용한 뒤 같은 후보 목록에서 완주 경로를 찾았다. 표의 실패율은 **주어진 탐색 한도 안에서 경로를 반환하지 못한 비율**이다. [초기 기본 한도](experiments/charging-strategies.json) · [직행 보완 후 기본 한도](experiments/charging-strategies-after.json) · [최종 기본 한도](experiments/charging-strategies-with-exit-recovery.json) · [확대 한도 초기](experiments/highway-expanded-search.json) · [확대 한도 직행 보완 후](experiments/highway-expanded-search-after.json) · [확대 한도 최종](experiments/highway-expanded-search-with-exit-recovery.json)
+Improving direct search recovered all four highway trips at 45% SoC under the default budget. Extending the fix to charging stops recovered the 12 remaining cases at 8%, 13%, and 25%. Under the expanded budget, this also recovered the three remaining SoC settings for Gimcheongumi Station → Gyeongju Station. The original search had exhausted the 1.6 million states for that trip while testing two exit directions at the first station. The fallback found a feasible route using the same candidate list. A failure here means **the search returned no route within its budget**.
 
-### 가까운 충전소 우선 전략의 지체
+[Original default run](experiments/charging-strategies.json) · [Default after direct fix](experiments/charging-strategies-after.json) · [Final default run](experiments/charging-strategies-with-exit-recovery.json) · [Original expanded run](experiments/highway-expanded-search.json) · [Expanded after direct fix](experiments/highway-expanded-search-after.json) · [Final expanded run](experiments/highway-expanded-search-with-exit-recovery.json)
 
-최종 기본 한도에서 48개 조건 중 25개는 직행, 23개는 충전 경유였다. 고속도로 축은 기본·확대 한도 모두 16개 조건 중 4개가 직행, 12개가 충전 경유였다.
+### Delay from choosing the nearest station
 
-| 최종 실험 범위 | 대기 0분 최선 비율 | 대기 0분 평균 지체 | 시드 10개 최선 비율 | 시드 10개 평균 지체 |
+With the final default budget, 25 of 48 plans went directly to the destination and 23 included a charging stop. Under both budgets, 4 of the 16 highway plans went directly and 12 included charging.
+
+| Final experiment | Zero wait, match rate | Zero wait, mean delay | Ten seeds, match rate | Ten seeds, mean delay |
 | --- | ---: | ---: | ---: | ---: |
-| 기본 한도 전체 | 4/23 (17.4%) | 2분 53초 | 31/230 (13.5%) | 9분 44초 |
-| 기본 한도 고속도로 축 | 3/12 (25.0%) | 3분 40초 | 14/120 (11.7%) | 12분 23초 |
-| 확대 한도 고속도로 축 | 3/12 (25.0%) | 2분 56초 | 18/120 (15.0%) | 11분 52초 |
+| All trips, default budget | 4/23 (17.4%) | 2 min 53 s | 31/230 (13.5%) | 9 min 44 s |
+| Highway corridors, default budget | 3/12 (25.0%) | 3 min 40 s | 14/120 (11.7%) | 12 min 23 s |
+| Highway corridors, expanded budget | 3/12 (25.0%) | 2 min 56 s | 18/120 (15.0%) | 11 min 52 s |
 
-대기 0분에서도 충전소에 이르는 거리가 짧은 경로가 총시간상 불리할 수 있었다. 김천구미역 → 경주역, 잔량 8%, 확대 한도에서는 양금동 행정복지센터가 출발지에서 **7.64km**, 북삼읍 사무소가 **17.78km** 떨어져 있었다. 경유 후 전체 주행거리는 각각 **129.40km**와 **118.25km**였다. 두 곳의 대기를 모두 0분으로 두었을 때 북삼읍 사무소 경유는 **10분 15초** 빨랐다. 출발지에 가까운 정도와 목적지까지의 경로 효율이 서로 다를 수 있음을 보여준다. [김천구미역 → 경주역 상세 결과](experiments/h4-charging-retest-final.json)
+Even with zero wait, the nearest station could add time to the trip. On Gimcheongumi Station → Gyeongju Station at 8% SoC with the expanded budget, the Yanggeum-dong Community Service Center was **7.64 km** away and the Buksam-eup Office was **17.78 km** away. The full routes through those stations covered **129.40 km** and **118.25 km**, respectively. With no wait at either station, the route through the more distant Buksam-eup Office was **10 min 15 s faster**. [Detailed Gimcheongumi–Gyeongju results](experiments/h4-charging-retest-final.json)
 
-모의 대기를 적용한 기본 한도 전체에서 평균 지체는 **9분 44초**, 중앙값은 **7분 20초**였다. 대기 0분의 평균 **2분 53초**, 중앙값 **1분 28초**보다 컸다. 이 변화에는 시드별 대기 차이와 그에 따라 달라진 경로 선택이 함께 반영됐다. 최솟값을 선택하는 전략은 같은 후보 집합에서 정의상 가까운 전략 이하의 총시간을 얻으므로, 해석할 지표는 **두 전략이 같아지는 빈도와 그 외 조건에서 발생하는 지체의 크기**다. [기본 한도 결과와 요약 통계](experiments/charging-strategies-with-exit-recovery.json)
+Across the default-budget cases with simulated waits, the mean delay was **9 min 44 s** and the median was **7 min 20 s**. With zero wait, the mean was **2 min 53 s** and the median was **1 min 28 s**. The difference reflects both the waits themselves and the route choices they induced. By definition, the minimum-time policy can always match or beat the nearest plan on the same candidate set. The useful questions are **how often the two policies tie and how much time the nearest policy loses when they differ**. [Default-budget results and statistics](experiments/charging-strategies-with-exit-recovery.json)
 
-충전 경유 탐색 보완 전후로 모두 성공한 충전 조건을 같은 여정·잔량·시드로 맞춰 비교했다. 기본 한도의 기존 11개 조건과 확대 한도의 기존 9개 조건에서 충전소·충전량·총시간이 모두 일치했다. 확대 한도 평균 지체가 대기 0분 기준 **30초에서 2분 56초**로 커진 것은, 전략 간 차이가 컸던 김천구미역 → 경주역의 3개 조건이 새로 포함된 결과다. [확대 한도 직행 보완 이후 결과](experiments/highway-expanded-search-after.json) · [확대 한도 최종 결과](experiments/highway-expanded-search-with-exit-recovery.json)
+We matched trips that already had a feasible charging stop before the second fix by trip, SoC, and seed. The station, energy added, and total trip time stayed the same in all 11 previously feasible default-budget cases and all 9 expanded-budget cases. The expanded-budget mean delay with zero wait rose from **30 s to 2 min 56 s** because three newly recovered Gimcheongumi Station → Gyeongju Station cases had large differences between the policies. [Expanded results after the direct fix](experiments/highway-expanded-search-after.json) · [Final expanded results](experiments/highway-expanded-search-with-exit-recovery.json)
 
-## Baum 등의 연구와 비교
+## Comparison with Baum et al.
 
-Baum 등은 배터리 제약을 충족하며 총 이동시간을 최소화하는 전기차 경로 문제에 대해 **CHArge**를 제안했다. 여러 번의 충전, 잔량에 따라 달라지는 충전 속도, 배터리 교환을 단일 경로 모델에 포함한다. 도로망을 전처리하고, 경과 시간과 충전 상태의 관계를 전달하는 탐색을 통해 정확해와 휴리스틱을 비교했다. 독일·유럽 도로망 실험에서 질의 계산시간, 도달 가능 비율, 최적해 대비 이동시간 증가를 평가했다. [Baum 등 출판 논문](https://pubsonline.informs.org/doi/10.1287/trsc.2018.0889) · [저자 공개본 CHArge 설명](https://arxiv.org/pdf/1910.09812#page=27) · [저자 공개본 실험 표 5](https://arxiv.org/pdf/1910.09812#page=35)
+Baum et al. proposed **CHArge** for finding minimum-time EV routes subject to battery constraints. Their model supports multiple charging stops, power that varies with SoC, and battery swaps. They preprocessed the road network and propagated relationships between elapsed time and charge through the search. Their experiments on German and European networks compared exact and heuristic methods using query time, the share of destinations reached, and the increase in travel time over the optimum. [Published paper](https://pubsonline.informs.org/doi/10.1287/trsc.2018.0889) · [CHArge in the authors’ manuscript](https://arxiv.org/pdf/1910.09812#page=27) · [Experimental results in Table 5](https://arxiv.org/pdf/1910.09812#page=35)
 
-| 비교 항목 | Baum 등 | 본 프로젝트 |
+| Dimension | Baum et al. | This project’s initial comparison |
 | --- | --- | --- |
-| 평가 질문 | 배터리 제약이 있는 최소시간 경로를 대규모 도로망에서 얼마나 빠르고 정확하게 계산하는가 | 한국 도로에서 주행 경로·충전소·충전량을 함께 선택할 때, 탐색 방식별로 도착시간과 탐색량이 어떻게 달라지는가 |
-| 충전 모델 | 복수 충전과 배터리 교환, 일반 충전기의 잔량별 차이를 구간선형 충전 함수로 근사 | 복수 충전, 잔량 1% 단위, 고정 거리당 소비량과 유효 출력에 따른 선형 충전시간 |
-| 충전 대기 | 주차·충전 준비 등에 고정 시간을 두고, 다른 차량의 점유에 따른 대기와 예약은 후속 과제로 제시 | 대기 0분과 충전소별 모의 대기를 같은 후보에 적용 |
-| 데이터와 평가 범위 | 독일·유럽 PTV 도로망과 ChargeMap 위치를 이용한 주요 실험, 남부 독일 OSM 추가 비교 | 한국 OSM에서 확보한 도로 구간과 한전 충전소 후보, 서로 다른 120개 방향별 여정 |
-| 최적성 및 시간 지표 | 논문 모델의 정확해를 기준으로 휴리스틱의 해 품질과 계산시간을 평가 | 후보 그래프의 다익스트라 최적시간을 기준으로 A\*와 Greedy의 총시간 및 탐색 상태 수를 평가 |
+| Research question | How quickly and accurately can large networks yield minimum-time routes under battery constraints? | How does search strategy affect trip time and search effort when choosing roads, stations, and charging amounts together in Korea? |
+| Charging model | Multiple stops, battery swaps, and piecewise-linear functions approximating how charging varies with SoC | Multiple stops, one-percentage-point SoC grid, fixed energy use per kilometer, and linear charging time based on effective power |
+| Waiting | Fixed overhead for parking and setup. Occupancy delays and reservations left for future work. | Zero wait and simulated station-specific waits on the same candidate set |
+| Data and scope | Main tests on German and European PTV roads with ChargeMap locations, plus an OSM comparison in southern Germany | Road legs from Korean OSM data and KEPCO station candidates for 120 distinct directed trips |
+| Optimality and timing | Heuristic solution quality and query time against an exact solution under the paper’s model | Trip time and states expanded for A\* and Greedy, using Dijkstra’s minimum time on the candidate graph as the reference |
 
-본 프로젝트는 한국 OSM과 한전 자료로 구성한 후보 그래프에서, 충전소 순서와 충전량을 포함한 도착시간 최소화 문제를 재현한다. 같은 모의 대기와 충전 제약 아래 탐색 우선순위에 따른 도착시간과 탐색량을 측정한다. 양쪽 실험은 충전 모형, 후보 구성, 평가 지표가 달라 성능 해석은 각각의 모델과 데이터 범위를 따른다. [저자 공개본의 충전 모델과 실험 자료](https://arxiv.org/pdf/1910.09812#page=7) · [실험 데이터와 충전 곡선](https://arxiv.org/pdf/1910.09812#page=32) · [점유 및 대기 관련 후속 과제](https://arxiv.org/pdf/1910.09812#page=38)
+Our implementation minimizes arrival time by choosing a station sequence and charging amounts on a graph built from Korean OSM and KEPCO data. We varied search priority while holding simulated waits and charging constraints constant. The studies use different charging models, candidate sets, and evaluation metrics, so their performance figures apply within their respective models and datasets. [Charging model and experimental inputs](https://arxiv.org/pdf/1910.09812#page=7) · [Test data and charging curves](https://arxiv.org/pdf/1910.09812#page=32) · [Future work on occupancy and waiting](https://arxiv.org/pdf/1910.09812#page=38)
 
-## 초기 실험의 한계
+## Limitations of the initial experiments
 
-아래는 최초 실험 설계의 범위다. 이후의 배터리 모형, 더 짧은 도로 대안, 접근 근거별 집계와 도착까지의 대기 실험은 위의 랜드마크 재검증에서 별도로 다뤘다.
+These limits describe the initial design. The follow-up tests above separately examine battery models, shorter road options, evidence for station access, and queue changes through the end of a trip.
 
-1. **표본 범위.** 복수 충전 비교의 1,738건은 158개 여정·잔량·후보 그래프 조건에 대기 시나리오를 11번씩 적용한 값이다. 권역 연결 실험의 출발 잔량은 13%로 고정했다. 총시간 차이와 탐색량은 선정한 여정과 후보에 적용된다.
-2. **충전소 커버리지와 진입 정확도.** 경로 탐색은 자동 연결된 한전 충전소 476곳을 사용한다. 위치와 출력은 서로 다른 시점의 자료이며, 대부분의 진입·출차 연결은 OSM 도로 형상과 방향 경로에 기반한 추정이다. 다른 사업자의 충전소까지 포함하면 후보와 결과가 달라질 수 있다.
-3. **주행과 충전의 단순화.** 주행시간은 정적 도로 속도 정보와 도로 유형을 바탕으로 추정한다. 고도·속도·온도에 관계없이 거리당 에너지 소비량을 일정하게 두고, 충전 중에는 같은 출력을 계속 사용할 수 있다고 가정한다. 복수 충전 모형의 구간별 잔량 올림은 연속 에너지 모형에 비해 소비량을 크게 잡을 수 있다.
-4. **대기의 모의 가정.** 시드별 모의 대기는 한 충전소에서 도착 시각이나 충전기 수에 관계없이 고정된다. 총시간 최소 전략에 시드의 대기시간이 미리 주어지므로, 결과는 대기가 주어진 경우의 선택 민감도를 보여준다. 현장의 대기 발생 빈도와 도착시간 예측 오차를 평가하려면 관측 자료가 필요하다.
-5. **탐색 및 최적성 범위.** 복수 충전의 최소시간은 확보한 방향 도로 구간과 잔량 1% 모형의 범위에서 성립한다. 기존 단일 충전 엔진의 최대 12개 후보와 탐색 한도, OSM 구간을 만들 때 사용한 보조 탐색의 첫 실행 가능 경로 반환이 후보 범위를 제한한다. 시간 기준 도로 탐색은 같은 노드와 진입 간선에 누적 시간이 가장 작은 상태를 보존하므로, 느리지만 거리가 짧은 경로가 배터리 제약을 만족시키는 경우를 놓칠 수 있다.
+1. **Sample coverage.** The 1,738 multi-stop scenarios repeat 158 combinations of trip, starting SoC, and candidate graph under 11 wait conditions. Regional trips all started at 13% SoC. The observed time differences and search effort apply to the selected trips and candidates.
+2. **Station coverage and access.** Routing uses 476 automatically linked KEPCO sites. Coordinates and power ratings come from different dates. Most entry and exit links are estimates based on OSM geometry and directed paths. Including other operators could change the candidates and results.
+3. **Simplified driving and charging.** Driving times come from static speed data and road classes. Energy use per kilometer stays constant regardless of elevation, speed, or temperature. The initial model assumes constant charging power throughout a session. Rounding energy use up on each multi-stop leg can overstate consumption relative to a continuous model.
+4. **Simulated waits.** For each seed in the initial station-level comparison, a station’s wait stays fixed regardless of arrival time or charger count. The minimum-time policy knows those waits in advance, so the results measure sensitivity to supplied waits. Assessing real queue frequency and arrival-time prediction errors requires observations.
+5. **Search coverage and optimality.** The multi-stop minimum applies to the selected directed road legs and the one-percentage-point SoC grid. The original single-stop engine limits the search to 12 candidates and fixed state budgets. Fallback road search stops at the first feasible route, further limiting the available OSM alternatives. The time-based road search retains the lowest elapsed time for each node and incoming edge. It can miss a slower but shorter path that would satisfy the battery constraint.
 
-## 결론
+## Conclusion
 
-레이 EV의 위치와 잔량을 함께 탐색하면, 한 여정에서 지나갈 도로와 충전소 순서·충전량을 함께 결정할 수 있다. 이번 후보 그래프에서는 남은 시간의 하한을 사용한 A\*가 다익스트라와 같은 총시간을 얻으면서 탐색량을 줄였다. Greedy는 적은 상태를 확장해 모든 조건에서 완주 경로를 찾았고, 모의 대기가 누적되는 조건에서는 도착시간이 크게 늘어나는 경우도 있었다. 초기 단일 충전 실험에서도 출발지에 가까운 충전소의 순위와 총도착시간의 순위가 달라졌다. 따라서 두 실험 모두 경로를 평가하는 기준으로 **주행·충전·대기의 전체 비용**을 사용해야 한다는 점을 보여준다.
+Tracking both location and battery level lets the planner choose roads, charging stops, and energy at each stop together. On these candidate graphs, standard A\* used a lower bound on remaining time to match Dijkstra’s trip times with fewer state expansions. Greedy expanded very few states and found a feasible route in every initial multi-stop scenario, but accumulated waits sometimes made its trips much longer. In the single-stop experiment, ranking stations by distance from the origin also produced a different order from ranking them by arrival time. Across both experiments, the most useful comparison for a driver trying to arrive early was **the sum of driving, charging, and waiting time for the entire trip**.
 
-## 참고문헌 및 재현
+## References and reproduction
 
-Baum, M., Dibbelt, J., Gemsa, A., Wagner, D., & Zündorf, T. (2019). Shortest Feasible Paths with Charging Stops for Battery Electric Vehicles. *Transportation Science*, 53(6), 1627–1655. [DOI 10.1287/trsc.2018.0889](https://pubsonline.informs.org/doi/10.1287/trsc.2018.0889) · [저자 공개본](https://arxiv.org/abs/1910.09812)
+Baum, M., Dibbelt, J., Gemsa, A., Wagner, D., & Zündorf, T. (2019). Shortest Feasible Paths with Charging Stops for Battery Electric Vehicles. *Transportation Science*, 53(6), 1627–1655. [DOI 10.1287/trsc.2018.0889](https://pubsonline.informs.org/doi/10.1287/trsc.2018.0889) · [Authors’ manuscript](https://arxiv.org/abs/1910.09812)
 
-도로망과 충전소 전처리 방법은 프로젝트 README에 기록되어 있다. 복수 충전 알고리즘 비교와 기존 단일 충전 실험을 다시 실행할 때는 저장소 루트에서 다음 명령을 사용한다. [전처리와 입력 데이터](README.md#전처리-실행) · [복수 충전 비교 스크립트](run_multi_stop_algorithm_comparison.py) · [단일 충전 비교 스크립트](run_strategy_experiment.py)
+The project README describes how to prepare the roads and stations. Run the following PowerShell commands from the repository root to reproduce the multi-stop comparisons and the original single-stop experiments. The highway command decodes the category name used in the source data. [Data and preprocessing](README.md#data-setup) · [Multi-stop comparison script](run_multi_stop_algorithm_comparison.py) · [Single-stop comparison script](run_strategy_experiment.py)
 
 ```powershell
 python sites/ev-routing/run_multi_stop_algorithm_comparison.py sites/ev-routing/experiments/multistop-existing-networks.json sites/ev-routing/experiments/multistop-regional-network.json --output sites/ev-routing/experiments/multistop-stop-tiebreak-comparison-reproduced.json
 python sites/ev-routing/run_charging_tradeoff_comparison.py sites/ev-routing/experiments/multistop-existing-networks.json sites/ev-routing/experiments/multistop-regional-network.json --output sites/ev-routing/experiments/multistop-time-price-comparison-reproduced.json
 python sites/ev-routing/run_strategy_experiment.py --output sites/ev-routing/experiments/basic-reproduced.json
-python sites/ev-routing/run_strategy_experiment.py --category 고속도로 --road-expansions 400000 --plan-expansions 1600000 --output sites/ev-routing/experiments/highway-reproduced.json
+
+$highway = ConvertFrom-Json '"\uace0\uc18d\ub3c4\ub85c"'
+python sites/ev-routing/run_strategy_experiment.py --category $highway --road-expansions 400000 --plan-expansions 1600000 --output sites/ev-routing/experiments/highway-reproduced.json
 ```
