@@ -208,6 +208,8 @@ class EVServer(ThreadingHTTPServer):
 
 
 class EVHandler(BaseHTTPRequestHandler):
+    full_map_available = True
+
     def reply(self, status: int, body: bytes, content_type: str, *, cache: str = "no-store") -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -304,6 +306,8 @@ class EVHandler(BaseHTTPRequestHandler):
             except ValueError as error:
                 self.json(400, {"error": str(error)})
             else:
+                if not params:
+                    result = {**result, "fullMapAvailable": self.full_map_available}
                 self.json(200, result)
         elif request.path.startswith("/api/"):
             self.json(404, {"error": "요청한 기능을 찾을 수 없습니다."})
@@ -439,20 +443,52 @@ class EVHandler(BaseHTTPRequestHandler):
             self.json(500, {"error": "경로 계산 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."})
 
 
+class LandmarkHandler(EVHandler):
+    """Serve only the experiment UI and its solver from the tracked candidate network."""
+
+    full_map_available = False
+
+    def do_GET(self) -> None:
+        path = urlsplit(self.path).path
+        if path in {"/", "/landmarks.html"}:
+            self.send_static("/landmarks.html")
+        elif path in {"/styles.css", "/landmarks.css", "/landmarks.js", "/api/research/landmarks"}:
+            super().do_GET()
+        else:
+            self.unavailable()
+
+    def do_POST(self) -> None:
+        self.unavailable()
+
+    def unavailable(self) -> None:
+        self.json(404, {"error": "랜드마크 전용 모드입니다. 전국 지도 기능은 전체 데이터로 서버를 실행해야 사용할 수 있습니다."})
+
+
+def open_server(address, data_dir: Path, *, landmarks_only: bool = False):
+    if landmarks_only:
+        return ThreadingHTTPServer(address, LandmarkHandler)
+    return EVServer(address, EVRouter(data_dir), data_dir / "osm-places.csv")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", default=8765, type=int)
     parser.add_argument("--data-dir", default=DATA, type=Path)
+    parser.add_argument("--landmarks-only", action="store_true",
+                        help="Run the four-algorithm landmark experiment without the nationwide data directory.")
     args = parser.parse_args()
     try:
         data_dir = args.data_dir.resolve()
-        router = EVRouter(data_dir)
-        with EVServer((args.host, args.port), router, data_dir / "osm-places.csv") as server:
-            print(f"EV route comparison at http://{args.host}:{server.server_address[1]}", flush=True)
+        with open_server((args.host, args.port), data_dir, landmarks_only=args.landmarks_only) as server:
+            title = "EV landmark experiment" if args.landmarks_only else "EV route comparison"
+            print(f"{title} at http://{args.host}:{server.server_address[1]}", flush=True)
             server.serve_forever()
     except KeyboardInterrupt:
         return
+    except FileNotFoundError as error:
+        parser.exit(1, f"서버를 시작할 수 없습니다. {error}\n"
+                       "전국 지도 데이터 없이 랜드마크 실험을 열려면 --landmarks-only 옵션을 사용하세요.\n")
     except OSError as error:
         parser.exit(1, f"서버를 시작할 수 없습니다. {error}\n")
 

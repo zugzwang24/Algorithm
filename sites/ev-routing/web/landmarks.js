@@ -76,7 +76,9 @@ form.addEventListener('input', () => {
   submitButton.disabled = !byId('journey').options.length;
 });
 try {
-  const {journeys} = await getData();
+  const {journeys, fullMapAvailable = true} = await getData();
+  byId('full-map-link').hidden = !fullMapAvailable;
+  byId('landmark-mode').hidden = fullMapAvailable;
   for (const j of journeys) byId('journey').add(new Option(`${j.origin} → ${j.destination}`, j.id));
   for (let number = 1; number <= 10; number++) byId('seed').add(new Option(`시드 ${number}`, number));
   const example = journeys.find(j => j.id === 'southwest/southwest-jeonju-mokpo');
