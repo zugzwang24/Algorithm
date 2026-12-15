@@ -1,5 +1,5 @@
 # Does the nearest charging station get you there fastest?
-  
+
 **Fastest EV Routes with Charging Stops** · Korea University · DCSS 309 Algorithms · Group C3
 
 > **[▶ Watch the project presentation](https://drive.google.com/file/d/1cG-guwZ7Bd9nYW6QHAHHmUD7JYx-shY-/view?usp=sharing)** · Google Drive
